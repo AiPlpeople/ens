@@ -1,3 +1,5 @@
+const localPhoto = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+
 export type HubCard = { label: string; href: string; icon: string; desc: string };
 
 export type HubContent = {
@@ -382,8 +384,7 @@ export const offices = [
     area: '업무동 2개 층 · 연구동',
     roles: ['경영지원', '영업', '기술 · 연구개발'],
     desc: '설계와 연구개발, 영업, 품질관리가 함께 근무하는 본사입니다. 기업부설연구소와 시험 설비를 갖추고 있습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Modern%20low%20rise%20corporate%20office%20building%20exterior%20with%20clean%20gray%20facade%20and%20landscaped%20entrance%20in%20daylight%2C%20professional%20architectural%20photography%2C%20neutral%20cool%20tones&width=900&height=600&seq=ens-office-hq&orientation=landscape',
+    image: localPhoto('company-office-campus.webp'),
   },
   {
     name: '안산 제1공장',
@@ -392,8 +393,7 @@ export const offices = [
     area: '조립 · 배선 라인 3개',
     roles: ['생산', '품질'],
     desc: '수배전반과 개폐장치를 조립·배선하는 생산동입니다. 반별 조립 후 출하 시험을 진행합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Clean%20electrical%20equipment%20assembly%20workshop%20with%20steel%20switchgear%20frames%20and%20organized%20tool%20stations%2C%20bright%20industrial%20lighting%2C%20professional%20industrial%20photography&width=900&height=600&seq=ens-office-factory&orientation=landscape',
+    image: localPhoto('switchgear-factory.webp'),
   },
   {
     name: '출하 시험동',
@@ -402,8 +402,7 @@ export const offices = [
     area: '내전압 · 절연 시험 설비',
     roles: ['품질', '생산 · 품질'],
     desc: '출하 전 절연·내전압·온도상승 시험을 수행하고 시험성적서를 발행합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Industrial%20high%20voltage%20test%20bay%20with%20test%20transformers%20and%20switchgear%20panel%20under%20inspection%2C%20clean%20organized%20facility%2C%20professional%20industrial%20photography&width=900&height=600&seq=ens-office-test&orientation=landscape',
+    image: localPhoto('open-switchgear-cabinet.webp'),
   },
 ];
 

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { photoForContext } from '@/utils/photos';
 
 type Crumb = { label: string; href?: string };
 
@@ -11,6 +12,12 @@ type PageHeroProps = {
 };
 
 export default function PageHero({ eyebrow, title, desc, image, breadcrumb }: PageHeroProps) {
+  const resolvedImage = image?.startsWith(`${import.meta.env.BASE_URL}images/`)
+    ? image
+    : image
+      ? photoForContext(`${eyebrow} ${title} ${desc} ${image}`)
+      : undefined;
+
   return (
     <section className="relative w-full bg-background-50 border-b border-background-200 overflow-hidden">
       <div className="relative w-full max-w-7xl mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-10 md:pb-14">
@@ -38,11 +45,11 @@ export default function PageHero({ eyebrow, title, desc, image, breadcrumb }: Pa
             </p>
           </div>
 
-          {image && (
+          {resolvedImage && (
             <div className="lg:col-span-5 w-full">
               <div className="w-full h-40 md:h-56 rounded-lg overflow-hidden bg-background-100 border border-background-200">
                 <img
-                  src={image}
+                  src={resolvedImage}
                   alt={title}
                   title={`${title} · 이엔에스일렉트릭`}
                   className="w-full h-full object-cover object-top"

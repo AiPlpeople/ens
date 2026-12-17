@@ -9,6 +9,7 @@ import useReveal from '@/hooks/useReveal';
 import useScrollToSection from '@/hooks/useScrollToSection';
 import usePageTitle from '@/hooks/usePageTitle';
 import { navGroups } from '@/mocks/home';
+import { photoForContext } from '@/utils/photos';
 
 type SubPageLayoutProps = {
   groupLabel: string;
@@ -28,7 +29,6 @@ export default function SubPageLayout({
   eyebrow,
   title,
   desc,
-  image,
   documentTitle,
   cta,
   children,
@@ -48,7 +48,7 @@ export default function SubPageLayout({
           eyebrow={eyebrow}
           title={title}
           desc={desc}
-          image={image}
+          image={photoForContext(`${groupLabel} ${pageLabel} ${title}`)}
           breadcrumb={[
             { label: '홈', href: '/' },
             { label: groupLabel, href: group?.href ?? '/' },

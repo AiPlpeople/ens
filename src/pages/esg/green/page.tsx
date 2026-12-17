@@ -51,7 +51,7 @@ export default function EsgGreen() {
               <div className="rounded-lg overflow-hidden border border-background-200 bg-background-100">
                 <div className="w-full h-56 md:h-64 overflow-hidden">
                   <img
-                    src="https://readdy.ai/api/search-image?query=Close%20up%20of%20compact%20gas%20insulated%20switchgear%20panels%20with%20pressure%20gauges%20and%20indicator%20lights%20in%20a%20clean%20industrial%20room%2C%20metallic%20silver%20and%20cool%20steel%20tones%2C%20professional%20equipment%20photography&width=900&height=600&seq=ens-esg-green-gis&orientation=landscape"
+                    src={`${import.meta.env.BASE_URL}images/switchgear-controls-closeup.webp`}
                     alt="친환경 Dry Air GIS"
                     title="친환경 Dry Air 절연 가스절연개폐장치"
                     className="w-full h-full object-cover object-top"
