@@ -16,3 +16,4 @@ npm run dev
 - `npm run type-check`: TypeScript 검사
 
 빌드 결과물은 `out/` 디렉터리에 생성됩니다.
+홈페이지 사진은 `public/images/`에 포함되어 배포 시 Readdy 이미지 서버에 의존하지 않습니다.

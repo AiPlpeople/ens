@@ -3,10 +3,28 @@ import { BrowserRouter } from "react-router-dom";
 import { AppRoutes } from "./router";
 import { I18nextProvider } from "react-i18next";
 import i18n from "./i18n";
-import gisFallback from "./assets/fallback-gis.svg";
-import switchgearFallback from "./assets/fallback-switchgear.svg";
-import engineerFallback from "./assets/fallback-engineer.svg";
-import busductFallback from "./assets/fallback-busduct.svg";
+
+const imageFallbacks: Array<[RegExp, string]> = [
+  [/rail|railway|철도|전철/, "railway-substation.webp"],
+  [/busduct|부스덕트/, "datacenter-busduct.webp"],
+  [/server|data.?center|데이터센터/, "datacenter-aisle-light.webp"],
+  [/ess|solar|태양광|에너지저장/, "energy-storage-system.webp"],
+  [/engineer|technician|worker|작업자|엔지니어|시공|유지보수|점검|a\/s/, "korean-engineer-panel.webp"],
+  [/gis|가스절연|sf6|절연개폐/, "outdoor-gis-equipment.webp"],
+  [/switchgear|switchboard|distribution|수배전반|배전반|개폐장치/, "switchgear-panels.webp"],
+  [/certificate|인증|patent|특허/, "certificates-wall.webp"],
+  [/catalog|download|자료실|카탈로그|다운로드/, "product-catalogues.webp"],
+  [/research|r&d|연구/, "research-engineers.webp"],
+  [/factory|manufactur|공장|생산|사업장/, "switchgear-factory.webp"],
+  [/office|company|meeting|회사|기업|담당|사무실/, "office-team.webp"],
+];
+
+function getLocalImageFallback(image: HTMLImageElement) {
+  const description = `${image.alt} ${image.title} ${image.src}`.toLowerCase();
+  const match = imageFallbacks.find(([pattern]) => pattern.test(description));
+  const file = match?.[1] ?? "switchgear-panels.webp";
+  return `${import.meta.env.BASE_URL}images/${file}`;
+}
 
 function App() {
   useEffect(() => {
@@ -14,19 +32,8 @@ function App() {
       const image = event.target;
       if (!(image instanceof HTMLImageElement) || image.dataset.fallbackApplied) return;
 
-      const description = `${image.alt} ${image.title}`.toLowerCase();
-      const fallback = /gis|가스절연|개폐장치/.test(description)
-        ? gisFallback
-        : /부스덕트|busduct|데이터센터/.test(description)
-          ? busductFallback
-          : /엔지니어|engineer|시공|유지보수|기술자/.test(description)
-            ? engineerFallback
-            : /수배전반|switchgear|배전반/.test(description)
-              ? switchgearFallback
-              : gisFallback;
-
       image.dataset.fallbackApplied = "true";
-      image.src = fallback;
+      image.src = getLocalImageFallback(image);
     };
 
     document.addEventListener("error", handleImageError, true);

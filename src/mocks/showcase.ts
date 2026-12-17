@@ -11,34 +11,32 @@ export type HeroSlide = {
   caption: string;
 };
 
+const localImage = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+
 export const heroSlides: HeroSlide[] = [
   {
     label: '25.8kV Dry Air GIS',
     caption: 'SF6 없이 절연하는 친환경 개폐장치',
     alt: '이엔에스일렉트릭 친환경 가스절연개폐장치 설비',
-    image:
-      'https://readdy.ai/api/search-image?query=Wide%20professional%20photograph%20of%20a%20modern%2025.8kV%20dry-air%20gas-insulated%20switchgear%20cabinet%20inside%20a%20bright%20Korean%20electrical%20substation%2C%20clean%20white%20and%20silver%20metal%20panels%2C%20realistic%20industrial%20photography&width=1920&height=1080&seq=ens-github-hero-gis-01&orientation=landscape&nocache=true',
+    image: localImage('outdoor-gis-equipment.webp'),
   },
   {
     label: '스마트 수배전반',
     caption: '실시간 안전진단을 결합한 배전 설비',
     alt: '이엔에스일렉트릭 스마트 수배전반 설비',
-    image:
-      'https://readdy.ai/api/search-image?query=Wide%20professional%20photograph%20of%20smart%20power%20distribution%20switchgear%20with%20digital%20monitoring%20panel%20in%20a%20bright%20modern%20Korean%20electrical%20control%20room%2C%20clean%20steel%20cabinets%20and%20soft%20daylight%2C%20realistic%20industrial%20photography&width=1920&height=1080&seq=ens-github-hero-switchgear-01&orientation=landscape&nocache=true',
+    image: localImage('switchgear-panels.webp'),
   },
   {
     label: '시공 · 유지보수',
     caption: '설계부터 시운전까지 한 회사가 맡습니다',
     alt: '이엔에스일렉트릭 엔지니어 설비 점검 현장',
-    image:
-      'https://readdy.ai/api/search-image?query=Professional%20reportage%20photograph%20of%20a%20Korean%20East%20Asian%20male%20engineer%20in%20his%20forties%20wearing%20a%20clean%20white%20safety%20hard%20hat%20and%20grey%20work%20uniform%2C%20operating%20a%20switchgear%20control%20panel%20inside%20a%20bright%20clean%20substation%20room%2C%20soft%20natural%20daylight%20through%20tall%20windows%2C%20spotless%20white%20walls%20and%20brushed%20steel%20cabinets%2C%20shallow%20depth%20of%20field%2C%20editorial%20industrial%20photography%2C%20wide%20calm%20composition%20in%20neutral%20grey%20and%20white%20palette&width=1920&height=1080&seq=ens-hero-kr-engineer-31&orientation=landscape&nocache=true',
+    image: localImage('korean-engineer-panel.webp'),
   },
   {
     label: 'DC 부스덕트',
     caption: '데이터센터 전력 간선을 안전하게 잇는 설비',
     alt: '이엔에스일렉트릭 데이터센터 부스덕트 시공 현장',
-    image:
-      'https://readdy.ai/api/search-image?query=Wide%20architectural%20photograph%20of%20overhead%20aluminium%20busduct%20power%20lines%20running%20in%20orderly%20parallel%20rows%20across%20the%20ceiling%20of%20a%20bright%20new%20data%20center%2C%20clean%20white%20server%20racks%20below%2C%20cool%20white%20LED%20lighting%20mixed%20with%20soft%20daylight%2C%20strong%20geometric%20perspective%20and%20vanishing%20point%2C%20ultra%20sharp%20detail%2C%20silver%20and%20pale%20grey%20palette%2C%20high%20end%20facility%20photography%20with%20quiet%20premium%20mood&width=1920&height=1080&seq=ens-hero-v2-04&orientation=landscape&nocache=true',
+    image: localImage('datacenter-busduct.webp'),
   },
 ];
 
