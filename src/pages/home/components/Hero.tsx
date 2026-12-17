@@ -32,7 +32,7 @@ export default function Hero() {
             <p className="animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-foreground-500">
               <span className="inline-flex items-center gap-2 text-accent-700 font-semibold">
                 <span className="w-6 h-px bg-accent-500" />
-                Power Infrastructure
+                POWER DISTRIBUTION &amp; CONTROL
               </span>
               <span className="text-foreground-300">·</span>
               <span>Since 1998</span>
@@ -44,17 +44,17 @@ export default function Hero() {
               className="animate-fade-up mt-5 md:mt-6 font-heading text-[27px] leading-[1.36] sm:text-[34px] md:text-[44px] md:leading-[1.28] font-bold tracking-[-0.035em] text-foreground-950 break-keep"
               style={{ animationDelay: '0.08s' }}
             >
-              전력 설비의 시작과 끝을
+              전기를 안전하게 공급하고 제어하는
               <br className="hidden sm:block" />{' '}
-              <span className="text-accent-600">한 회사</span>가 책임집니다
+              <span className="text-primary-800">전력설비</span>를 만듭니다.
             </h1>
 
             <p
               className="animate-fade-up mt-4 md:mt-5 max-w-xl text-[13px] md:text-[14px] leading-[1.9] text-foreground-600 break-keep"
               style={{ animationDelay: '0.14s' }}
             >
-              1998년부터 수배전반과 친환경 개폐장치를 직접 설계·제조합니다.
-              안산 본사·공장에서 만든 설비를 공공시설과 철도, 데이터센터에 공급합니다.
+              이엔에스일렉트릭은 공공시설, 산업시설, 철도, 데이터센터에 필요한 수배전반과 친환경 개폐장치,
+              전력 제어 및 배전설비를 설계하고 제조합니다.
             </p>
           </div>
 
