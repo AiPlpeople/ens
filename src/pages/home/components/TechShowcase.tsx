@@ -12,14 +12,11 @@ export default function TechShowcase() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <SectionHead
           index="03"
-          eyebrow="Core Technology"
+          eyebrow="CORE TECHNOLOGY"
           title={
-            <>
-              네 가지 기술로
-              <br className="md:hidden" /> 전력 설비를 완성합니다
-            </>
+            '더 안전하고 효율적인 전력을 위한 기술'
           }
-          desc="친환경 절연, 실시간 진단, 철도 전력, 시공 솔루션. 왼쪽 목록에서 항목을 선택하면 오른쪽 이미지와 설명이 바뀝니다."
+          desc="친환경 절연 기술부터 실시간 안전진단, 철도 전력 제어, 전력설비 구축까지 산업 현장의 안전성과 운영 효율을 높이는 기술을 제공합니다."
           link={{ label: '기술 자료', to: '/support/downloads' }}
         />
 
@@ -66,11 +63,16 @@ export default function TechShowcase() {
                           {p.eyebrow}
                         </span>
                         <span
-                          className={`block text-[11.5px] md:text-[12.5px] leading-[1.85] text-foreground-500 break-keep overflow-hidden transition-all duration-500 ${
-                            isActive ? 'max-h-24 opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
+                          className={`block overflow-hidden transition-all duration-500 ${
+                            isActive ? 'max-h-40 opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
                           }`}
                         >
-                          {p.desc}
+                          <span className="block text-[11.5px] md:text-[12.5px] leading-[1.85] text-foreground-500 break-keep">
+                            {p.desc}
+                          </span>
+                          <span className="mt-1.5 block text-[10.5px] md:text-[11px] leading-[1.7] text-foreground-600 break-keep">
+                            <span className="font-semibold text-foreground-700">핵심 가치:</span> {p.coreValue}
+                          </span>
                         </span>
                       </span>
                     </button>

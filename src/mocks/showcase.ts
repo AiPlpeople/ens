@@ -45,6 +45,7 @@ export type ShowcasePanel = {
   eyebrow: string;
   title: string;
   desc: string;
+  coreValue: string;
   href: string;
   image: string;
 };
@@ -52,33 +53,37 @@ export type ShowcasePanel = {
 export const showcasePanels: ShowcasePanel[] = [
   {
     no: '01',
-    eyebrow: 'Eco Insulation',
-    title: '친환경 절연 기술',
-    desc: 'SF6를 Dry Air로 대체해 온실가스 배출 없이 절연 성능을 유지하고, 설치 부피를 1/4로 줄였습니다.',
+    eyebrow: 'ECO-FRIENDLY INSULATION',
+    title: '친환경 전력설비 기술',
+    desc: '온실가스인 SF₆ 대신 건조공기를 사용하는 절연 기술로 전력설비의 환경 부담을 줄입니다.',
+    coreValue: '친환경 절연 · 설비 소형화',
     href: '/business/gis',
     image: localImage('switchgear-controls-closeup.webp'),
   },
   {
     no: '02',
-    eyebrow: 'Smart Diagnosis',
-    title: '실시간 안전진단',
-    desc: '무선 온도 · 습도 센서와 IR 열화상 데이터를 SDMS로 분석해 정전 위험을 미리 확인합니다.',
+    eyebrow: 'SMART SAFETY MONITORING',
+    title: '실시간 전력설비 안전진단',
+    desc: '전기설비의 온도, 습도, 열화상 데이터를 실시간으로 분석해 이상 징후를 조기에 발견하고 사고 예방을 지원합니다.',
+    coreValue: '이상 징후 감지 · 사고 예방',
     href: '/business/switchgear',
     image: localImage('power-monitoring-dashboard.webp'),
   },
   {
     no: '03',
-    eyebrow: 'Railway Power',
-    title: '철도 전력 설비',
-    desc: '29kV EGIS와 전철제어반, 스마트 검전 시스템으로 철도 변전 계통을 야간 무정전으로 전환합니다.',
+    eyebrow: 'RAILWAY POWER CONTROL',
+    title: '철도 전력 제어 기술',
+    desc: '철도 전용 개폐장치와 전철제어반, 스마트 검전 시스템을 통해 철도 운행에 필요한 전력을 안전하게 제어합니다.',
+    coreValue: '안정적인 철도 전력 공급 · 작업 안전',
     href: '/business/rail',
     image: localImage('railway-substation.webp'),
   },
   {
     no: '04',
-    eyebrow: 'Engineering',
-    title: '시공 · 솔루션',
-    desc: '전기 · 정보통신공사 시공과 안전진단 소프트웨어를 함께 공급해 설치 후에도 데이터로 관리합니다.',
+    eyebrow: 'INTEGRATED ENGINEERING',
+    title: '전력설비 통합 엔지니어링',
+    desc: '전력설비의 설계부터 제조, 시공, 원격 모니터링 및 유지보수까지 현장에 필요한 통합 솔루션을 제공합니다.',
+    coreValue: '통합 설비 구축 · 효율적인 운영 관리',
     href: '/business/solution',
     image: localImage('korean-engineer-installation.webp'),
   },
