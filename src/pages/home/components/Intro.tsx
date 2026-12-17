@@ -14,14 +14,14 @@ export default function Intro() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <SectionHead
           index="01"
-          eyebrow="About ENS"
+          eyebrow="ABOUT E&S ELECTRIC"
           title={
             <>
-              전력 설비 하나만
-              <br className="hidden md:block" /> 27년 만들어 왔습니다
+              1998년부터 산업의 전력을 책임지는
+              <br className="hidden md:block" /> 전력설비 전문 제조기업
             </>
           }
-          desc="설계부터 제조, 시공까지 한 회사가 끝까지 맡습니다. 공공시설과 철도, 데이터센터의 전력 계통을 안정적으로 지켜 온 시간입니다."
+          desc="전력설비의 설계, 제조, 시공부터 안전관리까지 현장에 필요한 전력 솔루션을 제공합니다."
           link={{ label: '회사소개', to: '/about' }}
         />
 
