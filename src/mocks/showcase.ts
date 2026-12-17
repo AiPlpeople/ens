@@ -17,14 +17,14 @@ export const heroSlides: HeroSlide[] = [
     caption: 'SF6 없이 절연하는 친환경 개폐장치',
     alt: '이엔에스일렉트릭 친환경 가스절연개폐장치 설비',
     image:
-      'https://public.readdy.ai/ai/img_res/edited_ac6e04fa626827621deb3af82629665c_275cadb4.jpg',
+      'https://readdy.ai/api/search-image?query=Wide%20professional%20photograph%20of%20a%20modern%2025.8kV%20dry-air%20gas-insulated%20switchgear%20cabinet%20inside%20a%20bright%20Korean%20electrical%20substation%2C%20clean%20white%20and%20silver%20metal%20panels%2C%20realistic%20industrial%20photography&width=1920&height=1080&seq=ens-github-hero-gis-01&orientation=landscape&nocache=true',
   },
   {
     label: '스마트 수배전반',
     caption: '실시간 안전진단을 결합한 배전 설비',
     alt: '이엔에스일렉트릭 스마트 수배전반 설비',
     image:
-      'https://public.readdy.ai/ai/img_res/edited_b3e6c91c72d0b8ddb4f41b74b88e58dc_0adf0a3b.jpg',
+      'https://readdy.ai/api/search-image?query=Wide%20professional%20photograph%20of%20smart%20power%20distribution%20switchgear%20with%20digital%20monitoring%20panel%20in%20a%20bright%20modern%20Korean%20electrical%20control%20room%2C%20clean%20steel%20cabinets%20and%20soft%20daylight%2C%20realistic%20industrial%20photography&width=1920&height=1080&seq=ens-github-hero-switchgear-01&orientation=landscape&nocache=true',
   },
   {
     label: '시공 · 유지보수',
