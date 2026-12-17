@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#eaf1f2"/><stop offset="1" stop-color="#adbcc0"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#aebbc0"/><stop offset="1" stop-color="#65757b"/></linearGradient>
+  </defs>
+  <path fill="url(#hall)" d="M0 0h1600v640H0z"/>
+  <path fill="url(#floor)" d="M0 640h1600v260H0z"/>
+  <path stroke="#fff" stroke-width="14" stroke-opacity=".65" d="M110 0v640m300-640v640m1080-640v640M410 0l250 640m580-640L990 640"/>
+  <g fill="#d9e1e0" stroke="#829397" stroke-width="5">
+    <path d="M160 430h195v210H160zM400 370h195v270H400zM640 310h195v330H640zM880 365h195v275H880zM1120 420h195v220h-195z"/>
+  </g>
+  <g fill="#293d45"><path d="M190 465h135v122H190zM430 405h135v172H430zM670 345h135v212H670zM910 400h135v177H910zM1150 455h135v122h-135z"/></g>
+  <g stroke="#536970" stroke-width="22"><path d="M100 160h1400M100 230h1400"/><path d="M225 138v-70m270 70V55m270 83V30m270 108V55m270 83V68"/></g>
+  <g stroke="#cfaa64" stroke-width="7"><path d="M120 195h1360M120 265h1360"/></g>
+  <path fill="#f4f7f5" d="M0 630h1600v16H0z"/>
+</svg>

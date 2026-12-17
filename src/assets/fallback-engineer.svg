@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="room" x2="0" y2="1"><stop stop-color="#e8f0f1"/><stop offset="1" stop-color="#c1ccce"/></linearGradient>
+    <linearGradient id="uniform" x2="1" y2="1"><stop stop-color="#79878b"/><stop offset="1" stop-color="#414f55"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#f4f6f3"/><stop offset="1" stop-color="#a8b6b9"/></linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h1600v900H0z"/>
+  <path stroke="#fff" stroke-width="15" stroke-opacity=".75" d="M100 0v900m340-900v900m-340-520h340m770-380v900m360-900v900m-360-520h360"/>
+  <path fill="#aab8bb" d="M0 710h1600v190H0z"/>
+  <path fill="url(#panel)" stroke="#87979b" stroke-width="5" d="M1035 95h480v675h-480z"/>
+  <g stroke="#829398" stroke-width="5"><path d="M1110 95v675m125-675v675m125-675v675M1035 245h480m-480 250h480"/></g>
+  <g fill="#4aa89a"><circle cx="1080" cy="185" r="17"/><circle cx="1195" cy="185" r="17"/><circle cx="1330" cy="185" r="17"/></g>
+  <path fill="url(#uniform)" d="M345 900c34-195 100-317 219-357l116-42 130 40c116 42 196 160 228 359H345z"/>
+  <path fill="#d6b69e" d="M575 272c0-112 60-184 151-184s150 72 150 184v88c0 100-65 178-150 178s-151-78-151-178v-88z"/>
+  <path fill="#f3f5f2" d="M548 270 573 125l91-75 127 17 74 97 14 111-47-22-31-99-120 51-92-2-41 67z"/>
+  <path fill="#37464d" d="m575 291-18-17 2 96 40 77 30 25-32-82-9-99zm282-1 19-17-2 96-40 77-30 25 32-82 9-99z"/>
+  <path fill="#d6b69e" d="M1116 510c40-10 78 7 110 43l61 67-35 42-91-49-69-27 24-76z"/>
+  <path fill="#637277" d="m1070 545 53-32 89 87-48 54-91-52-43-13 40-44z"/>
+  <path stroke="#dbe4e3" stroke-width="7" d="M710 538v115m-34 25h75"/>
+</svg>
