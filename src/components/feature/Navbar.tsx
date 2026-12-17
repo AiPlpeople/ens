@@ -1,0 +1,171 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { navGroups } from '@/mocks/home';
+import BrandMark from '@/components/feature/BrandMark';
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setActive(null);
+    setOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
+  const solid = scrolled || open;
+  const textColor = 'text-foreground-900';
+
+  return (
+    <header
+      className={`fixed top-0 left-0 w-full z-50 bg-background-50/95 backdrop-blur-sm transition-colors duration-300 ${
+        solid ? 'border-b border-background-200' : 'border-b border-background-100'
+      }`}
+      onMouseLeave={() => setActive(null)}
+    >
+      <nav className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6">
+        <Link to="/" className="group flex items-center gap-2.5 cursor-pointer shrink-0">
+          <BrandMark className="w-7 h-7 md:w-8 md:h-8 transition-transform duration-500 group-hover:rotate-[24deg]" />
+          <span className={`font-heading text-[14px] md:text-[15.5px] font-semibold tracking-[-0.02em] ${textColor}`}>E&amp;S ELECTRIC</span>
+        </Link>
+
+        <div className="flex items-center gap-2 md:gap-4 shrink-0 lg:mr-8 xl:mr-14">
+        <ul className="hidden lg:flex items-center gap-0.5 h-20 lg:mr-16 xl:mr-24">
+          {navGroups.map((g) => {
+            const isCurrent = location.pathname === g.href || location.pathname.startsWith(`${g.href}/`);
+            return (
+            <li key={g.label} className="relative h-full flex items-center" onMouseEnter={() => { if (!open) setActive(g.label); }}>
+              <Link
+                to={g.href}
+                className={`relative px-4 h-full flex items-center text-[13.5px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-colors ${
+                  active === g.label || isCurrent ? 'text-primary-700' : textColor
+                }`}
+              >
+                {g.label}
+                {isCurrent && (
+                  <span className="absolute bottom-6 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-accent-500" />
+                )}
+              </Link>
+              {!open && active === g.label && (
+                <div className="absolute top-20 left-0 min-w-[212px] bg-background-50 border border-background-200 rounded-md py-1.5">
+                  {g.items.map((it) => (
+                    <Link
+                      key={`${g.label}-${it.label}`}
+                      to={it.href}
+                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-[12.5px] text-foreground-700 hover:text-primary-800 hover:bg-background-100 whitespace-nowrap cursor-pointer transition-colors"
+                    >
+                      <span>{it.label}</span>
+                      {it.isNew && (
+                        <span className="px-1.5 py-0.5 rounded bg-accent-100 text-accent-800 text-[10px] font-medium">NEW</span>
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </li>
+            );
+          })}
+          <li className="h-full flex items-center pl-1">
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              className={`w-11 h-11 flex items-center justify-center text-2xl cursor-pointer transition-colors ${
+                active ? 'text-primary-700' : textColor
+              } hover:text-primary-700`}
+              aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+              aria-expanded={open}
+              onMouseEnter={() => setActive(null)}
+            >
+              <i className={open ? 'ri-close-line' : 'ri-menu-line'} />
+            </button>
+          </li>
+        </ul>
+
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className={`lg:hidden w-11 h-11 flex items-center justify-center text-2xl cursor-pointer ${textColor}`}
+            aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={open}
+          >
+            <i className={open ? 'ri-close-line' : 'ri-menu-line'} />
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <div className="bg-background-50 border-t border-background-200 overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] pb-safe">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 pt-2 md:pt-7 pb-4 md:pb-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-1">
+            {navGroups.map((g) => (
+              <div key={g.label} className="border-b border-background-200 py-3 lg:border-b-0 lg:py-0">
+                <Link
+                  to={g.href}
+                  className="flex items-center justify-between gap-3 py-1 text-[15px] font-semibold text-foreground-950 cursor-pointer"
+                >
+                  {g.label}
+                  <span className="w-4 h-4 flex items-center justify-center text-foreground-400 text-[15px]">
+                    <i className="ri-arrow-right-s-line" />
+                  </span>
+                </Link>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {g.items.map((it) => (
+                    <Link
+                      key={`m-${g.label}-${it.label}`}
+                      to={it.href}
+                      className="inline-flex items-center gap-1 rounded-md border border-background-200 bg-background-100 px-2.5 py-1.5 text-[12.5px] leading-none text-foreground-700 active:border-primary-300 active:text-primary-800 cursor-pointer"
+                    >
+                      {it.label}
+                      {it.isNew && <span className="text-accent-700 text-[9.5px] font-semibold">N</span>}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            </div>
+
+            <div className="mt-4 md:mt-7 grid grid-cols-1 sm:grid-cols-2 gap-2 md:max-w-lg">
+              <Link
+                to="/support/contact"
+                className="flex items-center justify-center gap-2 py-3.5 rounded-md bg-primary-600 text-background-50 text-[14px] font-medium cursor-pointer"
+              >
+                <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>
+                견적 · 기술 문의
+              </Link>
+              <a
+                href="tel:0314818611"
+                className="flex items-center justify-center gap-2 py-3.5 rounded-md border border-background-300 text-foreground-900 text-[14px] cursor-pointer active:bg-background-100"
+              >
+                <span className="w-4 h-4 flex items-center justify-center text-primary-700"><i className="ri-phone-line" /></span>
+                031-481-8611
+              </a>
+            </div>
+
+            <p className="mt-4 text-[11px] leading-relaxed text-foreground-500 break-keep">
+              경기 안산시 단원구 범지기로 13 · 평일 09:00 ~ 18:00
+            </p>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

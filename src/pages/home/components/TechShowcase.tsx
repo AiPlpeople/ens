@@ -1,0 +1,127 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { showcasePanels } from '@/mocks/showcase';
+import SectionHead from './SectionHead';
+
+export default function TechShowcase() {
+  const [active, setActive] = useState(0);
+  const current = showcasePanels[active];
+
+  return (
+    <section className="bg-background-50 py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <SectionHead
+          index="03"
+          eyebrow="Core Technology"
+          title={
+            <>
+              네 가지 기술로
+              <br className="md:hidden" /> 전력 설비를 완성합니다
+            </>
+          }
+          desc="친환경 절연, 실시간 진단, 철도 전력, 시공 솔루션. 왼쪽 목록에서 항목을 선택하면 오른쪽 이미지와 설명이 바뀝니다."
+          link={{ label: '기술 자료', to: '/support/downloads' }}
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <div className="reveal lg:col-span-5 order-2 lg:order-1">
+            <ul className="border-t border-foreground-200">
+              {showcasePanels.map((p, i) => {
+                const isActive = active === i;
+                return (
+                  <li key={p.no} className="border-b border-foreground-200">
+                    <button
+                      type="button"
+                      onClick={() => setActive(i)}
+                      onMouseEnter={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      aria-pressed={isActive}
+                      className="group w-full text-left cursor-pointer py-4 md:py-5 flex items-start gap-4"
+                    >
+                      <span
+                        className={`font-display text-[10px] font-semibold leading-6 tracking-[0.12em] shrink-0 transition-colors ${
+                          isActive ? 'text-accent-600' : 'text-foreground-300'
+                        }`}
+                      >
+                        {p.no}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center justify-between gap-3">
+                          <span
+                            className={`font-heading text-[15px] md:text-[17px] font-semibold tracking-[-0.015em] transition-colors ${
+                              isActive ? 'text-foreground-950' : 'text-foreground-600 group-hover:text-foreground-900'
+                            }`}
+                          >
+                            {p.title}
+                          </span>
+                          <span
+                            className={`w-4 h-4 shrink-0 flex items-center justify-center transition-all ${
+                              isActive ? 'text-accent-600 translate-x-0' : 'text-foreground-300 group-hover:translate-x-0.5'
+                            }`}
+                          >
+                            <i className={isActive ? 'ri-arrow-right-up-line' : 'ri-arrow-right-line'} />
+                          </span>
+                        </span>
+                        <span className="mt-1 block font-tech text-[9px] uppercase tracking-[0.2em] text-foreground-400">
+                          {p.eyebrow}
+                        </span>
+                        <span
+                          className={`block text-[11.5px] md:text-[12.5px] leading-[1.85] text-foreground-500 break-keep overflow-hidden transition-all duration-500 ${
+                            isActive ? 'max-h-24 opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
+                          }`}
+                        >
+                          {p.desc}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <Link
+              to={current.href}
+              className="group mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-md border border-foreground-300 hover:border-accent-500 hover:text-accent-700 text-[12px] text-foreground-800 whitespace-nowrap cursor-pointer transition-colors"
+            >
+              {current.title} 자세히 보기
+              <span className="w-3.5 h-3.5 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                <i className="ri-arrow-right-line" />
+              </span>
+            </Link>
+          </div>
+
+          <div className="reveal lg:col-span-7 order-1 lg:order-2">
+            <div className="relative w-full h-[232px] sm:h-[320px] md:h-[460px] overflow-hidden rounded-lg bg-background-200">
+              {showcasePanels.map((p, i) => (
+                <img
+                  key={p.no}
+                  src={p.image}
+                  alt={`이엔에스일렉트릭 ${p.title}`}
+                  title={`이엔에스일렉트릭 ${p.title} - 전력 설비 기술`}
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-700 ease-out ${
+                    active === i ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              ))}
+              <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
+                <div className="rounded-md bg-background-50/95 backdrop-blur-sm px-4 py-3 flex items-end justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-[9.5px] uppercase tracking-[0.2em] text-accent-700">
+                      {current.no} · {current.eyebrow}
+                    </p>
+                    <h3 className="mt-1 font-heading text-[17px] md:text-[22px] font-bold text-foreground-950 break-keep">
+                      {current.title}
+                    </h3>
+                  </div>
+                  <span className="font-display text-[10px] font-semibold tracking-[0.1em] text-foreground-500 shrink-0 hidden sm:block">
+                    {String(active + 1).padStart(2, '0')} / {String(showcasePanels.length).padStart(2, '0')}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

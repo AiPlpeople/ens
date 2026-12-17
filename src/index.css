@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --font-label: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+  --font-display: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+
+  --background-50: 0.988 0.002 250;
+  --background-100: 0.966 0.003 250;
+  --background-200: 0.932 0.004 250;
+  --background-300: 0.885 0.005 250;
+  --background-400: 0.8 0.006 250;
+  --background-500: 0.7 0.007 250;
+  --background-600: 0.58 0.008 250;
+  --background-700: 0.47 0.008 250;
+  --background-800: 0.36 0.008 250;
+  --background-900: 0.26 0.008 250;
+  --background-950: 0.19 0.008 250;
+
+  --primary-50: 0.966 0.006 258;
+  --primary-100: 0.922 0.012 258;
+  --primary-200: 0.85 0.02 258;
+  --primary-300: 0.72 0.03 258;
+  --primary-400: 0.56 0.04 258;
+  --primary-500: 0.4 0.05 259;
+  --primary-600: 0.33 0.045 260;
+  --primary-700: 0.27 0.04 261;
+  --primary-800: 0.22 0.034 262;
+  --primary-900: 0.18 0.028 263;
+  --primary-950: 0.135 0.024 264;
+
+  --accent-50: 0.968 0.008 264;
+  --accent-100: 0.93 0.019 264;
+  --accent-200: 0.87 0.033 264;
+  --accent-300: 0.76 0.052 264;
+  --accent-400: 0.6 0.076 264;
+  --accent-500: 0.47 0.095 264;
+  --accent-600: 0.39 0.086 265;
+  --accent-700: 0.32 0.073 266;
+  --accent-800: 0.26 0.061 266;
+  --accent-900: 0.21 0.05 266;
+  --accent-950: 0.16 0.04 267;
+
+  --secondary-50: 0.972 0.004 80;
+  --secondary-100: 0.942 0.006 80;
+  --secondary-200: 0.895 0.008 80;
+  --secondary-300: 0.825 0.01 80;
+  --secondary-400: 0.715 0.011 80;
+  --secondary-500: 0.6 0.012 80;
+  --secondary-600: 0.5 0.012 80;
+  --secondary-700: 0.41 0.012 80;
+  --secondary-800: 0.33 0.012 80;
+  --secondary-900: 0.26 0.012 80;
+  --secondary-950: 0.19 0.012 80;
+
+  --foreground-50: 0.966 0.002 250;
+  --foreground-100: 0.925 0.003 250;
+  --foreground-200: 0.86 0.004 250;
+  --foreground-300: 0.74 0.005 250;
+  --foreground-400: 0.62 0.006 250;
+  --foreground-500: 0.52 0.007 250;
+  --foreground-600: 0.43 0.008 250;
+  --foreground-700: 0.35 0.009 250;
+  --foreground-800: 0.27 0.01 250;
+  --foreground-900: 0.21 0.011 250;
+  --foreground-950: 0.15 0.012 250;
+}
+
+body {
+  font-family: var(--font-body);
+  background: oklch(var(--background-50));
+  color: oklch(var(--foreground-950));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 숫자 · 영문 라벨용 디스플레이 (고딕) */
+.font-display-serif {
+  font-family: var(--font-display);
+  font-feature-settings: 'lnum' 1, 'pnum' 1, 'tnum' 1;
+}
+
+/* 기술 라벨 */
+.font-tech {
+  font-family: var(--font-label);
+  letter-spacing: 0.14em;
+}
+
+/* 엔지니어링 도면 느낌의 얇은 격자 */
+.tech-grid {
+  background-image: repeating-linear-gradient(
+    to right,
+    oklch(var(--foreground-950) / 0.055) 0 1px,
+    transparent 1px 72px
+  );
+}
+.tech-grid-light {
+  background-image: repeating-linear-gradient(
+    to right,
+    oklch(var(--background-50) / 0.08) 0 1px,
+    transparent 1px 72px
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+section[id], div[id] { scroll-margin-top: 80px; }
+
+/* 모바일 하단 고정 바가 콘텐츠를 가리지 않도록 하는 안전 여백 */
+.pb-safe { padding-bottom: calc(0.375rem + env(safe-area-inset-bottom)); }
+.pb-safe-page { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+.pb-safe-footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+
+@media (min-width: 1024px) {
+  .pb-safe-page { padding-bottom: 0; }
+  .pb-safe-footer { padding-bottom: 2.75rem; }
+}
+
+@media (max-width: 767px) {
+  .tech-grid {
+    background-image: repeating-linear-gradient(
+      to right,
+      oklch(var(--foreground-950) / 0.05) 0 1px,
+      transparent 1px 48px
+    );
+  }
+  .reveal { transition-duration: 0.6s; transform: translateY(18px); }
+
+  /* iOS가 입력창 포커스 시 화면을 확대하지 않도록 16px 유지 */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.9s ease both; }
+
+@keyframes heroProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-hero-progress { animation: heroProgress 6s linear both; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* 기술 섹션: 4개 패널 아코디언 슬라이드 */
+.tech-accordion .tech-panel {
+  height: 250px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .tech-accordion .tech-panel {
+    height: 100%;
+    flex: 1 1 0%;
+    transition: flex-grow 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .tech-accordion .tech-panel.is-active {
+    flex-grow: 3.6;
+  }
+}
+
+@keyframes techProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-tech-progress {
+  animation: techProgress 6s linear forwards;
+}
+
+/* horizontal slider without visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── 공약 책자: 펼친 종이의 겹침과 책등 음영 ── */
+.book-pages {
+  position: relative;
+  background: oklch(var(--background-50));
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 oklch(var(--background-300)),
+    0 16px 34px -20px oklch(var(--foreground-950) / 0.42),
+    0 3px 8px -5px oklch(var(--foreground-950) / 0.22);
+}
+
+@media (min-width: 768px) {
+  .book-pages::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 64px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 4;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      oklch(var(--foreground-950) / 0.05) 34%,
+      oklch(var(--foreground-950) / 0.12) 50%,
+      oklch(var(--foreground-950) / 0.05) 66%,
+      transparent 100%
+    );
+  }
+
+  .book-stack::before,
+  .book-stack::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 9px;
+    height: 12px;
+    border-radius: 0 0 5px 5px;
+    background: oklch(var(--background-200));
+    border: 1px solid oklch(var(--background-300) / 0.7);
+    border-top: 0;
+    z-index: 0;
+  }
+
+  .book-stack::after {
+    left: 20px;
+    right: 20px;
+    bottom: 3px;
+    background: oklch(var(--background-300) / 0.85);
+  }
+}
+
+@keyframes bookTurn {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.994); }
+  to { opacity: 1; transform: none; }
+}
+.animate-book-turn { animation: bookTurn 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* anti-spam honeypot field (visually hidden, still a normal text input) */
+.biz-field-extra {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

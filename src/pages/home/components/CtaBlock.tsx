@@ -1,0 +1,103 @@
+import { Link } from 'react-router-dom';
+import { contactInfo, departments } from '@/mocks/home';
+
+export default function CtaBlock() {
+  return (
+    <section className="bg-background-100 py-16 md:py-24">
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        <div className="reveal flex items-center justify-between gap-4 border-b border-foreground-200 pb-3.5">
+          <p className="flex items-center gap-3">
+            <span className="font-tech text-[10.5px] tracking-[0.18em] text-accent-600">05</span>
+            <span className="w-px h-3 bg-foreground-300" />
+            <span className="font-tech text-[9.5px] md:text-[10px] tracking-[0.26em] uppercase text-foreground-500">
+              Contact
+            </span>
+          </p>
+          <span className="font-tech text-[9.5px] tracking-[0.14em] uppercase text-foreground-400 whitespace-nowrap">
+            Reply within 1 business day
+          </span>
+        </div>
+
+        <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div className="lg:col-span-7">
+            <h2 className="font-heading text-[25px] leading-[1.36] md:text-[38px] md:leading-[1.3] font-bold tracking-[-0.03em] text-foreground-950 break-keep">
+              현장 조건만 알려주시면
+              <br />
+              반 구성과 견적을 제안합니다
+            </h2>
+            <p className="mt-4 max-w-lg text-[12.5px] md:text-[13.5px] leading-[1.95] text-foreground-600 break-keep">
+              수전 용량, 설치 공간, 납기 일정을 정리해 문의해 주시면 영업일 기준 1일 내에 담당자가 연락드립니다.
+            </p>
+
+            <div className="mt-7 md:mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <Link
+                to="/support/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3.5 rounded-md bg-accent-600 hover:bg-accent-500 text-background-50 text-[13.5px] sm:text-[13px] font-medium tracking-wide whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>
+                견적 문의하기
+              </Link>
+              <Link
+                to="/support/downloads"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3.5 rounded-md border border-foreground-300 hover:border-accent-500 hover:text-accent-700 text-[13.5px] sm:text-[13px] text-foreground-800 whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <span className="w-4 h-4 flex items-center justify-center"><i className="ri-download-2-line" /></span>
+                카탈로그 · 자료실
+              </Link>
+            </div>
+
+            <div className="mt-9 md:mt-12 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+              <span className="font-tech text-[9.5px] uppercase tracking-[0.2em] text-foreground-400">
+                Departments
+              </span>
+              {departments.map((d) => (
+                <Link
+                  key={d.name}
+                  to="/support/departments"
+                  className="group inline-flex items-center gap-1.5 text-[11.5px] text-foreground-600 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  <span className="w-1 h-1 rounded-full bg-foreground-400 group-hover:bg-accent-500 transition-colors" />
+                  {d.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-lg border border-foreground-200 bg-background-50 p-5 md:p-6">
+              <p className="font-tech text-[9.5px] uppercase tracking-[0.22em] text-foreground-400">
+                Head Office · Plant
+              </p>
+              <ul className="mt-4">
+                {contactInfo.map((c) => (
+                  <li key={c.label} className="flex items-start gap-3.5 border-b border-foreground-200 py-3.5 last:border-b-0">
+                    <span className="w-4 h-4 mt-0.5 shrink-0 flex items-center justify-center text-accent-600 text-[13px]">
+                      <i className={c.icon} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-tech text-[9px] uppercase tracking-[0.18em] text-foreground-400">
+                        {c.label}
+                      </p>
+                      <p className="mt-1 text-[12.5px] md:text-[13px] font-medium text-foreground-900 leading-snug break-keep">
+                        {c.value}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to="/about/location"
+                className="group mt-4 flex items-center justify-between gap-3 pt-1 text-[11.5px] text-foreground-700 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors"
+              >
+                오시는 길 · 지도에서 보기
+                <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                  <i className="ri-arrow-right-line" />
+                </span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

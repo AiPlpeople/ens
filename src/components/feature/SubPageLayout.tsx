@@ -1,0 +1,66 @@
+import type { ReactNode } from 'react';
+import Navbar from '@/components/feature/Navbar';
+import Footer from '@/components/feature/Footer';
+import MobileActionBar from '@/components/feature/MobileActionBar';
+import PageHero from '@/components/feature/PageHero';
+import PageCta from '@/components/feature/PageCta';
+import SubNav from '@/components/feature/SubNav';
+import useReveal from '@/hooks/useReveal';
+import useScrollToSection from '@/hooks/useScrollToSection';
+import usePageTitle from '@/hooks/usePageTitle';
+import { navGroups } from '@/mocks/home';
+
+type SubPageLayoutProps = {
+  groupLabel: string;
+  pageLabel: string;
+  eyebrow: string;
+  title: string;
+  desc: string;
+  image: string;
+  documentTitle: string;
+  cta: { title: string; desc: string };
+  children: ReactNode;
+};
+
+export default function SubPageLayout({
+  groupLabel,
+  pageLabel,
+  eyebrow,
+  title,
+  desc,
+  image,
+  documentTitle,
+  cta,
+  children,
+}: SubPageLayoutProps) {
+  useReveal();
+  useScrollToSection();
+  usePageTitle(documentTitle);
+
+  const group = navGroups.find((g) => g.label === groupLabel);
+  const items = group?.items ?? [];
+
+  return (
+    <div className="min-h-screen bg-background-50">
+      <Navbar />
+      <main>
+        <PageHero
+          eyebrow={eyebrow}
+          title={title}
+          desc={desc}
+          image={image}
+          breadcrumb={[
+            { label: '홈', href: '/' },
+            { label: groupLabel, href: group?.href ?? '/' },
+            { label: pageLabel },
+          ]}
+        />
+        <SubNav items={items} />
+        {children}
+        <PageCta title={cta.title} desc={cta.desc} />
+      </main>
+      <Footer />
+      <MobileActionBar />
+    </div>
+  );
+}
