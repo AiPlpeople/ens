@@ -4,34 +4,42 @@ const credentials = [
   {
     no: '01',
     icon: 'ri-leaf-line',
-    title: 'SF6-free 친환경 GIS',
-    desc: 'Dry Air 절연으로 온실가스 배출 없이 절연 성능을 유지합니다.',
+    eyebrow: 'ECO-FRIENDLY TECHNOLOGY',
+    title: 'SF₆-free 친환경 전력 기술',
+    desc: '온실가스인 SF₆ 대신 건조공기를 사용하는 절연 기술로 전력설비의 환경 부담을 줄입니다.',
     image: `${import.meta.env.BASE_URL}images/outdoor-gis-equipment.webp`,
     href: '/esg/green',
+    linkLabel: '친환경 기술 자세히 보기',
   },
   {
     no: '02',
     icon: 'ri-award-line',
-    title: '조달청 혁신제품',
-    desc: '스마트 안전 배전반이 혁신제품으로 지정되어 수의계약이 가능합니다.',
+    eyebrow: 'INNOVATIVE PRODUCT',
+    title: '조달청 지정 혁신제품',
+    desc: '실시간 안전진단 기술을 적용한 스마트 안전 배전반으로 제품의 혁신성을 인정받았습니다.',
     image: `${import.meta.env.BASE_URL}images/switchgear-corridor.webp`,
-    href: '/about/certifications',
+    href: '/pr/public',
+    linkLabel: '혁신제품 자세히 보기',
   },
   {
     no: '03',
     icon: 'ri-verified-badge-line',
-    title: 'SW 품질인증 1등급 2건',
-    desc: 'SDMS · DCMS 소프트웨어로 설비 상태를 실시간 진단하고 관리합니다.',
+    eyebrow: 'CERTIFIED SOFTWARE',
+    title: 'SW 품질인증 1등급',
+    desc: '전력설비 안전진단 및 도어안전관제 소프트웨어 2종의 품질인증 1등급을 획득했습니다.',
     image: `${import.meta.env.BASE_URL}images/power-monitoring-dashboard.webp`,
-    href: '/rnd/lab',
+    href: '/about/certifications',
+    linkLabel: '인증 현황 자세히 보기',
   },
   {
     no: '04',
     icon: 'ri-building-4-line',
-    title: '시공 · 정부 지정 실적',
-    desc: '전기공사 시공 등록과 공공기관 납품 실적을 함께 보유합니다.',
+    eyebrow: 'ENGINEERING EXPERIENCE',
+    title: '전력설비 구축 및 납품 역량',
+    desc: '전기공사 및 정보통신공사 등록과 공공기관 납품 경험을 바탕으로 현장 맞춤형 전력설비를 구축합니다.',
     image: `${import.meta.env.BASE_URL}images/public-institution.webp`,
-    href: '/pr/public',
+    href: '/pr/cases',
+    linkLabel: '주요 납품 실적 보기',
   },
 ];
 
@@ -63,8 +71,7 @@ export default function Strength() {
             Proof, not spec sheet
           </p>
           <h2 className="mt-4 font-heading text-[26px] leading-[1.34] md:text-[40px] md:leading-[1.28] font-bold tracking-[-0.035em] text-foreground-950 break-keep">
-            스펙이 아니라
-            <br className="md:hidden" /> 인증으로 증명합니다
+            제품 경쟁력과 기술력을 객관적인 근거로 증명합니다.
           </h2>
           <p className="mx-auto mt-4 md:mt-5 max-w-xl text-[12.5px] md:text-[13.5px] leading-[1.95] text-foreground-600 break-keep">
             친환경 절연 기술과 안전진단 소프트웨어, 공공조달 자격을 함께 갖춘 회사는 많지 않습니다.
@@ -98,9 +105,9 @@ export default function Strength() {
                 <p className="mt-1.5 text-[10px] leading-[1.75] text-foreground-600 break-keep line-clamp-2">
                   {c.desc}
                 </p>
-                <span className="mt-auto pt-2.5 inline-flex items-center gap-1 text-[9px] tracking-[0.08em] uppercase text-foreground-500 group-hover:text-accent-700 transition-colors">
-                  자세히 보기
-                  <span className="w-2 h-px bg-current group-hover:w-3.5 transition-all" />
+                <span className="mt-auto pt-2.5 inline-flex items-center gap-1 text-[9px] tracking-[0.08em] text-foreground-500 group-hover:text-accent-700 transition-colors">
+                  {c.linkLabel}
+                  <i className="ri-arrow-right-line transition-transform group-hover:translate-x-0.5" />
                 </span>
               </div>
             </Link>
