@@ -1,6 +1,8 @@
 const localPhoto = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
 
-export type HubCard = { label: string; href: string; icon: string; desc: string };
+export type HubCard = { eyebrow?: string; label: string; href: string; icon: string; desc: string };
+
+export type HubPrinciple = { title: string; desc: string; image: string; alt: string };
 
 export type HubContent = {
   groupLabel: string;
@@ -8,8 +10,11 @@ export type HubContent = {
   title: string;
   desc: string;
   image: string;
+  introEyebrow?: string;
   introTitle: string;
-  introDesc: string;
+  introDesc?: string;
+  introParagraphs?: string[];
+  principles?: HubPrinciple[];
   cards: HubCard[];
   cta: { title: string; desc: string };
   documentTitle: string;
@@ -18,20 +23,44 @@ export type HubContent = {
 export const hubContents: Record<string, HubContent> = {
   회사소개: {
     groupLabel: '회사소개',
-    eyebrow: 'About Us',
-    title: '전력 설비 하나만 27년, 이엔에스일렉트릭',
-    desc: '1998년 설립 이후 수배전반과 가스절연개폐장치를 직접 설계·제조해 왔습니다. 회사가 걸어온 길과 일하는 방식을 페이지별로 정리했습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Clean%20modern%20electrical%20equipment%20factory%20production%20line%20with%20steel%20switchgear%20assemblies%20and%20workers%20in%20blue%20uniforms%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20industrial%20photography&width=1600&height=900&seq=ens-about-hub&orientation=landscape',
-    introTitle: '회사소개',
-    introDesc: '대표 인사말부터 연혁, 인증현황, 주요 고객사, 복리후생, 사업장 안내까지 필요한 항목을 골라 확인하세요.',
+    eyebrow: 'ABOUT E&S ELECTRIC',
+    title: '산업의 성장과 함께해 온 전력설비 전문 제조기업',
+    desc: '1998년 설립 이후 전력 공급과 제어에 필요한 핵심 설비를 개발하고 생산해 왔습니다. 안전하고 효율적인 전력 기술로 산업의 발전과 지속 가능한 미래를 만들어 갑니다.',
+    image: localPhoto('switchgear-factory.webp'),
+    introEyebrow: 'WHO WE ARE',
+    introTitle: '전기를 연결하는 기술, 산업을 움직이는 힘',
+    introParagraphs: [
+      '이엔에스일렉트릭은 수배전반, 친환경 가스절연개폐장치, 철도 전력 제어설비, 부스덕트 등을 설계하고 제조하는 전력설비 전문기업입니다.',
+      '산업시설, 공공시설, 철도, 데이터센터 및 신재생에너지 분야에 필요한 전력설비를 공급합니다.',
+      '자체 연구개발과 제조 역량을 기반으로 전력설비의 안전성, 효율성, 환경성을 높이는 기술을 개발하고 있습니다.',
+    ],
+    principles: [
+      {
+        title: '안전과 신뢰',
+        desc: '고객의 안전과 제품의 품질을 최우선으로 생각합니다.',
+        image: localPhoto('about-safety-trust.png'),
+        alt: '전력설비 현장에서 작업하는 기술자',
+      },
+      {
+        title: '기술과 혁신',
+        desc: '지속적인 연구개발을 통해 변화하는 산업의 전력 수요에 대응합니다.',
+        image: localPhoto('about-technology-innovation.png'),
+        alt: '전력 기술을 연구하는 엔지니어',
+      },
+      {
+        title: '지속 가능한 미래',
+        desc: '친환경 전력 기술을 통해 산업과 환경이 함께 발전하는 미래를 지향합니다.',
+        image: localPhoto('about-sustainable-future.png'),
+        alt: '친환경 전력 인프라와 에너지 저장 시스템',
+      },
+    ],
     cards: [
-      { label: '인사말', href: '/about/greeting', icon: 'ri-chat-quote-line', desc: '설립 이념과 경영 방침을 대표가 직접 전합니다.' },
-      { label: '연혁', href: '/about/history', icon: 'ri-history-line', desc: '1998년 설립부터 2026년 인증까지 주요 기록.' },
-      { label: '인증현황', href: '/about/certifications', icon: 'ri-award-line', desc: 'ISO·KC·SW 품질인증까지 인증서 21종을 한눈에.' },
-      { label: '주요 고객사', href: '/about/clients', icon: 'ri-building-2-line', desc: '공공·철도·데이터센터 등 함께한 고객과 실적.' },
-      { label: '복리후생', href: '/about/benefits', icon: 'ri-heart-3-line', desc: '구성원이 오래 일할 수 있도록 만든 제도와 환경.' },
-      { label: '사업장 소개', href: '/about/location', icon: 'ri-map-pin-line', desc: '안산 본사·공장과 연구소 위치를 안내합니다.' },
+      { eyebrow: 'CEO MESSAGE', label: '대표이사 인사말', href: '/about/greeting', icon: 'ri-chat-quote-line', desc: '고객과의 신뢰를 바탕으로 성장해 온 이엔에스일렉트릭의 경영 철학과 미래 비전을 소개합니다.' },
+      { eyebrow: 'OUR HISTORY', label: '기업 연혁', href: '/about/history', icon: 'ri-history-line', desc: '1998년 설립부터 전력설비 기술 개발과 사업 영역 확장에 이르기까지 기업의 성장 과정을 소개합니다.' },
+      { eyebrow: 'CERTIFICATIONS', label: '인증 및 기술 현황', href: '/about/certifications', icon: 'ri-award-line', desc: '제품의 품질과 기술 경쟁력을 보여주는 국내외 인증 및 기술 관련 인증 현황을 소개합니다.' },
+      { eyebrow: 'OUR CLIENTS', label: '주요 고객사', href: '/about/clients', icon: 'ri-building-2-line', desc: '산업시설, 공공기관, 철도 등 다양한 분야에서 이엔에스일렉트릭과 함께해 온 고객사를 소개합니다.' },
+      { eyebrow: 'PEOPLE & CULTURE', label: '기업문화 및 복리후생', href: '/about/benefits', icon: 'ri-heart-3-line', desc: '구성원의 안전과 성장, 일과 삶의 균형을 중요하게 생각하는 기업문화를 소개합니다.' },
+      { eyebrow: 'OUR FACILITIES', label: '사업장 및 생산시설', href: '/about/location', icon: 'ri-map-pin-line', desc: '전력설비의 연구개발, 설계, 생산 및 품질관리를 수행하는 사업장을 소개합니다.' },
     ],
     cta: {
       title: '회사소개서가 필요하신가요?',
