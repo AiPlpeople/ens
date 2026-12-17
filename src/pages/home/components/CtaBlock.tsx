@@ -10,7 +10,7 @@ export default function CtaBlock() {
             <span className="font-tech text-[10.5px] tracking-[0.18em] text-accent-600">05</span>
             <span className="w-px h-3 bg-foreground-300" />
             <span className="font-tech text-[9.5px] md:text-[10px] tracking-[0.26em] uppercase text-foreground-500">
-              Contact
+              Contact Us
             </span>
           </p>
           <span className="font-tech text-[9.5px] tracking-[0.14em] uppercase text-foreground-400 whitespace-nowrap">
@@ -21,12 +21,12 @@ export default function CtaBlock() {
         <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-7">
             <h2 className="font-heading text-[25px] leading-[1.36] md:text-[38px] md:leading-[1.3] font-bold tracking-[-0.03em] text-foreground-950 break-keep">
-              현장 조건만 알려주시면
+              고객의 현장에 최적화된
               <br />
-              반 구성과 견적을 제안합니다
+              전력 솔루션을 제안합니다.
             </h2>
             <p className="mt-4 max-w-lg text-[12.5px] md:text-[13.5px] leading-[1.95] text-foreground-600 break-keep">
-              수전 용량, 설치 공간, 납기 일정을 정리해 문의해 주시면 영업일 기준 1일 내에 담당자가 연락드립니다.
+              제품 선정부터 설계, 제작, 설치까지 고객의 요구사항과 현장 환경에 맞는 전력설비를 제안합니다. 제품 및 기술에 관한 궁금한 사항을 문의해 주세요.
             </p>
 
             <div className="mt-7 md:mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
@@ -35,14 +35,14 @@ export default function CtaBlock() {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3.5 rounded-md bg-accent-600 hover:bg-accent-500 text-background-50 text-[13.5px] sm:text-[13px] font-medium tracking-wide whitespace-nowrap cursor-pointer transition-colors"
               >
                 <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>
-                견적 문의하기
+                제품 · 기술 상담
               </Link>
               <Link
                 to="/support/downloads"
                 className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3.5 rounded-md border border-foreground-300 hover:border-accent-500 hover:text-accent-700 text-[13.5px] sm:text-[13px] text-foreground-800 whitespace-nowrap cursor-pointer transition-colors"
               >
                 <span className="w-4 h-4 flex items-center justify-center"><i className="ri-download-2-line" /></span>
-                카탈로그 · 자료실
+                제품 카탈로그
               </Link>
             </div>
 
