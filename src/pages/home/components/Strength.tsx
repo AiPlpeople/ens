@@ -71,7 +71,7 @@ export default function Strength() {
             Proof, not spec sheet
           </p>
           <h2 className="mt-4 font-heading text-[26px] leading-[1.34] md:text-[40px] md:leading-[1.28] font-bold tracking-[-0.035em] text-foreground-950 break-keep">
-            제품 경쟁력과 기술력을 객관적인 근거로 증명합니다.
+            제품 경쟁력과 기술력으로 증명합니다.
           </h2>
           <p className="mx-auto mt-4 md:mt-5 max-w-xl text-[12.5px] md:text-[13.5px] leading-[1.95] text-foreground-600 break-keep">
             친환경 절연 기술과 안전진단 소프트웨어, 공공조달 자격을 함께 갖춘 회사는 많지 않습니다.
