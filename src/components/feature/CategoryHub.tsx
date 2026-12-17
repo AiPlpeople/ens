@@ -19,9 +19,9 @@ export default function CategoryHub({
   image,
   introEyebrow,
   introTitle,
+  introImage,
   introDesc,
   introParagraphs,
-  principles,
   cards,
   cta,
   documentTitle,
@@ -32,6 +32,13 @@ export default function CategoryHub({
 
   const group = navGroups.find((g) => g.label === groupLabel);
   const items = group?.items ?? [];
+  const introBody = (
+    <div className="text-[13px] md:text-sm text-foreground-600 max-w-md leading-relaxed break-keep space-y-3">
+      {introParagraphs
+        ? introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+        : introDesc && <p>{introDesc}</p>}
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-background-50">
@@ -48,39 +55,32 @@ export default function CategoryHub({
 
         <section className="bg-background-50 py-16 md:py-20">
           <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
-              <div>
-                <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
-                <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
-                  {introTitle}
-                </h2>
+            {introImage ? (
+              <div className="reveal grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-8 mb-10 md:mb-12">
+                <div className="md:col-span-4">
+                  <img
+                    src={introImage.src}
+                    alt={introImage.alt}
+                    className="w-full aspect-[4/5] rounded-lg object-cover"
+                  />
+                </div>
+                <div className="md:col-span-7 md:col-start-6 md:pl-2">
+                  <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
+                  <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950 break-keep">
+                    {introTitle}
+                  </h2>
+                  <div className="mt-4">{introBody}</div>
+                </div>
               </div>
-              <div className="text-[13px] md:text-sm text-foreground-600 max-w-md leading-relaxed break-keep space-y-3">
-                {introParagraphs
-                  ? introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-                  : introDesc && <p>{introDesc}</p>}
-              </div>
-            </div>
-
-            {principles && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 mb-10 md:mb-12">
-                {principles.map((principle) => (
-                  <article key={principle.title} className="reveal overflow-hidden rounded-lg">
-                    <div className="aspect-[4/3] overflow-hidden rounded-lg bg-background-100">
-                      <img
-                        src={principle.image}
-                        alt={principle.alt}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <h3 className="mt-3 font-heading text-base font-semibold text-foreground-950">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-1 text-[13px] leading-relaxed text-foreground-700 break-keep">
-                      {principle.desc}
-                    </p>
-                  </article>
-                ))}
+            ) : (
+              <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
+                <div>
+                  <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
+                  <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
+                    {introTitle}
+                  </h2>
+                </div>
+                {introBody}
               </div>
             )}
 
