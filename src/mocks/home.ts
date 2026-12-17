@@ -726,11 +726,11 @@ export type BusinessCategory = {
 export const businessCategories: BusinessCategory[] = [
   {
     slug: 'switchgear',
-    name: '수배전반',
-    tag: '배전 설비',
-    headline: '실시간 안전진단을 결합한 스마트 수배전반',
+    name: '스마트 수배전반',
+    tag: '전력 공급 및 분배',
+    headline: '공장과 건물에 필요한 전기를 안전하게 분배하는 설비',
     summary:
-      '수전 · 배전 · 분전반을 현장 조건에 맞춰 설계·제조합니다. 무선 센서와 안전진단 소프트웨어를 결합해 정전 위험을 미리 확인합니다.',
+      '외부에서 공급받은 전기를 시설과 장비에 분배하고, 실시간 안전진단으로 전기설비의 이상 징후를 확인합니다.',
     image: localPhoto('switchgear-panels.webp'),
     points: [
       { icon: 'ri-radar-line', title: '실시간 안전진단', desc: '무선 온도 · 습도 센서와 IR 열화상으로 설비 상태를 상시 확인합니다.' },
@@ -749,12 +749,12 @@ export const businessCategories: BusinessCategory[] = [
   },
   {
     slug: 'gis',
-    name: '가스절연개폐장치',
-    tag: '대표 제품',
-    headline: 'SF6를 Dry Air로 바꾼 25.8kV EGIS',
+    name: '친환경 가스절연개폐장치(GIS)',
+    tag: '친환경 전력 제어',
+    headline: '변전소와 산업시설의 고압 전기를 연결하고 차단하는 설비',
     summary:
-      '온실가스 배출이 큰 SF6 가스를 건조공기로 대체한 친환경 개폐장치입니다. 절연 성능은 유지하면서 부피를 1/4로 줄였습니다.',
-    image: localPhoto('open-switchgear-cabinet.webp'),
+      '온실가스인 SF₆ 대신 건조공기를 사용해 고압 전력의 흐름을 안전하게 제어하는 친환경 개폐장치입니다.',
+    image: localPhoto('outdoor-gis-equipment.webp'),
     heroImage: localPhoto('switchgear-panels.webp'),
     points: [
       { icon: 'ri-leaf-line', title: 'SF6 사용량 0g', desc: '절연가스를 Dry Air로 대체해 온실가스 배출과 누설 위험을 없앱니다.' },
@@ -773,11 +773,11 @@ export const businessCategories: BusinessCategory[] = [
   },
   {
     slug: 'rail',
-    name: '철도용 관제 설비',
+    name: '철도 전력 제어설비',
     tag: '철도 전력',
-    headline: '29kV 철도 전용 개폐장치와 전철제어반',
+    headline: '전철과 고속철도의 운행에 필요한 전력을 제어하는 설비',
     summary:
-      '철도 변전소와 전차선 계통에 맞춘 29kV EGIS, 스마트 검전 시스템, 전철제어반을 공급합니다. 야간 무정전 전환 시공 경험을 보유하고 있습니다.',
+      '철도 변전소와 전차선에 적용되는 개폐장치, 전철제어반, 스마트 검전 시스템으로 철도 전력설비의 안전한 운영을 지원합니다.',
     image: localPhoto('railway-substation.webp'),
     points: [
       { icon: 'ri-train-line', title: '29kV 철도 전용', desc: '철도 계통 전압에 맞춘 개폐장치를 전용 사양으로 제작합니다.' },
@@ -796,11 +796,11 @@ export const businessCategories: BusinessCategory[] = [
   },
   {
     slug: 'busduct',
-    name: '부스덕트',
-    tag: '직류 배전',
-    headline: '데이터센터를 위한 DC 부스덕트',
+    name: '부스덕트(Busduct)',
+    tag: '대용량 전력 전달',
+    headline: '데이터센터와 산업시설에 대용량 전기를 전달하는 설비',
     summary:
-      '고밀도 서버 랙에 전력을 안정적으로 공급하는 직류 배전 라인입니다. 현장 조립 방식으로 시공 기간과 배전 손실을 함께 줄였습니다.',
+      '금속 도체를 이용해 대용량 전력을 전달하고 분배하는 장비로, 데이터센터의 서버와 전산장비 등에 안정적인 전력 공급을 지원합니다.',
     image: localPhoto('datacenter-busduct.webp'),
     points: [
       { icon: 'ri-server-line', title: '데이터센터 최적화', desc: '랙 상부 배전에 맞춘 슬림 구조로 공조 기류를 방해하지 않습니다.' },
@@ -819,11 +819,11 @@ export const businessCategories: BusinessCategory[] = [
   },
   {
     slug: 'ess',
-    name: 'ESS & 태양광',
-    tag: '재생에너지',
-    headline: '태양광 발전장치와 일체형 ESS',
+    name: '태양광 발전장치 및 ESS',
+    tag: '신재생에너지',
+    headline: '태양광으로 생산한 전기를 변환하고 저장하는 설비',
     summary:
-      '태양광 인버터와 ESS를 계통에 연계해 분산전원 시스템을 구성합니다. 태양광연계형 인버터 4종의 KC 인증을 보유하고 있습니다.',
+      '태양광 발전으로 생산한 전기를 사용할 수 있도록 변환하고, 에너지저장장치(ESS)와 연계해 전력을 효율적으로 관리합니다.',
     image: localPhoto('energy-storage-system.webp'),
     points: [
       { icon: 'ri-sun-line', title: '계통연계 인버터', desc: 'GSL0500 · KSG-20K · KSG-50K 등 용량별 인버터를 공급합니다.' },
@@ -842,11 +842,11 @@ export const businessCategories: BusinessCategory[] = [
   },
   {
     slug: 'solution',
-    name: '시스템 솔루션',
-    tag: '시공 · 소프트웨어',
-    headline: '시공과 소프트웨어를 한 번에',
+    name: '전력설비 통합 솔루션',
+    tag: '시공 및 안전관리',
+    headline: '전력설비의 설치부터 실시간 안전관리까지 지원하는 시스템',
     summary:
-      '전기 · 정보통신공사 시공과 안전진단 모니터링 소프트웨어를 함께 공급합니다. 설비를 설치한 뒤에도 데이터로 관리합니다.',
+      '전기·정보통신 설비의 시공과 안전진단, 원격 모니터링 시스템을 통해 전력설비의 안정적인 운영을 지원합니다.',
     image: localPhoto('control-room-data.webp'),
     points: [
       { icon: 'ri-tools-line', title: '시공 일괄 수행', desc: '전기공사업 · 정보통신공사업 등록으로 설계부터 시공까지 맡습니다.' },

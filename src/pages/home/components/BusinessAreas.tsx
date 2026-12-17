@@ -12,11 +12,10 @@ export default function BusinessAreas() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <SectionHead
           index="02"
-          eyebrow="Business"
-          title="여섯 개의 사업분야"
-          desc="배전 설비부터 철도 · 재생에너지 · 시공 솔루션까지. 항목에 마우스를 올리면 해당 분야의 대표 설비가 나타납니다."
+          eyebrow="PRODUCTS & SOLUTIONS"
+          title="산업을 움직이는 전력설비"
+          desc="공장, 철도, 데이터센터, 공공시설부터 신재생에너지까지 다양한 산업 현장에 필요한 전력 공급·제어·안전관리 솔루션을 제공합니다."
           link={{ label: '전체 사업분야', to: '/business' }}
-          compact
         />
 
         <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -73,14 +72,18 @@ export default function BusinessAreas() {
           </ul>
 
           <div className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24">
-            <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg bg-background-200">
+            <Link
+              to={`/business/${current.slug}`}
+              aria-label={`${current.name} 상세 페이지 보기`}
+              className="group relative block w-full aspect-[4/5] overflow-hidden rounded-lg bg-background-200"
+            >
               {businessCategories.map((c, i) => (
                 <img
                   key={c.slug}
                   src={c.image}
                   alt={`이엔에스일렉트릭 ${c.name} 설비`}
                   title={`이엔에스일렉트릭 ${c.name} - 사업분야`}
-                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out ${
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02] ${
                     active === i ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.03]'
                   }`}
                 />
@@ -96,15 +99,12 @@ export default function BusinessAreas() {
                 <p className="mt-1.5 text-[11.5px] leading-[1.8] text-background-50/75 break-keep line-clamp-3">
                   {current.summary}
                 </p>
-                <Link
-                  to={`/business/${current.slug}`}
-                  className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-background-50 hover:text-accent-300 whitespace-nowrap cursor-pointer transition-colors"
-                >
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-background-50 group-hover:text-accent-300 whitespace-nowrap transition-colors">
                   자세히 보기
                   <span className="w-3.5 h-3.5 flex items-center justify-center"><i className="ri-arrow-right-line" /></span>
-                </Link>
+                </span>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
 
