@@ -29,7 +29,7 @@ export default function Intro() {
           <div className="reveal lg:col-span-5">
             <div className="relative w-full h-[280px] md:h-[420px] overflow-hidden rounded-lg bg-background-200">
               <img
-                src="https://readdy.ai/api/search-image?query=Clean%20modern%20electrical%20equipment%20factory%20production%20line%20with%20steel%20switchgear%20assemblies%20and%20workers%20in%20safety%20helmets%2C%20cool%20neutral%20grey%20and%20steel%20tones%2C%20crisp%20professional%20industrial%20photography%2C%20orderly%20composition%2C%20bright%20even%20lighting&width=1100&height=1000&seq=ens-about-home-31&orientation=portrait"
+                src={`${import.meta.env.BASE_URL}images/switchgear-factory.webp`}
                 alt="이엔에스일렉트릭 수배전반 생산 현장"
                 title="이엔에스일렉트릭 생산 현장"
                 className="w-full h-full object-cover object-top"

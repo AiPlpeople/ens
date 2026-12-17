@@ -1,3 +1,5 @@
+const localPhoto = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
+
 export type NavItem = { label: string; href: string; isNew?: boolean };
 export type NavGroup = { label: string; href: string; items: NavItem[] };
 
@@ -119,7 +121,7 @@ export const products = [
     highlight: 'SF6 0g · 부피 1/4',
     desc: 'SF6를 Dry Air로 대체한 25.8kV EGIS. 기존 대비 부피를 1/4로 줄이고 온실가스 배출을 없앴습니다.',
     specs: ['25.8kV', 'SF6-free', 'Dry Air 절연'],
-    image: 'https://readdy.ai/api/search-image?query=Modern%20medium%20voltage%20gas%20insulated%20switchgear%20cubicles%20in%20a%20clean%20industrial%20electrical%20room%2C%20metallic%20silver%20panels%20with%20small%20indicator%20lights%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20equipment%20photography&width=900&height=700&seq=ens-prod-gis&orientation=landscape',
+    image: localPhoto('outdoor-gis-equipment.webp'),
   },
   {
     name: '수배전반',
@@ -127,7 +129,7 @@ export const products = [
     highlight: '실시간 안전진단',
     desc: '실시간 안전진단과 모니터링을 결합한 스마트 안전 배전반. 조달청 혁신제품으로 지정되었습니다.',
     specs: ['혁신제품', '실시간 진단', 'SW 1등급'],
-    image: 'https://readdy.ai/api/search-image?query=Large%20industrial%20low%20voltage%20switchgear%20panel%20row%20with%20digital%20display%20and%20circuit%20breakers%20in%20a%20factory%20electrical%20room%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20equipment%20photography&width=900&height=700&seq=ens-prod-mcc&orientation=landscape',
+    image: localPhoto('switchgear-panels.webp'),
   },
   {
     name: '철도용 관제 설비',
@@ -135,7 +137,7 @@ export const products = [
     highlight: '29kV 철도 전용',
     desc: '29kV EGIS, 스마트 검전 시스템, 전철제어반으로 철도 전력 설비를 구성합니다.',
     specs: ['29kV', '스마트 검전', '전철제어반'],
-    image: 'https://readdy.ai/api/search-image?query=Railway%20power%20supply%20equipment%20cabinets%20beside%20train%20tracks%20at%20dusk%2C%20overhead%20catenary%20lines%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20industrial%20photography&width=900&height=700&seq=ens-prod-rail&orientation=landscape',
+    image: localPhoto('railway-substation.webp'),
   },
   {
     name: '부스덕트',
@@ -143,7 +145,7 @@ export const products = [
     highlight: '데이터센터 직류 배전',
     desc: '데이터센터 직류 배전에 최적화된 DC 부스덕트. 시공성과 배전 효율을 동시에 개선했습니다.',
     specs: ['데이터센터', '직류 배전', '모듈형'],
-    image: 'https://readdy.ai/api/search-image?query=Overhead%20metal%20busduct%20runs%20inside%20a%20modern%20data%20center%20with%20server%20racks%20below%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20equipment%20photography&width=900&height=700&seq=ens-prod-busduct&orientation=landscape',
+    image: localPhoto('datacenter-busduct.webp'),
   },
   {
     name: 'ESS & 태양광',
@@ -151,7 +153,7 @@ export const products = [
     highlight: '직접생산확인 품목',
     desc: '태양광 발전장치와 일체형 ESS를 연계한 분산전원 시스템. 직접생산확인 품목입니다.',
     specs: ['직접생산확인', '일체형 ESS', '인버터'],
-    image: 'https://readdy.ai/api/search-image?query=Container%20type%20energy%20storage%20system%20cabinet%20installed%20at%20an%20industrial%20site%20with%20switchgear%20beside%20it%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20industrial%20photography&width=900&height=700&seq=ens-prod-ess&orientation=landscape',
+    image: localPhoto('energy-storage-system.webp'),
   },
   {
     name: '시스템 솔루션',
@@ -159,7 +161,7 @@ export const products = [
     highlight: '시공 + SW 통합',
     desc: '전기·정보통신공사 시공과 도어안전관제·안전진단 모니터링 소프트웨어를 함께 공급합니다.',
     specs: ['시공 등록', '안전진단 SW', '원격 모니터링'],
-    image: 'https://readdy.ai/api/search-image?query=Industrial%20control%20room%20with%20large%20monitoring%20screens%20showing%20electrical%20single%20line%20diagrams%20and%20safety%20data%2C%20dark%20navy%20interior%20with%20warm%20indicator%20lights%2C%20professional%20technology%20photography&width=900&height=700&seq=ens-prod-sys&orientation=landscape',
+    image: localPhoto('control-room-data.webp'),
   },
 ];
 
@@ -169,28 +171,28 @@ export const applications = [
     title: '공공시설',
     desc: '지자체·공공기관의 수배전 설비를 혁신제품 수의계약으로 공급합니다.',
     tags: ['혁신제품', '수의계약'],
-    image: 'https://readdy.ai/api/search-image?query=Modern%20public%20facility%20utility%20building%20exterior%20with%20electrical%20substation%20equipment%20in%20front%2C%20clean%20daylight%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20architectural%20photography&width=800&height=600&seq=ens-app-public&orientation=landscape',
+    image: localPhoto('public-institution.webp'),
   },
   {
     no: '02',
     title: '철도',
     desc: '29kV EGIS와 전철제어반으로 철도 전력 인프라를 구축합니다.',
     tags: ['29kV EGIS', '전철제어반'],
-    image: 'https://readdy.ai/api/search-image?query=High%20speed%20train%20passing%20an%20electrified%20railway%20substation%20at%20dusk%20with%20catenary%20structures%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20photography&width=800&height=600&seq=ens-app-rail&orientation=landscape',
+    image: localPhoto('railway-substation.webp'),
   },
   {
     no: '03',
     title: '데이터센터',
     desc: '고신뢰 직류 배전과 부스덕트로 무정전 전원을 공급합니다.',
     tags: ['DC 부스덕트', '무정전'],
-    image: 'https://readdy.ai/api/search-image?query=Data%20center%20server%20hall%20with%20rows%20of%20racks%20and%20overhead%20cable%20trays%2C%20cool%20navy%20lighting%2C%20professional%20industrial%20photography&width=800&height=600&seq=ens-app-dc&orientation=landscape',
+    image: localPhoto('datacenter-aisle-light.webp'),
   },
   {
     no: '04',
     title: '신재생 · ESS',
     desc: '태양광 발전장치와 ESS를 연계한 분산전원 시스템을 제공합니다.',
     tags: ['태양광', 'ESS'],
-    image: 'https://readdy.ai/api/search-image?query=Solar%20farm%20with%20rows%20of%20panels%20and%20a%20small%20substation%20building%20at%20sunset%2C%20cool%20navy%20sky%20tones%2C%20professional%20landscape%20photography&width=800&height=600&seq=ens-app-pv&orientation=landscape',
+    image: localPhoto('energy-storage-system.webp'),
   },
 ];
 
@@ -367,24 +369,21 @@ export const caseStudies = [
     sector: '해외 수출',
     title: '브라질 산업단지 Smart MCC',
     points: ['Smart MCC 18면', '300만불 수출의 탑', '현지 시운전 완료'],
-    image:
-      'https://readdy.ai/api/search-image?query=Industrial%20port%20terminal%20with%20cargo%20containers%20at%20blue%20hour%2C%20cranes%20silhouetted%20against%20a%20deep%20navy%20sky%2C%20export%20logistics%20concept%2C%20professional%20industrial%20photography&width=800&height=600&seq=ens-case-brazil&orientation=landscape',
+    image: localPhoto('port-cranes.webp'),
   },
   {
     year: '2023',
     sector: '철도 · 교통',
     title: '철도 전철제어반 · 29kV EGIS',
     points: ['29kV EGIS 12면', '전철제어반 3식', '야간 무정전 전환'],
-    image:
-      'https://readdy.ai/api/search-image?query=Railway%20electrification%20substation%20beside%20tracks%20at%20night%2C%20catenary%20masts%20and%20control%20cabinets%2C%20cool%20navy%20tones%20with%20warm%20signal%20lights%2C%20professional%20industrial%20photography&width=800&height=600&seq=ens-case-rail&orientation=landscape',
+    image: localPhoto('railway-substation.webp'),
   },
   {
     year: '2023',
     sector: '데이터센터',
     title: '수도권 데이터센터 직류 배전',
     points: ['DC 부스덕트 420m', '무정전 배전 구성', '원격 모니터링 연계'],
-    image:
-      'https://readdy.ai/api/search-image?query=Data%20center%20cold%20aisle%20with%20server%20racks%20and%20overhead%20metal%20busduct%20runs%2C%20blue%20white%20lighting%2C%20clean%20modern%20facility%2C%20professional%20industrial%20photography&width=800&height=600&seq=ens-case-dc&orientation=landscape',
+    image: localPhoto('datacenter-busduct.webp'),
   },
 ];
 
@@ -731,8 +730,7 @@ export const businessCategories: BusinessCategory[] = [
     headline: '실시간 안전진단을 결합한 스마트 수배전반',
     summary:
       '수전 · 배전 · 분전반을 현장 조건에 맞춰 설계·제조합니다. 무선 센서와 안전진단 소프트웨어를 결합해 정전 위험을 미리 확인합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Large%20industrial%20low%20voltage%20switchgear%20panel%20row%20with%20digital%20display%20and%20circuit%20breakers%20in%20a%20factory%20electrical%20room%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20equipment%20photography&width=900&height=700&seq=ens-prod-mcc&orientation=landscape',
+    image: localPhoto('switchgear-panels.webp'),
     points: [
       { icon: 'ri-radar-line', title: '실시간 안전진단', desc: '무선 온도 · 습도 센서와 IR 열화상으로 설비 상태를 상시 확인합니다.' },
       { icon: 'ri-stack-line', title: '모듈형 반 구성', desc: '수전 · 배전 · 분전 · 전동기반을 모듈로 구성해 증설과 교체가 쉽습니다.' },
@@ -755,10 +753,8 @@ export const businessCategories: BusinessCategory[] = [
     headline: 'SF6를 Dry Air로 바꾼 25.8kV EGIS',
     summary:
       '온실가스 배출이 큰 SF6 가스를 건조공기로 대체한 친환경 개폐장치입니다. 절연 성능은 유지하면서 부피를 1/4로 줄였습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Three%20quarter%20angled%20view%20of%20a%20compact%20dry%20air%20gas%20insulated%20switchgear%20cubicle%20standing%20on%20a%20factory%20assembly%20and%20test%20floor%2C%20open%20inspection%20door%20revealing%20internal%20busbars%20and%20insulated%20conductors%2C%20brushed%20steel%20enclosure%20with%20operating%20handles%2C%20soft%20diffuse%20overhead%20lighting%2C%20clean%20pale%20grey%20workshop%20background%2C%20professional%20industrial%20equipment%20photography&width=900&height=700&seq=ens-prod-gis-detail-v2&orientation=landscape&nocache=true',
-    heroImage:
-      'https://readdy.ai/api/search-image?query=Wide%20view%20of%20a%20compact%20SF6-free%20dry%20air%20gas%20insulated%20switchgear%20lineup%20installed%20in%20a%20bright%20modern%20medium%20voltage%20substation%20room%2C%20silver%20metal%20enclosures%20with%20mimic%20diagrams%2C%20clean%20epoxy%20floor%2C%20cool%20steel%20tones%20with%20warm%20indicator%20lights%2C%20professional%20industrial%20photography%2C%20minimal%20background&width=1600&height=900&seq=ens-hero-gis&orientation=landscape',
+    image: localPhoto('open-switchgear-cabinet.webp'),
+    heroImage: localPhoto('switchgear-panels.webp'),
     points: [
       { icon: 'ri-leaf-line', title: 'SF6 사용량 0g', desc: '절연가스를 Dry Air로 대체해 온실가스 배출과 누설 위험을 없앱니다.' },
       { icon: 'ri-contract-up-down-line', title: '부피 1/4 소형화', desc: '기존 가스절연 방식 대비 설치 면적을 크게 줄여 공간 활용이 좋습니다.' },
@@ -781,8 +777,7 @@ export const businessCategories: BusinessCategory[] = [
     headline: '29kV 철도 전용 개폐장치와 전철제어반',
     summary:
       '철도 변전소와 전차선 계통에 맞춘 29kV EGIS, 스마트 검전 시스템, 전철제어반을 공급합니다. 야간 무정전 전환 시공 경험을 보유하고 있습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Railway%20power%20supply%20equipment%20cabinets%20beside%20train%20tracks%20at%20dusk%2C%20overhead%20catenary%20lines%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20industrial%20photography&width=900&height=700&seq=ens-prod-rail&orientation=landscape',
+    image: localPhoto('railway-substation.webp'),
     points: [
       { icon: 'ri-train-line', title: '29kV 철도 전용', desc: '철도 계통 전압에 맞춘 개폐장치를 전용 사양으로 제작합니다.' },
       { icon: 'ri-flashlight-line', title: '스마트 검전 시스템', desc: '검전 · 접지 순서를 자동으로 확인해 작업 절차를 안전하게 만듭니다.' },
@@ -805,8 +800,7 @@ export const businessCategories: BusinessCategory[] = [
     headline: '데이터센터를 위한 DC 부스덕트',
     summary:
       '고밀도 서버 랙에 전력을 안정적으로 공급하는 직류 배전 라인입니다. 현장 조립 방식으로 시공 기간과 배전 손실을 함께 줄였습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Overhead%20metal%20busduct%20runs%20inside%20a%20modern%20data%20center%20with%20server%20racks%20below%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20equipment%20photography&width=900&height=700&seq=ens-prod-busduct&orientation=landscape',
+    image: localPhoto('datacenter-busduct.webp'),
     points: [
       { icon: 'ri-server-line', title: '데이터센터 최적화', desc: '랙 상부 배전에 맞춘 슬림 구조로 공조 기류를 방해하지 않습니다.' },
       { icon: 'ri-links-line', title: '모듈 조립', desc: '현장에서 모듈을 연결하는 방식이라 증설과 위치 변경이 간단합니다.' },
@@ -829,8 +823,7 @@ export const businessCategories: BusinessCategory[] = [
     headline: '태양광 발전장치와 일체형 ESS',
     summary:
       '태양광 인버터와 ESS를 계통에 연계해 분산전원 시스템을 구성합니다. 태양광연계형 인버터 4종의 KC 인증을 보유하고 있습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Container%20type%20energy%20storage%20system%20cabinet%20installed%20at%20an%20industrial%20site%20with%20switchgear%20beside%20it%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20industrial%20photography&width=900&height=700&seq=ens-prod-ess&orientation=landscape',
+    image: localPhoto('energy-storage-system.webp'),
     points: [
       { icon: 'ri-sun-line', title: '계통연계 인버터', desc: 'GSL0500 · KSG-20K · KSG-50K 등 용량별 인버터를 공급합니다.' },
       { icon: 'ri-battery-charge-line', title: '일체형 ESS', desc: '배터리 · PCS · 제어반을 컨테이너로 일체화해 설치가 빠릅니다.' },
@@ -853,8 +846,7 @@ export const businessCategories: BusinessCategory[] = [
     headline: '시공과 소프트웨어를 한 번에',
     summary:
       '전기 · 정보통신공사 시공과 안전진단 모니터링 소프트웨어를 함께 공급합니다. 설비를 설치한 뒤에도 데이터로 관리합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Industrial%20control%20room%20with%20large%20monitoring%20screens%20showing%20electrical%20single%20line%20diagrams%20and%20safety%20data%2C%20dark%20navy%20interior%20with%20warm%20indicator%20lights%2C%20professional%20technology%20photography&width=900&height=700&seq=ens-prod-sys&orientation=landscape',
+    image: localPhoto('control-room-data.webp'),
     points: [
       { icon: 'ri-tools-line', title: '시공 일괄 수행', desc: '전기공사업 · 정보통신공사업 등록으로 설계부터 시공까지 맡습니다.' },
       { icon: 'ri-line-chart-line', title: 'SDMS 안전진단', desc: 'SW 품질인증 1등급 안전진단모니터링시스템으로 상태를 분석합니다.' },

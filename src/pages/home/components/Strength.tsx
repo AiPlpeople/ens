@@ -6,8 +6,7 @@ const credentials = [
     icon: 'ri-leaf-line',
     title: 'SF6-free 친환경 GIS',
     desc: 'Dry Air 절연으로 온실가스 배출 없이 절연 성능을 유지합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Wide%20outdoor%20view%20of%20a%20small%20clean%20electrical%20substation%20with%20white%20gas%20insulated%20switchgear%20modules%20arranged%20in%20a%20row%20on%20fresh%20green%20lawn%2C%20low%20concrete%20plinth%2C%20bright%20overcast%20daylight%2C%20lush%20trees%20softly%20blurred%20behind%2C%20architectural%20documentary%20photography%20with%20clean%20neutral%20composition%20and%20natural%20green%20accents&width=800&height=600&seq=ens-strength-eco-31&orientation=landscape&nocache=true',
+    image: `${import.meta.env.BASE_URL}images/outdoor-gis-equipment.webp`,
     href: '/esg/green',
   },
   {
@@ -15,8 +14,7 @@ const credentials = [
     icon: 'ri-award-line',
     title: '조달청 혁신제품',
     desc: '스마트 안전 배전반이 혁신제품으로 지정되어 수의계약이 가능합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Smart%20safety%20distribution%20panel%20mounted%20on%20a%20white%20wall%20inside%20a%20modern%20public%20building%20utility%20corridor%2C%20small%20digital%20screen%20glowing%20softly%2C%20orderly%20cable%20tray%20above%2C%20polished%20light%20grey%20floor%20and%20glass%20partition%20in%20the%20background%2C%20bright%20even%20interior%20light%2C%20professional%20architectural%20photography%20with%20minimal%20neutral%20palette&width=800&height=600&seq=ens-strength-public-32&orientation=landscape&nocache=true',
+    image: `${import.meta.env.BASE_URL}images/switchgear-corridor.webp`,
     href: '/about/certifications',
   },
   {
@@ -24,8 +22,7 @@ const credentials = [
     icon: 'ri-verified-badge-line',
     title: 'SW 품질인증 1등급 2건',
     desc: 'SDMS · DCMS 소프트웨어로 설비 상태를 실시간 진단하고 관리합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Engineer%20hand%20resting%20near%20a%20large%20monitor%20showing%20a%20clean%20equipment%20monitoring%20dashboard%20with%20thin%20line%20charts%20and%20status%20tiles%2C%20bright%20modern%20office%20with%20softly%20blurred%20background%2C%20cool%20neutral%20grey%20tones%2C%20professional%20technology%20photography%20with%20sharp%20screen%20detail&width=800&height=600&seq=ens-strength-software-23&orientation=landscape',
+    image: `${import.meta.env.BASE_URL}images/power-monitoring-dashboard.webp`,
     href: '/rnd/lab',
   },
   {
@@ -33,8 +30,7 @@ const credentials = [
     icon: 'ri-building-4-line',
     title: '시공 · 정부 지정 실적',
     desc: '전기공사 시공 등록과 공공기관 납품 실적을 함께 보유합니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Exterior%20facade%20of%20a%20modern%20public%20institution%20building%20with%20clean%20stone%20and%20glass%20lines%2C%20orderly%20utility%20enclosure%20and%20trimmed%20landscaping%20in%20the%20foreground%2C%20soft%20daylight%20with%20light%20clouds%2C%20wide%20angle%20architectural%20photography%20in%20neutral%20grey%20and%20warm%20white%20tones%2C%20calm%20balanced%20composition&width=800&height=600&seq=ens-strength-building-34&orientation=landscape&nocache=true',
+    image: `${import.meta.env.BASE_URL}images/public-institution.webp`,
     href: '/pr/public',
   },
 ];

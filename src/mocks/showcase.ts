@@ -56,8 +56,7 @@ export const showcasePanels: ShowcasePanel[] = [
     title: '친환경 절연 기술',
     desc: 'SF6를 Dry Air로 대체해 온실가스 배출 없이 절연 성능을 유지하고, 설치 부피를 1/4로 줄였습니다.',
     href: '/business/gis',
-    image:
-      'https://readdy.ai/api/search-image?query=Close-up%20of%20a%20clean%20gas%20insulated%20switchgear%20module%20interior%20with%20copper%20bus%20bars%20and%20pressure%20gauges%2C%20bright%20daylight%20in%20a%20white%20workshop%2C%20fine%20metallic%20detail%2C%20neutral%20steel%20and%20white%20palette%2C%20professional%20equipment%20macro%20photography&width=900&height=1200&seq=ens-show-eco-01&orientation=portrait',
+    image: localImage('switchgear-controls-closeup.webp'),
   },
   {
     no: '02',
@@ -65,8 +64,7 @@ export const showcasePanels: ShowcasePanel[] = [
     title: '실시간 안전진단',
     desc: '무선 온도 · 습도 센서와 IR 열화상 데이터를 SDMS로 분석해 정전 위험을 미리 확인합니다.',
     href: '/business/switchgear',
-    image:
-      'https://readdy.ai/api/search-image?query=Control%20room%20monitor%20displaying%20electrical%20single%20line%20diagrams%20and%20safety%20trend%20charts%20in%20a%20bright%20white%20office%2C%20soft%20daylight%2C%20clean%20minimal%20desk%2C%20high%20key%20professional%20technology%20photography%2C%20neutral%20light%20grey%20tones&width=900&height=1200&seq=ens-show-diagnosis-02&orientation=portrait',
+    image: localImage('power-monitoring-dashboard.webp'),
   },
   {
     no: '03',
@@ -74,8 +72,7 @@ export const showcasePanels: ShowcasePanel[] = [
     title: '철도 전력 설비',
     desc: '29kV EGIS와 전철제어반, 스마트 검전 시스템으로 철도 변전 계통을 야간 무정전으로 전환합니다.',
     href: '/business/rail',
-    image:
-      'https://readdy.ai/api/search-image?query=Railway%20electrification%20substation%20with%20electric%20locomotive%20and%20catenary%20masts%20in%20clear%20morning%20light%2C%20clean%20steel%20structures%2C%20pale%20sky%2C%20wide%20open%20industrial%20landscape%20photography%2C%20neutral%20cool%20grey%20palette&width=900&height=1200&seq=ens-show-rail-03&orientation=portrait',
+    image: localImage('railway-substation.webp'),
   },
   {
     no: '04',
@@ -83,7 +80,6 @@ export const showcasePanels: ShowcasePanel[] = [
     title: '시공 · 솔루션',
     desc: '전기 · 정보통신공사 시공과 안전진단 소프트웨어를 함께 공급해 설치 후에도 데이터로 관리합니다.',
     href: '/business/solution',
-    image:
-      'https://readdy.ai/api/search-image?query=Technician%20in%20clean%20uniform%20wiring%20a%20switchgear%20cabinet%20inside%20a%20bright%20modern%20factory%2C%20orderly%20cables%20and%20terminal%20blocks%2C%20daylight%20from%20large%20windows%2C%20neutral%20white%20and%20steel%20tones%2C%20professional%20industrial%20reportage%20photography&width=900&height=1200&seq=ens-show-engineering-04&orientation=portrait',
+    image: localImage('korean-engineer-installation.webp'),
   },
 ];
