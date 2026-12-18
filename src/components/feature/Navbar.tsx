@@ -49,7 +49,7 @@ export default function Navbar() {
             title="ENS Electric 로고"
             className="h-9 md:h-12 w-auto"
           />
-          <span className={`font-heading text-[22px] md:text-[31px] leading-none font-semibold tracking-[-0.02em] ${textColor}`}>ENS Electric</span>
+          <span className={`font-heading text-[22px] md:text-[31px] leading-none font-semibold tracking-[-0.02em] text-[#636366]`}>ENS Electric</span>
         </Link>
 
         <div className="flex items-center gap-2 md:gap-4 shrink-0 lg:mr-8 xl:mr-14">
