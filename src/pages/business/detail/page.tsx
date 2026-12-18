@@ -3,11 +3,14 @@ import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import PageHero from '@/components/feature/PageHero';
 import PageCta from '@/components/feature/PageCta';
+import SubNav from '@/components/feature/SubNav';
 import MobileActionBar from '@/components/feature/MobileActionBar';
 import useReveal from '@/hooks/useReveal';
 import useScrollToSection from '@/hooks/useScrollToSection';
 import usePageTitle from '@/hooks/usePageTitle';
-import { businessCategories } from '@/mocks/home';
+import { businessCategories, navGroups } from '@/mocks/home';
+
+const businessNavItems = navGroups.find((g) => g.href === '/business')?.items ?? [];
 
 export default function BusinessDetail() {
   useReveal();
@@ -39,6 +42,7 @@ export default function BusinessDetail() {
             { label: category.name },
           ]}
         />
+        <SubNav items={businessNavItems} />
 
         <section className="bg-background-50 py-14 md:py-20">
           <div className="max-w-7xl mx-auto px-4 md:px-6">

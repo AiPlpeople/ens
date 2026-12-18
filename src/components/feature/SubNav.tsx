@@ -26,7 +26,7 @@ export default function SubNav({ items }: SubNavProps) {
         <ul ref={listRef} className="no-scrollbar flex items-center gap-0.5 md:gap-1 overflow-x-auto">
           {items.map((it) => {
             const base = it.href.split('#')[0];
-            const isActive = pathname === base;
+            const isActive = !it.href.includes('#') && pathname === base;
             return (
               <li key={`${it.label}-${it.href}`} className="shrink-0">
                 <Link

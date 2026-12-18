@@ -2,12 +2,15 @@ import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import PageHero from '@/components/feature/PageHero';
 import PageCta from '@/components/feature/PageCta';
+import SubNav from '@/components/feature/SubNav';
 import useReveal from '@/hooks/useReveal';
 import useScrollToSection from '@/hooks/useScrollToSection';
 import usePageTitle from '@/hooks/usePageTitle';
 import Applications from '@/pages/home/components/Applications';
 import BusinessCards from './components/BusinessCards';
-import { businessCategories } from '@/mocks/home';
+import { businessCategories, navGroups } from '@/mocks/home';
+
+const businessNavItems = navGroups.find((g) => g.href === '/business')?.items ?? [];
 
 export default function Business() {
   useReveal();
@@ -25,6 +28,7 @@ export default function Business() {
           image="https://readdy.ai/api/search-image?query=Wide%20interior%20of%20a%20modern%20electrical%20substation%20hall%20with%20rows%20of%20steel%20switchgear%20cabinets%2C%20cool%20navy%20and%20steel%20blue%20tones%2C%20dramatic%20directional%20lighting%2C%20professional%20industrial%20photography&width=1600&height=900&seq=ens-business-hero&orientation=landscape"
           breadcrumb={[{ label: '홈', href: '/' }, { label: '사업분야' }]}
         />
+        <SubNav items={businessNavItems} />
 
         <section className="bg-background-50 py-16 md:py-24">
           <div className="max-w-7xl mx-auto px-4 md:px-6">
