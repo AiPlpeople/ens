@@ -780,6 +780,7 @@ export const businessCategories: BusinessCategory[] = [
     summary:
       '철도 변전소와 전차선에 적용되는 개폐장치, 전철제어반, 스마트 검전 시스템으로 철도 전력설비의 안전한 운영을 지원합니다.',
     image: localPhoto('railway-substation.webp'),
+    heroImage: localPhoto('rail-highspeed-train.webp'),
     points: [
       { icon: 'ri-train-line', title: '29kV 철도 전용', desc: '철도 계통 전압에 맞춘 개폐장치를 전용 사양으로 제작합니다.' },
       { icon: 'ri-flashlight-line', title: '스마트 검전 시스템', desc: '검전 · 접지 순서를 자동으로 확인해 작업 절차를 안전하게 만듭니다.' },
