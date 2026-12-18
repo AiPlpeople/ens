@@ -732,6 +732,7 @@ export const businessCategories: BusinessCategory[] = [
     summary:
       '외부에서 공급받은 전기를 시설과 장비에 분배하고, 실시간 안전진단으로 전기설비의 이상 징후를 확인합니다.',
     image: localPhoto('switchgear-panels.webp'),
+    heroImage: localPhoto('factory-hq-dusk.webp'),
     points: [
       { icon: 'ri-radar-line', title: '실시간 안전진단', desc: '무선 온도 · 습도 센서와 IR 열화상으로 설비 상태를 상시 확인합니다.' },
       { icon: 'ri-stack-line', title: '모듈형 반 구성', desc: '수전 · 배전 · 분전 · 전동기반을 모듈로 구성해 증설과 교체가 쉽습니다.' },
