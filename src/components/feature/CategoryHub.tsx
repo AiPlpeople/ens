@@ -22,7 +22,6 @@ export default function CategoryHub({
   introImage,
   introDesc,
   introParagraphs,
-  principles,
   cards,
   cta,
   documentTitle,
@@ -116,25 +115,6 @@ export default function CategoryHub({
               ))}
             </div>
 
-            {principles && (
-              <div className="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
-                {principles.map((principle) => (
-                  <article key={principle.title} className="reveal">
-                    <img
-                      src={principle.image}
-                      alt={principle.alt}
-                      className="w-full aspect-[4/3] rounded-lg object-cover"
-                    />
-                    <h3 className="mt-3 font-heading text-base md:text-lg font-semibold text-foreground-950">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-1 text-[13px] md:text-sm leading-relaxed text-foreground-700 break-keep">
-                      {principle.desc}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            )}
           </div>
         </section>
 

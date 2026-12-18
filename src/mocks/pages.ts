@@ -2,8 +2,6 @@ const localPhoto = (filename: string) => `${import.meta.env.BASE_URL}images/${fi
 
 export type HubCard = { eyebrow?: string; label: string; href: string; icon: string; desc: string };
 
-export type HubPrinciple = { title: string; desc: string; image: string; alt: string };
-
 export type HubContent = {
   groupLabel: string;
   eyebrow: string;
@@ -15,7 +13,6 @@ export type HubContent = {
   introImage?: { src: string; alt: string };
   introDesc?: string;
   introParagraphs?: string[];
-  principles?: HubPrinciple[];
   cards: HubCard[];
   cta: { title: string; desc: string };
   documentTitle: string;
@@ -38,26 +35,6 @@ export const hubContents: Record<string, HubContent> = {
       '이엔에스일렉트릭은 수배전반, 친환경 가스절연개폐장치, 철도 전력 제어설비, 부스덕트 등을 설계하고 제조하는 전력설비 전문기업입니다.',
       '산업시설, 공공시설, 철도, 데이터센터 및 신재생에너지 분야에 필요한 전력설비를 공급합니다.',
       '자체 연구개발과 제조 역량을 기반으로 전력설비의 안전성, 효율성, 환경성을 높이는 기술을 개발하고 있습니다.',
-    ],
-    principles: [
-      {
-        title: '안전과 신뢰',
-        desc: '고객의 안전과 제품의 품질을 최우선으로 생각합니다.',
-        image: localPhoto('about-principle-safety.jpg'),
-        alt: '전력설비 생산 현장에서 품질을 점검하는 직원들',
-      },
-      {
-        title: '기술과 혁신',
-        desc: '지속적인 연구개발을 통해 변화하는 산업의 전력 수요에 대응합니다.',
-        image: localPhoto('about-principle-technology.png'),
-        alt: '전력설비를 점검하고 연구하는 엔지니어',
-      },
-      {
-        title: '지속 가능한 미래',
-        desc: '친환경 전력 기술을 통해 산업과 환경이 함께 발전하는 미래를 지향합니다.',
-        image: localPhoto('about-principle-sustainability.jpg'),
-        alt: '태양광 발전소와 연계된 전력 변전 설비',
-      },
     ],
     cards: [
       { eyebrow: 'CEO MESSAGE', label: '대표이사 인사말', href: '/about/greeting', icon: 'ri-chat-quote-line', desc: '고객과의 신뢰를 바탕으로 성장해 온 이엔에스일렉트릭의 경영 철학과 미래 비전을 소개합니다.' },
