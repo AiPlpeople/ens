@@ -30,7 +30,7 @@ export const heroSlides: HeroSlide[] = [
     label: '시공 · 유지보수',
     caption: '설계부터 시운전까지 한 회사가 맡습니다',
     alt: '야경 속 도심과 조명이 켜진 대교',
-    image: localImage('m-3.jpg'),
+    image: localImage('m-3.png'),
   },
   {
     label: 'DC 부스덕트',
