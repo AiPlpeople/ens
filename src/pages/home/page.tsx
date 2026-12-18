@@ -14,7 +14,7 @@ import CtaBlock from './components/CtaBlock';
 export default function Home() {
   useReveal();
   useScrollToSection();
-  usePageTitle('이엔에스일렉트릭 | 친환경 GIS·스마트 수배전반 제조기업');
+  usePageTitle('이엔에스일렉트릭 | 전기를 안전하고 정확하게 전달하는 전력설비 제조기업');
 
   return (
     <div className="min-h-screen bg-background-50">

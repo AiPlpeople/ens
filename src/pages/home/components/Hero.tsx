@@ -53,8 +53,8 @@ export default function Hero() {
               className="animate-fade-up mt-4 md:mt-5 max-w-xl text-[13px] md:text-[14px] leading-[1.9] text-foreground-600 break-keep"
               style={{ animationDelay: '0.14s' }}
             >
-              이엔에스일렉트릭은 공공시설, 산업시설, 철도, 데이터센터에 필요한 수배전반과 친환경 개폐장치,
-              전력 제어 및 배전설비를 설계하고 제조합니다.
+              이엔에스일렉트릭은 공장·건물·철도·데이터센터에 전기를 나누고, 연결·차단하고, 실어 나르는
+              수배전반·친환경 개폐장치·부스덕트를 직접 설계하고 제조합니다.
             </p>
           </div>
 

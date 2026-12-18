@@ -14,7 +14,7 @@ export default function TechShowcase() {
           index="03"
           eyebrow="CORE TECHNOLOGY"
           title={
-            '더 안전하고 효율적인 전력을 위한 기술'
+            '전기를 안전하고 정확하게 전달하기 위한 기술'
           }
           desc="친환경 절연 기술부터 실시간 안전진단, 철도 전력 제어, 전력설비 구축까지 산업 현장의 안전성과 운영 효율을 높이는 기술을 제공합니다."
           link={{ label: '기술 자료', to: '/support/downloads' }}

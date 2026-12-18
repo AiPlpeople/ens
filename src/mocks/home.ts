@@ -89,7 +89,7 @@ export const heroProducts = [
     icon: 'ri-cpu-line',
   },
   {
-    name: 'DC 부스덕트',
+    name: '부스덕트',
     href: '/business/busduct',
     tag: '데이터센터 배전',
     icon: 'ri-links-line',
@@ -103,16 +103,16 @@ export const heroProducts = [
 ];
 
 export const numbers = [
-  { value: '1998', unit: '년', label: '기업 설립', desc: '전력설비 전문 제조' },
+  { value: '1998', unit: '년', label: '기업 설립', desc: '전력설비 제조' },
   { value: '2,400', unit: '건+', label: '누적 납품 실적', desc: '국내외 산업 현장' },
-  { value: '21', unit: '종', label: '보유 인증', desc: '품질·안전·기술 인증' },
+  { value: '21', unit: '종', label: '보유 인증', desc: '품질·안전·기술 인증', href: '/about/certifications' },
   { value: '8', unit: '개국', label: '수출 국가', desc: '글로벌 시장 진출' },
 ];
 
 export const aboutParagraphs = [
-  '이엔에스일렉트릭은 공장, 철도, 데이터센터, 공공시설 등 산업 현장에 필요한 전력설비를 설계하고 제조하는 전문기업입니다.',
-  '전기를 안전하게 분배하는 수배전반부터 고압 전력의 흐름을 제어하는 친환경 개폐장치, 대용량 전력을 전달하는 부스덕트까지 다양한 전력설비를 생산합니다.',
-  '친환경 절연 기술과 실시간 안전진단 시스템을 통해 더욱 안전하고 효율적인 전력 인프라를 구축합니다.',
+  '이엔에스일렉트릭은 공장, 건물, 철도, 데이터센터 등 다양한 산업 현장에 필요한 전력설비를 직접 설계하고 제조하는 전문기업입니다.',
+  '전기를 필요한 곳으로 분배하는 수배전반, 고압 전기를 연결하고 차단하는 친환경 개폐장치, 대용량 전기를 전달하는 부스덕트 등 안전하고 정확한 전력 공급에 필요한 핵심 설비를 생산합니다.',
+  '지속적인 연구개발을 통해 친환경 절연 기술과 실시간 안전진단 시스템을 발전시키며, 고객이 신뢰할 수 있는 전력설비를 만들어 갑니다.',
 ];
 
 export const products = [
@@ -753,7 +753,7 @@ export const businessCategories: BusinessCategory[] = [
     tag: '친환경 전력 제어',
     headline: '변전소와 산업시설의 고압 전기를 연결하고 차단하는 설비',
     summary:
-      '온실가스인 SF₆ 대신 건조공기를 사용해 고압 전력의 흐름을 안전하게 제어하는 친환경 개폐장치입니다.',
+      '온실가스인 SF₆ 대신 건조공기를 사용해 고압 전기를 안전하게 연결하고 차단하는 친환경 개폐장치입니다.',
     image: localPhoto('outdoor-gis-equipment.webp'),
     heroImage: localPhoto('switchgear-panels.webp'),
     points: [

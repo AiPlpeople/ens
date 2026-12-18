@@ -16,13 +16,13 @@ const localImage = (filename: string) => `${import.meta.env.BASE_URL}images/${fi
 export const heroSlides: HeroSlide[] = [
   {
     label: '25.8kV Dry Air GIS',
-    caption: 'SF6 없이 절연하는 친환경 개폐장치',
+    caption: '고압 전기를 안전하게 연결·차단하는 친환경 개폐장치',
     alt: '야간 도심의 건설 현장과 전력 인프라',
     image: localImage('m-1.jpg'),
   },
   {
     label: '스마트 수배전반',
-    caption: '실시간 안전진단을 결합한 배전 설비',
+    caption: '전기를 안전하게 나누고, 이상을 미리 알려주는 배전 설비',
     alt: '산과 강을 배경으로 한 지속 가능한 자연 경관',
     image: localImage('m-2.jpg'),
   },
@@ -33,8 +33,8 @@ export const heroSlides: HeroSlide[] = [
     image: localImage('m-3.png'),
   },
   {
-    label: 'DC 부스덕트',
-    caption: '데이터센터 전력 간선을 안전하게 잇는 설비',
+    label: '부스덕트',
+    caption: '데이터센터에 대용량 전기를 안정적으로 전달하는 설비',
     alt: '세계지도 그래픽으로 표현한 글로벌 네트워크',
     image: localImage('m-4.jpg'),
   },
@@ -81,8 +81,8 @@ export const showcasePanels: ShowcasePanel[] = [
   {
     no: '04',
     eyebrow: 'INTEGRATED ENGINEERING',
-    title: '전력설비 통합 엔지니어링',
-    desc: '전력설비의 설계부터 제조, 시공, 원격 모니터링 및 유지보수까지 현장에 필요한 통합 솔루션을 제공합니다.',
+    title: '설계·시공·유지보수 일괄 책임',
+    desc: '전력설비의 설계부터 제조, 시공, 원격 모니터링, 유지보수까지 한 회사가 끝까지 맡아 전기가 안정적으로 전달되도록 관리합니다.',
     coreValue: '통합 설비 구축 · 효율적인 운영 관리',
     href: '/business/solution',
     image: localImage('technology-engineer.png'),

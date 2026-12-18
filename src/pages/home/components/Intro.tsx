@@ -3,9 +3,9 @@ import { aboutParagraphs, numbers } from '@/mocks/home';
 import SectionHead from './SectionHead';
 
 const introLinks = [
-  { label: '인사말', to: '/about/greeting' },
-  { label: '1998 ~ 2026 연혁', to: '/about/history' },
-  { label: '안산 본사 · 공장', to: '/about/location' },
+  { label: '대표이사 인사말', to: '/about/greeting' },
+  { label: '기업 성장 연혁', to: '/about/history' },
+  { label: '본사·생산공장 오시는 길', to: '/about/location' },
 ];
 
 export default function Intro() {
@@ -18,10 +18,10 @@ export default function Intro() {
           title={
             <>
               1998년부터 산업의 전력을 책임지는
-              <br className="hidden md:block" /> 전력설비 전문 제조기업
+              <br className="hidden md:block" /> 전력설비 제조기업
             </>
           }
-          desc="전력설비의 설계, 제조, 시공부터 안전관리까지 현장에 필요한 전력 솔루션을 제공합니다."
+          desc="설계·제조·시공부터 안전관리까지, 현장에 전기가 안정적으로 전달되도록 책임집니다."
           link={{ label: '회사소개', to: '/about' }}
         />
 
@@ -66,20 +66,43 @@ export default function Intro() {
             </div>
 
             <div className="mt-8 md:mt-auto md:pt-10 grid grid-cols-2 gap-x-6 gap-y-7">
-              {numbers.map((n) => (
-                <div key={n.label} className="border-t-2 border-foreground-200 pt-3.5">
-                  <p className="flex items-baseline gap-1.5">
-                    <span className="font-display text-[34px] md:text-[44px] leading-none font-semibold tracking-[-0.02em] text-foreground-950">
-                      {n.value}
-                    </span>
-                    <span className="font-heading text-[10.5px] md:text-[11px] text-accent-600">{n.unit}</span>
-                  </p>
-                  <p className="mt-2 text-[12px] md:text-[12.5px] font-medium text-foreground-900">{n.label}</p>
-                  <p className="mt-0.5 text-[10.5px] md:text-[11px] leading-[1.7] text-foreground-500 break-keep">
-                    {n.desc}
-                  </p>
-                </div>
-              ))}
+              {numbers.map((n) => {
+                const body = (
+                  <>
+                    <p className="flex items-baseline gap-1.5">
+                      <span className="font-display text-[34px] md:text-[44px] leading-none font-semibold tracking-[-0.02em] text-foreground-950">
+                        {n.value}
+                      </span>
+                      <span className="font-heading text-[10.5px] md:text-[11px] text-accent-600">{n.unit}</span>
+                    </p>
+                    <p className="mt-2 flex items-center gap-1 text-[12px] md:text-[12.5px] font-medium text-foreground-900 group-hover:text-accent-700 transition-colors">
+                      {n.label}
+                      {n.href && (
+                        <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                          <i className="ri-arrow-right-line" />
+                        </span>
+                      )}
+                    </p>
+                    <p className="mt-0.5 text-[10.5px] md:text-[11px] leading-[1.7] text-foreground-500 break-keep">
+                      {n.desc}
+                    </p>
+                  </>
+                );
+                return n.href ? (
+                  <Link
+                    key={n.label}
+                    to={n.href}
+                    aria-label={`${n.label} 바로가기`}
+                    className="group block border-t-2 border-foreground-200 hover:border-accent-500 pt-3.5 cursor-pointer transition-colors"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div key={n.label} className="border-t-2 border-foreground-200 pt-3.5">
+                    {body}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

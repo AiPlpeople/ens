@@ -21,9 +21,9 @@ export default function CtaBlock() {
         <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-7">
             <h2 className="font-heading text-[25px] leading-[1.36] md:text-[38px] md:leading-[1.3] font-bold tracking-[-0.03em] text-foreground-950 break-keep">
-              고객의 현장에 최적화된
+              현장에 맞는 전력설비,
               <br />
-              전력 솔루션을 제안합니다.
+              설계 단계부터 함께 검토합니다.
             </h2>
             <p className="mt-4 max-w-lg text-[12.5px] md:text-[13.5px] leading-[1.95] text-foreground-600 break-keep">
               제품 선정부터 설계, 제작, 설치까지 고객의 요구사항과 현장 환경에 맞는 전력설비를 제안합니다. 제품 및 기술에 관한 궁금한 사항을 문의해 주세요.
