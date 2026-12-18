@@ -17,26 +17,26 @@ export const heroSlides: HeroSlide[] = [
   {
     label: '25.8kV Dry Air GIS',
     caption: 'SF6 없이 절연하는 친환경 개폐장치',
-    alt: '이엔에스일렉트릭 친환경 가스절연개폐장치 설비',
-    image: localImage('outdoor-gis-equipment.webp'),
+    alt: '야간 도심의 건설 현장과 전력 인프라',
+    image: localImage('m-1.jpg'),
   },
   {
     label: '스마트 수배전반',
     caption: '실시간 안전진단을 결합한 배전 설비',
-    alt: '이엔에스일렉트릭 스마트 수배전반 설비',
-    image: localImage('switchgear-panels.webp'),
+    alt: '산과 강을 배경으로 한 지속 가능한 자연 경관',
+    image: localImage('m-2.jpg'),
   },
   {
     label: '시공 · 유지보수',
     caption: '설계부터 시운전까지 한 회사가 맡습니다',
-    alt: '이엔에스일렉트릭 엔지니어 설비 점검 현장',
-    image: localImage('korean-engineer-panel.webp'),
+    alt: '야경 속 도심과 조명이 켜진 대교',
+    image: localImage('m-3.jpg'),
   },
   {
     label: 'DC 부스덕트',
     caption: '데이터센터 전력 간선을 안전하게 잇는 설비',
-    alt: '이엔에스일렉트릭 데이터센터 부스덕트 시공 현장',
-    image: localImage('datacenter-busduct.webp'),
+    alt: '세계지도 그래픽으로 표현한 글로벌 네트워크',
+    image: localImage('m-4.jpg'),
   },
 ];
 
