@@ -73,10 +73,9 @@ export const hubContents: Record<string, HubContent> = {
   'R&D분야': {
     groupLabel: 'R&D분야',
     eyebrow: 'R&D',
-    title: '2013년 설립한 기업부설연구소',
+    title: '현장의 문제를 연구해 더 안전한 설비로 만듭니다',
     desc: '친환경 절연 기술과 스마트 진단 소프트웨어를 연구합니다. 연구소 소개와 연구 분야, 특허·인증을 나눠 정리했습니다.',
-    image:
-      'https://readdy.ai/api/search-image?query=Electrical%20engineering%20research%20laboratory%20with%20test%20equipment%2C%20oscilloscopes%20and%20engineers%20reviewing%20diagrams%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20technology%20photography&width=1600&height=900&seq=ens-rnd-hub&orientation=landscape',
+    image: localPhoto('korean-lab-engineers.webp'),
     introTitle: 'R&D분야',
     introDesc: '현장에서 발견한 문제를 연구 과제로 만들고, 결과를 제품 사양으로 연결합니다.',
     cards: [
