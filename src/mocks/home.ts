@@ -852,6 +852,7 @@ export const businessCategories: BusinessCategory[] = [
     summary:
       '전기·정보통신 설비의 시공과 안전진단, 원격 모니터링 시스템을 통해 전력설비의 안정적인 운영을 지원합니다.',
     image: localPhoto('control-room-data.webp'),
+    heroImage: localPhoto('monitoring-control-office.webp'),
     points: [
       { icon: 'ri-tools-line', title: '시공 일괄 수행', desc: '전기공사업 · 정보통신공사업 등록으로 설계부터 시공까지 맡습니다.' },
       { icon: 'ri-line-chart-line', title: 'SDMS 안전진단', desc: 'SW 품질인증 1등급 안전진단모니터링시스템으로 상태를 분석합니다.' },
