@@ -24,7 +24,7 @@ export default function Business() {
         <PageHero
           eyebrow="Business"
           title="배전부터 시공·모니터링까지 한 회사가 맡습니다"
-          desc="친환경 Dry Air GIS, 스마트 수배전반, 철도용 관제 설비, DC 부스덕트, ESS·태양광, 시스템 솔루션까지 6개 분야로 공급합니다. 카테고리를 선택하면 제품 사양과 적용 분야를 확인하실 수 있습니다."
+          desc="친환경 Dry Air GIS, 스마트 수배전반, 철도 전력 제어설비, 부스덕트, 태양광 발전장치 및 ESS, 전력설비 통합 솔루션까지 6개 분야로 공급합니다. 카테고리를 선택하면 제품 사양과 적용 분야를 확인하실 수 있습니다."
           image="https://readdy.ai/api/search-image?query=Wide%20interior%20of%20a%20modern%20electrical%20substation%20hall%20with%20rows%20of%20steel%20switchgear%20cabinets%2C%20cool%20navy%20and%20steel%20blue%20tones%2C%20dramatic%20directional%20lighting%2C%20professional%20industrial%20photography&width=1600&height=900&seq=ens-business-hero&orientation=landscape"
           breadcrumb={[{ label: '홈', href: '/' }, { label: '사업분야' }]}
         />
