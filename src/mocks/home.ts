@@ -31,10 +31,10 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: '수배전반', href: '/business/switchgear' },
       { label: '가스절연개폐장치', href: '/business/gis' },
-      { label: '철도용 관제', href: '/business/rail' },
+      { label: '철도 전력 제어설비', href: '/business/rail' },
       { label: '부스덕트', href: '/business/busduct' },
-      { label: 'ESS & 태양광', href: '/business/ess' },
-      { label: '시스템 솔루션', href: '/business/solution' },
+      { label: '태양광 발전장치 및 ESS', href: '/business/ess' },
+      { label: '전력설비 통합 솔루션', href: '/business/solution' },
       { label: '적용 분야별 보기', href: '/business#applications', isNew: true },
     ],
   },
