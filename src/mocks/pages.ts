@@ -21,7 +21,7 @@ export type HubContent = {
 export const hubContents: Record<string, HubContent> = {
   회사소개: {
     groupLabel: '회사소개',
-    eyebrow: 'ABOUT E&S ELECTRIC',
+    eyebrow: 'ABOUT ENS ELECTRIC',
     title: '산업의 성장과 함께해 온 전력설비 제조기업',
     desc: '1998년 설립 이후 전력 공급과 제어에 필요한 핵심 설비를 개발하고 생산해 왔습니다. 안전하고 효율적인 전력 기술로 산업의 발전과 지속 가능한 미래를 만들어 갑니다.',
     image: localPhoto('switchgear-factory.webp'),

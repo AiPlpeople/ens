@@ -14,7 +14,7 @@ export default function Intro() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <SectionHead
           index="01"
-          eyebrow="ABOUT E&S ELECTRIC"
+          eyebrow="ABOUT ENS ELECTRIC"
           title={
             <>
               1998년부터 산업의 전력을 책임지는
