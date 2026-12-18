@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { navGroups } from '@/mocks/home';
-import BrandMark from '@/components/feature/BrandMark';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -43,9 +42,13 @@ export default function Navbar() {
       onMouseLeave={() => setActive(null)}
     >
       <nav className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6">
-        <Link to="/" className="group flex items-center gap-2.5 cursor-pointer shrink-0">
-          <BrandMark className="w-7 h-7 md:w-8 md:h-8 transition-transform duration-500 group-hover:rotate-[24deg]" />
-          <span className={`font-heading text-[14px] md:text-[15.5px] font-semibold tracking-[-0.02em] ${textColor}`}>E&amp;S ELECTRIC</span>
+        <Link to="/" className="flex items-center cursor-pointer shrink-0" aria-label="ENS Electric 홈">
+          <img
+            src={`${import.meta.env.BASE_URL}images/ens-logo.png`}
+            alt="ENS Electric 로고"
+            title="ENS Electric 로고"
+            className="h-7 md:h-9 w-auto"
+          />
         </Link>
 
         <div className="flex items-center gap-2 md:gap-4 shrink-0 lg:mr-8 xl:mr-14">
