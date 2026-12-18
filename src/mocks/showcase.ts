@@ -85,6 +85,6 @@ export const showcasePanels: ShowcasePanel[] = [
     desc: '전력설비의 설계부터 제조, 시공, 원격 모니터링 및 유지보수까지 현장에 필요한 통합 솔루션을 제공합니다.',
     coreValue: '통합 설비 구축 · 효율적인 운영 관리',
     href: '/business/solution',
-    image: localImage('korean-engineer-installation.webp'),
+    image: localImage('technology-engineer.png'),
   },
 ];
