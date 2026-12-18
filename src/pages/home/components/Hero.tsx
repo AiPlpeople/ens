@@ -44,9 +44,9 @@ export default function Hero() {
               className="animate-fade-up mt-5 md:mt-6 font-heading text-[27px] leading-[1.36] sm:text-[34px] md:text-[44px] md:leading-[1.28] font-bold tracking-[-0.035em] text-foreground-950 break-keep"
               style={{ animationDelay: '0.08s' }}
             >
-              전기를 안전하게 공급하고 제어하는
+              전기가 필요한 곳에,
               <br className="hidden sm:block" />{' '}
-              <span className="text-primary-800">전력설비</span>를 만듭니다.
+              <span className="text-primary-800">안전하게 전기를 전달하는 설비</span>를 만듭니다.
             </h1>
 
             <p
