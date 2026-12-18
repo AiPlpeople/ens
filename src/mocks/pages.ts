@@ -75,7 +75,7 @@ export const hubContents: Record<string, HubContent> = {
     eyebrow: 'R&D',
     title: '현장의 문제를 연구해 더 안전한 설비로 만듭니다',
     desc: '친환경 절연 기술과 스마트 진단 소프트웨어를 연구합니다. 연구소 소개와 연구 분야, 특허·인증을 나눠 정리했습니다.',
-    image: localPhoto('korean-lab-engineers.webp'),
+    image: localPhoto('rnd-center-building.webp'),
     introTitle: 'R&D분야',
     introDesc: '현장에서 발견한 문제를 연구 과제로 만들고, 결과를 제품 사양으로 연결합니다.',
     cards: [
