@@ -804,6 +804,7 @@ export const businessCategories: BusinessCategory[] = [
     summary:
       '금속 도체를 이용해 대용량 전력을 전달하고 분배하는 장비로, 데이터센터의 서버와 전산장비 등에 안정적인 전력 공급을 지원합니다.',
     image: localPhoto('datacenter-busduct.webp'),
+    heroImage: localPhoto('datacenter-server-aisle.webp'),
     points: [
       { icon: 'ri-server-line', title: '데이터센터 최적화', desc: '랙 상부 배전에 맞춘 슬림 구조로 공조 기류를 방해하지 않습니다.' },
       { icon: 'ri-links-line', title: '모듈 조립', desc: '현장에서 모듈을 연결하는 방식이라 증설과 위치 변경이 간단합니다.' },
