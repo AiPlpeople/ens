@@ -756,7 +756,7 @@ export const businessCategories: BusinessCategory[] = [
     summary:
       '온실가스인 SF₆ 대신 건조공기를 사용해 고압 전기를 안전하게 연결하고 차단하는 친환경 개폐장치입니다.',
     image: localPhoto('outdoor-gis-equipment.webp'),
-    heroImage: localPhoto('switchgear-panels.webp'),
+    heroImage: localPhoto('gis-substation-day.webp'),
     points: [
       { icon: 'ri-leaf-line', title: 'SF6 사용량 0g', desc: '절연가스를 Dry Air로 대체해 온실가스 배출과 누설 위험을 없앱니다.' },
       { icon: 'ri-contract-up-down-line', title: '부피 1/4 소형화', desc: '기존 가스절연 방식 대비 설치 면적을 크게 줄여 공간 활용이 좋습니다.' },
