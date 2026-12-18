@@ -59,7 +59,7 @@ export default function PublicBid() {
                 </li>
               ))}
             </ul>
-            <Link to="/pr/public" className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent-700 hover:text-accent-600 whitespace-nowrap cursor-pointer">
+            <Link to="/support/public" className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent-700 hover:text-accent-600 whitespace-nowrap cursor-pointer">
               소식 전체 보기
               <span className="w-3.5 h-3.5 flex items-center justify-center"><i className="ri-arrow-right-s-line" /></span>
             </Link>

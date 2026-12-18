@@ -5,7 +5,7 @@ const footerNav = [
   ...navGroups.map((g) => ({ label: g.label, to: g.href })),
   { label: '공약 책자', to: '/booklet' },
   { label: 'English', to: '/' },
-  { label: 'blog', to: '/pr/news' },
+  { label: '블로그', to: '/pr/blog' },
 ];
 
 const companyFacts = [

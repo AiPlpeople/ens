@@ -1,4 +1,5 @@
 import type { RouteObject } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import NotFound from "../pages/NotFound";
 import Home from "../pages/home/page";
 import About from "../pages/about/page";
@@ -13,21 +14,24 @@ import BusinessDetail from "../pages/business/detail/page";
 import EsgPage from "../pages/esg/page";
 import EsgPolicy from "../pages/esg/policy/page";
 import EsgGreen from "../pages/esg/green/page";
-import EsgPerformance from "../pages/esg/performance/page";
 import Rnd from "../pages/rnd/page";
 import RndLab from "../pages/rnd/lab/page";
-import RndFocus from "../pages/rnd/focus/page";
+import RndHistory from "../pages/rnd/history/page";
 import RndPatents from "../pages/rnd/patents/page";
 import SupportPage from "../pages/support/page";
 import SupportContact from "../pages/support/contact/page";
 import SupportDownloads from "../pages/support/downloads/page";
 import SupportAs from "../pages/support/as/page";
-import SupportFaq from "../pages/support/faq/page";
 import SupportDepartments from "../pages/support/departments/page";
 import Pr from "../pages/pr/page";
 import PrCases from "../pages/pr/cases/page";
-import PrPublic from "../pages/pr/public/page";
-import PrNews from "../pages/pr/news/page";
+import SupportPublic from "../pages/support/public/page";
+import PrNotice from "../pages/pr/notice/page";
+import PrPress from "../pages/pr/press/page";
+import PrVideo from "../pages/pr/video/page";
+import PrBlog from "../pages/pr/blog/page";
+import AboutFactory from "../pages/about/factory/page";
+import BusinessConstruction from "../pages/business/construction/page";
 import BookletPage from "../pages/booklet/page";
 
 const routes: RouteObject[] = [
@@ -64,8 +68,16 @@ const routes: RouteObject[] = [
     element: <AboutLocation />,
   },
   {
+    path: "/about/factory",
+    element: <AboutFactory />,
+  },
+  {
     path: "/business",
     element: <Business />,
+  },
+  {
+    path: "/business/construction",
+    element: <BusinessConstruction />,
   },
   {
     path: "/business/:slug",
@@ -85,7 +97,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/esg/performance",
-    element: <EsgPerformance />,
+    element: <Navigate to="/esg" replace />,
   },
   {
     path: "/rnd",
@@ -96,8 +108,12 @@ const routes: RouteObject[] = [
     element: <RndLab />,
   },
   {
+    path: "/rnd/history",
+    element: <RndHistory />,
+  },
+  {
     path: "/rnd/focus",
-    element: <RndFocus />,
+    element: <Navigate to="/rnd/history" replace />,
   },
   {
     path: "/rnd/patents",
@@ -121,7 +137,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/support/faq",
-    element: <SupportFaq />,
+    element: <Navigate to="/support/contact" replace />,
   },
   {
     path: "/support/departments",
@@ -136,12 +152,32 @@ const routes: RouteObject[] = [
     element: <PrCases />,
   },
   {
+    path: "/support/public",
+    element: <SupportPublic />,
+  },
+  {
     path: "/pr/public",
-    element: <PrPublic />,
+    element: <Navigate to="/support/public" replace />,
+  },
+  {
+    path: "/pr/notice",
+    element: <PrNotice />,
+  },
+  {
+    path: "/pr/press",
+    element: <PrPress />,
+  },
+  {
+    path: "/pr/video",
+    element: <PrVideo />,
+  },
+  {
+    path: "/pr/blog",
+    element: <PrBlog />,
   },
   {
     path: "/pr/news",
-    element: <PrNews />,
+    element: <Navigate to="/pr/notice" replace />,
   },
   {
     path: "/booklet",

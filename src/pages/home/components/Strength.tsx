@@ -18,7 +18,7 @@ const credentials = [
     title: '조달청 지정 혁신제품',
     desc: '실시간 안전진단 기술을 적용한 스마트 안전 배전반으로 제품의 혁신성을 인정받았습니다.',
     image: `${import.meta.env.BASE_URL}images/switchgear-corridor.webp`,
-    href: '/pr/public',
+    href: '/support/public',
     linkLabel: '혁신제품 자세히 보기',
   },
   {

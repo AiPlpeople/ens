@@ -43,6 +43,7 @@ export const hubContents: Record<string, HubContent> = {
       { eyebrow: 'OUR CLIENTS', label: '주요 고객사', href: '/about/clients', icon: 'ri-building-2-line', desc: '산업시설, 공공기관, 철도 등 다양한 분야에서 이엔에스일렉트릭과 함께해 온 고객사를 소개합니다.' },
       { eyebrow: 'PEOPLE & CULTURE', label: '기업문화 및 복리후생', href: '/about/benefits', icon: 'ri-heart-3-line', desc: '구성원의 안전과 성장, 일과 삶의 균형을 중요하게 생각하는 기업문화를 소개합니다.' },
       { eyebrow: 'OUR FACILITIES', label: '사업장 및 생산시설', href: '/about/location', icon: 'ri-map-pin-line', desc: '전력설비의 연구개발, 설계, 생산 및 품질관리를 수행하는 사업장을 소개합니다.' },
+      { eyebrow: 'FACTORY & LAB', label: '공장 · 연구소', href: '/about/factory', icon: 'ri-building-line', desc: '안산 생산동·출하 시험동과 연구소 시험 설비를 소개합니다.' },
     ],
     cta: {
       title: '회사소개서가 필요하신가요?',
@@ -54,15 +55,14 @@ export const hubContents: Record<string, HubContent> = {
     groupLabel: 'ESG경영',
     eyebrow: 'ESG Management',
     title: 'SF6를 빼는 것부터 시작한 ESG경영',
-    desc: '온실가스 배출이 큰 SF6 가스를 Dry Air로 대체한 친환경 GIS를 공급합니다. 방침과 제품, 성과를 페이지별로 확인하세요.',
+    desc: '온실가스 배출이 큰 SF6 가스를 Dry Air로 대체한 친환경 GIS를 공급합니다. 방침과 친환경 제품을 페이지별로 확인하세요.',
     image:
       'https://readdy.ai/api/search-image?query=Solar%20panels%20and%20green%20landscape%20beside%20a%20modern%20industrial%20electrical%20facility%20at%20sunrise%2C%20soft%20warm%20light%2C%20clean%20sustainable%20energy%20concept%2C%20professional%20editorial%20photography&width=1600&height=900&seq=ens-esg-hub&orientation=landscape',
     introTitle: 'ESG경영',
-    introDesc: '환경 영향이 큰 절연가스를 바꾸는 일부터 시작했습니다. 방침, 친환경 제품, 성과를 나눠 정리했습니다.',
+    introDesc: '환경 영향이 큰 절연가스를 바꾸는 일부터 시작했습니다. ESG 방침과 친환경 제품을 나눠 정리했습니다.',
     cards: [
       { label: 'ESG 방침', href: '/esg/policy', icon: 'ri-leaf-line', desc: '환경·사회·지배구조를 같은 기준으로 관리합니다.' },
       { label: '친환경 제품', href: '/esg/green', icon: 'ri-seedling-line', desc: 'SF6-free Dry Air GIS의 절연 방식과 효과.' },
-      { label: '환경 · 안전 성과', href: '/esg/performance', icon: 'ri-line-chart-line', desc: '숫자로 확인하는 배출·안전 성과.' },
     ],
     cta: {
       title: '친환경 설비 도입을 검토 중이신가요?',
@@ -74,14 +74,14 @@ export const hubContents: Record<string, HubContent> = {
     groupLabel: 'R&D분야',
     eyebrow: 'R&D',
     title: '현장의 문제를 연구해 더 안전한 설비로 만듭니다',
-    desc: '친환경 절연 기술과 스마트 진단 소프트웨어를 연구합니다. 연구소 소개와 연구 분야, 특허·인증을 나눠 정리했습니다.',
+    desc: '친환경 절연 기술과 스마트 진단 소프트웨어를 연구합니다. 연구소 개요와 연구소 이력, 산업재산권을 나눠 정리했습니다.',
     image: localPhoto('rnd-center-building.webp'),
     introTitle: 'R&D분야',
     introDesc: '현장에서 발견한 문제를 연구 과제로 만들고, 결과를 제품 사양으로 연결합니다.',
     cards: [
-      { label: '기업부설연구소', href: '/rnd/lab', icon: 'ri-flask-line', desc: '연구 인력과 시험 설비, 수행 방식 소개.' },
-      { label: '연구 분야', href: '/rnd/focus', icon: 'ri-cpu-line', desc: '절연·진단·전력변환 4개 연구 축.' },
-      { label: '특허 · 인증', href: '/rnd/patents', icon: 'ri-award-line', desc: '특허·실용신안·프로그램 저작권 목록.' },
+      { label: '연구소 개요', href: '/rnd/lab', icon: 'ri-flask-line', desc: '연구 인력과 시험 설비, 수행 방식 소개.' },
+      { label: '연구소 이력', href: '/rnd/history', icon: 'ri-history-line', desc: '2013년 설립 이후 연구 과제와 인증 이력.' },
+      { label: '산업재산권', href: '/rnd/patents', icon: 'ri-award-line', desc: '특허·실용신안·프로그램 저작권 목록.' },
     ],
     cta: {
       title: '기술 검토가 필요하신가요?',
@@ -92,18 +92,18 @@ export const hubContents: Record<string, HubContent> = {
   고객지원: {
     groupLabel: '고객지원',
     eyebrow: 'Customer Support',
-    title: '견적 문의부터 자료 요청, A/S까지',
-    desc: '현장 조건에 맞는 반 구성과 견적을 제안하고, 카탈로그·인증 자료 제공과 납품 후 유지보수를 함께 담당합니다.',
+    title: '견적 문의부터 공공 구매, A/S까지',
+    desc: '현장 조건에 맞는 반 구성과 견적을 제안하고, 공공기관 구매 절차 안내와 카탈로그·인증 자료 제공, 납품 후 유지보수를 함께 담당합니다.',
     image:
       'https://readdy.ai/api/search-image?query=Engineer%20in%20safety%20helmet%20inspecting%20a%20switchgear%20panel%20with%20a%20tablet%20inside%20an%20electrical%20room%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20industrial%20photography&width=1600&height=900&seq=ens-support-hub&orientation=landscape',
     introTitle: '고객지원',
     introDesc: '필요한 항목을 고르면 바로 해당 페이지로 이동합니다. 담당 부서와 연락처도 함께 안내합니다.',
     cards: [
       { label: '견적 문의', href: '/support/contact', icon: 'ri-mail-send-line', desc: '제품·수량·납기를 알려주시면 견적을 제안합니다.' },
-      { label: '자료실 · 다운로드', href: '/support/downloads', icon: 'ri-download-2-line', desc: '카탈로그·인증·도면 자료를 요청하세요.' },
+      { label: '공공기관 구매 안내', href: '/support/public', icon: 'ri-government-line', desc: '혁신제품 수의계약 절차와 직접생산확인.' },
+      { label: '다운로드 센터', href: '/support/downloads', icon: 'ri-download-2-line', desc: '카탈로그·인증·도면 자료를 요청하세요.' },
       { label: '유지보수 · A/S', href: '/support/as', icon: 'ri-tools-line', desc: '예방점검과 고장 대응 절차 안내.' },
-      { label: '제품 선택 FAQ', href: '/support/faq', icon: 'ri-question-answer-line', desc: '전압·용량·조달 절차 등 자주 묻는 질문.' },
-      { label: '부서별 담당 안내', href: '/support/departments', icon: 'ri-customer-service-2-line', desc: '문의 내용별 담당 부서와 연락처.' },
+      { label: '담당자 안내', href: '/support/departments', icon: 'ri-customer-service-2-line', desc: '문의 내용별 담당 부서와 연락처.' },
     ],
     cta: {
       title: '담당자를 바로 알 수 없으신가요?',
@@ -114,20 +114,22 @@ export const hubContents: Record<string, HubContent> = {
   홍보센터: {
     groupLabel: '홍보센터',
     eyebrow: 'Promotion',
-    title: '납품 사례와 공공조달 소식',
-    desc: '공공시설, 철도, 데이터센터, 재생에너지 현장에 공급한 실적과 조달 구매 안내, 공지·보도자료를 정리했습니다.',
+    title: '납품 사례와 회사 소식',
+    desc: '공공시설, 철도, 데이터센터, 재생에너지 현장에 공급한 실적과 공지사항, 보도자료, 홍보영상, 블로그를 정리했습니다.',
     image:
       'https://readdy.ai/api/search-image?query=Industrial%20port%20terminal%20with%20cargo%20containers%20at%20blue%20hour%2C%20cranes%20silhouetted%20against%20a%20deep%20navy%20sky%2C%20export%20logistics%20concept%2C%20professional%20industrial%20photography&width=1600&height=900&seq=ens-pr-hub&orientation=landscape',
     introTitle: '홍보센터',
-    introDesc: '실적과 조달 정보, 회사 소식을 페이지별로 나눠 제공합니다.',
+    introDesc: '납품 실적과 회사 소식을 페이지별로 나눠 제공합니다.',
     cards: [
       { label: '납품 사례', href: '/pr/cases', icon: 'ri-building-4-line', desc: '현장별 대표 납품 사례와 연도별 실적.' },
-      { label: '공공기관 구매 안내', href: '/pr/public', icon: 'ri-government-line', desc: '혁신제품 수의계약 절차와 직접생산확인.' },
-      { label: '공지 · 보도자료', href: '/pr/news', icon: 'ri-megaphone-line', desc: '공지사항과 보도자료 모음.' },
+      { label: '공지사항', href: '/pr/notice', icon: 'ri-notification-3-line', desc: '휴무·납기 일정과 운영 공지를 안내합니다.' },
+      { label: '보도자료', href: '/pr/press', icon: 'ri-newspaper-line', desc: '혁신제품 지정, 인증 취득 등 언론 보도 소식.' },
+      { label: '홍보영상', href: '/pr/video', icon: 'ri-video-line', desc: '회사와 제품을 소개하는 영상을 모았습니다.' },
+      { label: '블로그', href: '/pr/blog', icon: 'ri-article-line', desc: '현장 이야기와 기술 소식을 전합니다.' },
     ],
     cta: {
-      title: '납품 실적과 조달 자료가 필요하신가요?',
-      desc: '발주처 확인이 필요한 자료는 담당자가 검토 후 제공해 드립니다. 조달 담당자에게 바로 문의하세요.',
+      title: '납품 실적 자료가 필요하신가요?',
+      desc: '발주처 확인이 필요한 자료는 담당자가 검토 후 제공해 드립니다. 영업 담당자에게 바로 문의하세요.',
     },
     documentTitle: '홍보센터 | 이엔에스일렉트릭',
   },

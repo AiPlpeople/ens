@@ -8,12 +8,12 @@ export default function RndPatents() {
   return (
     <SubPageLayout
       groupLabel="R&D분야"
-      pageLabel="특허 · 인증"
+      pageLabel="산업재산권"
       eyebrow="Intellectual Property"
       title="기술을 권리로 남깁니다"
       desc="연구 개발 결과를 특허·실용신안·프로그램 저작권으로 등록하고, 제품과 소프트웨어에 적용합니다."
       image="https://readdy.ai/api/search-image?query=Technical%20blueprints%20and%20patent%20documents%20spread%20on%20a%20dark%20desk%20with%20a%20metal%20seal%20stamp%20and%20engineering%20pen%2C%20soft%20directional%20light%2C%20professional%20editorial%20still%20life%20photography&width=1600&height=900&seq=ens-rnd-patents-hero&orientation=landscape"
-      documentTitle="특허 · 인증 | R&D분야 | 이엔에스일렉트릭"
+      documentTitle="산업재산권 | R&D분야 | 이엔에스일렉트릭"
       cta={{
         title: '특허 · 인증 자료가 필요하신가요?',
         desc: '등록증 사본과 기술 자료는 담당 부서 확인 후 제공해 드립니다.',

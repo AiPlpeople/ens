@@ -7,12 +7,12 @@ export default function RndLab() {
   return (
     <SubPageLayout
       groupLabel="R&D분야"
-      pageLabel="기업부설연구소"
+      pageLabel="연구소 개요"
       eyebrow="Research Institute"
       title="2013년 설립한 기업부설연구소"
       desc="절연·차단 기술과 센서 기반 상태 진단, 전력변환 제어를 연구합니다. 연구 결과는 제품 사양과 인증으로 이어집니다."
       image="https://readdy.ai/api/search-image?query=Electrical%20engineering%20laboratory%20with%20engineers%20in%20white%20coats%20testing%20a%20control%20panel%2C%20oscilloscopes%20and%20test%20benches%20in%20the%20background%2C%20cool%20navy%20and%20steel%20tones%2C%20professional%20technology%20photography&width=1600&height=900&seq=ens-rnd-lab-hero&orientation=landscape"
-      documentTitle="기업부설연구소 | R&D분야 | 이엔에스일렉트릭"
+      documentTitle="연구소 개요 | R&D분야 | 이엔에스일렉트릭"
       cta={{
         title: '공동 개발 · 기술 검토를 원하시나요?',
         desc: '현장 요구 사양을 알려주시면 연구소 담당자가 기술 검토 후 개발 가능 여부를 안내해 드립니다.',
@@ -39,10 +39,10 @@ export default function RndLab() {
                 ))}
               </div>
               <Link
-                to="/rnd/focus"
+                to="/rnd/history"
                 className="mt-6 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-md bg-foreground-900 hover:bg-foreground-800 text-background-50 text-sm whitespace-nowrap cursor-pointer transition-colors"
               >
-                연구 분야 보기
+                연구소 이력 보기
                 <span className="w-4 h-4 flex items-center justify-center"><i className="ri-arrow-right-line" /></span>
               </Link>
             </div>
