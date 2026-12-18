@@ -42,13 +42,14 @@ export default function Navbar() {
       onMouseLeave={() => setActive(null)}
     >
       <nav className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6">
-        <Link to="/" className="flex items-center cursor-pointer shrink-0" aria-label="ENS Electric 홈">
+        <Link to="/" className="flex items-center gap-2.5 cursor-pointer shrink-0" aria-label="ENS Electric 홈">
           <img
-            src={`${import.meta.env.BASE_URL}images/ens-logo.png`}
+            src={`${import.meta.env.BASE_URL}images/ens-star.png`}
             alt="ENS Electric 로고"
             title="ENS Electric 로고"
-            className="h-7 md:h-9 w-auto"
+            className="h-7 md:h-8 w-auto"
           />
+          <span className={`font-heading text-[14px] md:text-[15.5px] font-semibold tracking-[-0.02em] ${textColor}`}>ENS Electric</span>
         </Link>
 
         <div className="flex items-center gap-2 md:gap-4 shrink-0 lg:mr-8 xl:mr-14">
