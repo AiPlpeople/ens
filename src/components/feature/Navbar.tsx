@@ -47,7 +47,7 @@ export default function Navbar() {
             src={`${import.meta.env.BASE_URL}images/ens-star.png`}
             alt="ENS Electric 로고"
             title="ENS Electric 로고"
-            className="h-[18px] md:h-[25px] w-auto"
+            className="h-[23px] md:h-[32px] w-auto"
           />
           <span className="flex items-baseline gap-1 font-display leading-none font-semibold tracking-[-0.02em] text-[#636366]">
             <span className="text-[22px] md:text-[31px]">ENS</span>
