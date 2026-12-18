@@ -828,6 +828,7 @@ export const businessCategories: BusinessCategory[] = [
     summary:
       '태양광 발전으로 생산한 전기를 사용할 수 있도록 변환하고, 에너지저장장치(ESS)와 연계해 전력을 효율적으로 관리합니다.',
     image: localPhoto('energy-storage-system.webp'),
+    heroImage: localPhoto('solar-farm-ess.webp'),
     points: [
       { icon: 'ri-sun-line', title: '계통연계 인버터', desc: 'GSL0500 · KSG-20K · KSG-50K 등 용량별 인버터를 공급합니다.' },
       { icon: 'ri-battery-charge-line', title: '일체형 ESS', desc: '배터리 · PCS · 제어반을 컨테이너로 일체화해 설치가 빠릅니다.' },
