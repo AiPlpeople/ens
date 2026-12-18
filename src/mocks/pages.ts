@@ -146,7 +146,7 @@ export const ceoGreeting = {
   signatureName: '대표이사 안병운 · 이재광',
   signatureCompany: '(주)이엔에스일렉트릭 임직원 일동',
   image:
-    'https://readdy.ai/api/search-image?query=Professional%20corporate%20portrait%20of%20an%20executive%20in%20a%20navy%20suit%20standing%20in%20a%20clean%20modern%20office%20with%20soft%20natural%20light%2C%20calm%20confident%20expression%2C%20neutral%20gray%20background%2C%20editorial%20business%20photography&width=900&height=1100&seq=ens-ceo-photo&orientation=portrait',
+    localPhoto('ceo-walking-factory.webp'),
 };
 
 export const coreValues = [
