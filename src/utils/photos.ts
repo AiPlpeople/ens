@@ -3,7 +3,7 @@ const photoRules: Array<[RegExp, string]> = [
   [/연구 분야/, 'korean-rnd-gis-test.webp'],
   [/사업장 소개/, 'ansan-site-aerial.webp'],
   [/^business\b|^사업분야/, 'switchgear-panels.webp'],
-  [/인사말|greeting|ceo/, 'office-consultation.webp'],
+  [/인사말|greeting|ceo/, 'hq-building-facade.webp'],
   [/연혁|history/, 'switchgear-factory.webp'],
   [/특허|patent|blueprint|도면/, 'engineering-drawings.webp'],
   [/인증현황|certificate|인증|certification/, 'certificates-wall.webp'],
