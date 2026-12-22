@@ -36,8 +36,8 @@ export default function SubNav({ items }: SubNavProps) {
                   aria-current={isActive ? 'page' : undefined}
                   className={`h-full flex items-center justify-center gap-1.5 px-4 md:px-3 py-3 text-[13px] md:text-sm whitespace-nowrap cursor-pointer transition-colors ${
                     isActive
-                      ? 'bg-brand text-white font-semibold'
-                      : 'text-foreground-700 hover:bg-brand-light hover:text-brand'
+                      ? 'bg-accent-500 text-white font-semibold'
+                      : 'text-foreground-700 hover:bg-accent-50 hover:text-accent-700'
                   }`}
                 >
                   {it.label}
