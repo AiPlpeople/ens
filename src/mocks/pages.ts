@@ -396,7 +396,7 @@ export const offices = [
     area: '과천E타워 13층',
     roles: ['영업', '견적'],
     desc: '영업과 견적 상담을 맡는 사무소입니다. 제품 문의와 견적 요청은 과천사무소에서 안내해 드립니다.',
-    image: localPhoto('modern-office-building.webp'),
+    image: localPhoto('hq-building-facade.webp'),
   },
   {
     name: '본사 / 공장',

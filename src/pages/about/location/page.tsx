@@ -1,5 +1,6 @@
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { offices, directions } from '@/mocks/pages';
+import { localPhoto } from '@/utils/photos';
 import { officeInfo, sites } from '@/mocks/home';
 
 export default function AboutLocation() {
@@ -10,7 +11,7 @@ export default function AboutLocation() {
       eyebrow="Location"
       title="과천사무소와 안산 본사 · 공장 · 연구소"
       desc="영업과 견적은 과천사무소에서, 설계·생산·출하 시험과 연구개발은 안산에서 맡습니다. 방문 전 연락 주시면 담당자가 안내해 드립니다."
-      image="https://readdy.ai/api/search-image?query=Aerial%20view%20of%20a%20clean%20industrial%20complex%20with%20low%20rise%20factory%20buildings%2C%20loading%20docks%20and%20parking%20areas%20in%20daylight%2C%20cool%20neutral%20tones%2C%20professional%20architectural%20photography&width=1600&height=900&seq=ens-location-hero&orientation=landscape"
+      image={localPhoto('ansan-site-aerial.webp')}
       documentTitle="사업장 소개 | 회사소개 | 이엔에스일렉트릭"
       cta={{
         title: '공장 방문 · 검수를 계획 중이신가요?',
