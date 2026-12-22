@@ -6,7 +6,7 @@ export default function RecordSection() {
       <div className="max-w-7xl mx-auto">
         <div className="reveal mb-10 md:mb-14 max-w-2xl">
           <p className="font-label text-accent-600 text-sm mb-3">Reference</p>
-          <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-foreground-950">
+          <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
             납품 사례
           </h2>
           <p className="mt-4 text-sm text-foreground-600 leading-relaxed break-keep">

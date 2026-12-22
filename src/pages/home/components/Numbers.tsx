@@ -14,7 +14,7 @@ export default function Numbers() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="reveal lg:col-span-6">
             <p className="font-label text-accent-600 text-sm mb-3">About Us</p>
-            <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
               전력 설비 하나만<br />27년 만들어 왔습니다
             </h2>
             <div className="mt-6 space-y-4">

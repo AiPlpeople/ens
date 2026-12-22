@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import SmartLink from '@/components/feature/SmartLink';
 import type { NavItem } from '@/mocks/home';
 
 type SubNavProps = {
@@ -22,28 +23,25 @@ export default function SubNav({ items }: SubNavProps) {
 
   return (
     <div className="w-full bg-background-50 border-b border-background-200 sticky top-16 md:top-20 z-40">
-      <nav aria-label="하위 메뉴" className="max-w-7xl mx-auto px-2 md:px-6">
-        <ul ref={listRef} className="no-scrollbar flex items-center gap-0.5 md:gap-1 overflow-x-auto">
+      <nav aria-label="하위 메뉴" className="max-w-7xl mx-auto px-2 md:px-6 py-2">
+        <ul ref={listRef} className="no-scrollbar flex items-stretch overflow-x-auto border border-background-200 rounded-md bg-background-100">
           {items.map((it) => {
             const base = it.href.split('#')[0];
             const isActive = !it.href.includes('#') && pathname === base;
             return (
-              <li key={`${it.label}-${it.href}`} className="shrink-0">
-                <Link
+              <li key={`${it.label}-${it.href}`} className="shrink-0 md:flex-1 border-r border-background-200 last:border-r-0">
+                <SmartLink
                   to={it.href}
                   data-active={isActive}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative flex items-center gap-1.5 px-3 md:px-4 py-3.5 text-[13px] md:text-sm whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`h-full flex items-center justify-center gap-1.5 px-4 md:px-3 py-3 text-[13px] md:text-sm whitespace-nowrap cursor-pointer transition-colors ${
                     isActive
-                      ? 'text-accent-700 font-medium'
-                      : 'text-foreground-600 hover:text-foreground-950'
+                      ? 'bg-brand text-white font-semibold'
+                      : 'text-foreground-700 hover:bg-brand-light hover:text-brand'
                   }`}
                 >
                   {it.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-accent-500" />
-                  )}
-                </Link>
+                </SmartLink>
               </li>
             );
           })}

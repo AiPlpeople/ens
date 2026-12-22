@@ -29,7 +29,7 @@ export default function AboutBenefits() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Welfare</p>
-              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
                 제도와 환경
               </h2>
             </div>
@@ -108,7 +108,7 @@ export default function AboutBenefits() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Recruiting</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 채용 절차
               </h2>
             </div>

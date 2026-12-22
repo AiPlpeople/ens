@@ -46,7 +46,7 @@ export default function Hero() {
             >
               전기가 필요한 곳에,
               <br className="hidden sm:block" />{' '}
-              <span className="text-primary-800">안전하고 정확하게 전달하는 설비</span>를 만듭니다.
+              <span className="text-brand">안전하고 정확하게 전달하는 설비</span>를 만듭니다.
             </h1>
 
             <p

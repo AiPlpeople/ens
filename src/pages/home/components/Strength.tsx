@@ -70,7 +70,7 @@ export default function Strength() {
           <p className="font-tech text-[9px] md:text-[9.5px] uppercase tracking-[0.28em] text-accent-600">
             Proof, not spec sheet
           </p>
-          <h2 className="mt-4 font-heading text-[26px] leading-[1.34] md:text-[40px] md:leading-[1.28] font-bold tracking-[-0.035em] text-foreground-950 break-keep">
+          <h2 className="mt-4 font-heading text-[26px] leading-[1.34] md:text-[40px] md:leading-[1.28] font-bold tracking-[-0.035em] text-brand break-keep">
             안전성과 정확성, 인증으로 증명합니다.
           </h2>
           <p className="mx-auto mt-4 md:mt-5 max-w-xl text-[12.5px] md:text-[13.5px] leading-[1.95] text-foreground-600 break-keep">

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import SmartLink from '@/components/feature/SmartLink';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import MobileActionBar from '@/components/feature/MobileActionBar';
@@ -66,7 +67,7 @@ export default function CategoryHub({
                 </div>
                 <div className="md:col-span-7 md:col-start-6 md:pl-2">
                   <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
-                  <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950 break-keep">
+                  <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand break-keep">
                     {introTitle}
                   </h2>
                   <div className="mt-4">{introBody}</div>
@@ -76,7 +77,7 @@ export default function CategoryHub({
               <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
                 <div>
                   <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
-                  <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
+                  <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
                     {introTitle}
                   </h2>
                 </div>
@@ -86,7 +87,7 @@ export default function CategoryHub({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
               {cards.map((c) => (
-                <Link
+                <SmartLink
                   key={c.href}
                   to={c.href}
                   className="reveal group flex flex-col bg-background-50 border border-background-200 rounded-lg p-5 md:p-6 hover:border-accent-400 cursor-pointer transition-colors"
@@ -111,7 +112,7 @@ export default function CategoryHub({
                       <i className="ri-arrow-right-line" />
                     </span>
                   </span>
-                </Link>
+                </SmartLink>
               ))}
             </div>
 

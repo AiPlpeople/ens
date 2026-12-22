@@ -1,17 +1,17 @@
-import { Link } from 'react-router-dom';
-import { navGroups } from '@/mocks/home';
+import SmartLink from '@/components/feature/SmartLink';
+import { navGroups, sites } from '@/mocks/home';
 
 const footerNav = [
   ...navGroups.map((g) => ({ label: g.label, to: g.href })),
   { label: '공약 책자', to: '/booklet' },
   { label: 'English', to: '/' },
-  { label: '블로그', to: '/pr/blog' },
+  { label: '블로그', to: 'https://blog.naver.com/ens-electric' },
 ];
 
 const companyFacts = [
   { label: '회사명', value: '(주)이엔에스일렉트릭' },
   { label: '대표자', value: '안병운, 이재광' },
-  { label: '주소', value: '경기 광주시 곤지암읍 곤지암로7길 68 (광천E타워) 13층' },
+  { label: '주소', value: '경기도 과천시 과천대로7길 68 과천E타워 13F' },
 ];
 
 const companyFactsSecond = [
@@ -30,12 +30,12 @@ export default function Footer() {
           {footerNav.map((item, idx) => (
             <span key={item.label} className="flex items-center">
               {idx > 0 && <span className="hidden sm:block mx-3 md:mx-4 h-3 w-px bg-background-50/25" />}
-              <Link
+              <SmartLink
                 to={item.to}
                 className="text-[12.5px] md:text-[12.5px] text-background-50/80 hover:text-background-50 whitespace-nowrap cursor-pointer transition-colors"
               >
                 {item.label}
-              </Link>
+              </SmartLink>
             </span>
           ))}
         </nav>
@@ -63,10 +63,16 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <p className="text-[11px] text-background-50/45">본사/공장/연구소 :</p>
-            <p className="mt-1 text-[11.5px] md:text-[12px] leading-[1.75] text-background-50/85 break-keep">
-              경기도 안산시 단원구 범지기로 13(목내동)
-            </p>
+            <ul className="space-y-2">
+              {sites.map((st) => (
+                <li key={st.key} className="text-[11.5px] md:text-[12px] leading-[1.6] break-keep">
+                  <span className="text-background-50/45">{st.name} :</span>{' '}
+                  <span className="text-background-50/85">{st.tel}</span>
+                  <br />
+                  <span className="text-background-50/85">{st.address}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

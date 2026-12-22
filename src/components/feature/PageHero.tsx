@@ -37,7 +37,7 @@ export default function PageHero({ eyebrow, title, desc, image, breadcrumb }: Pa
             </nav>
 
             <p className="font-label text-accent-600 text-xs md:text-sm tracking-[0.16em] uppercase mb-3">{eyebrow}</p>
-            <h1 className="font-heading text-[26px] leading-[1.3] md:text-[40px] font-bold text-foreground-950 max-w-3xl break-keep">
+            <h1 className="font-heading text-[26px] leading-[1.3] md:text-[40px] font-bold text-brand max-w-3xl break-keep">
               {title}
             </h1>
             <p className="mt-4 md:mt-5 text-[13px] md:text-[15px] text-foreground-700 leading-relaxed max-w-2xl break-keep">

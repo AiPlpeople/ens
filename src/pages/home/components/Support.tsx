@@ -10,7 +10,7 @@ export default function Support() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="reveal mb-9 md:mb-12">
           <p className="font-label text-accent-600 text-sm mb-3">Support</p>
-          <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-foreground-950">
+          <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
             납품 후에도 계속 관리합니다
           </h2>
         </div>

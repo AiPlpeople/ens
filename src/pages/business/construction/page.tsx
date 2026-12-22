@@ -49,7 +49,7 @@ export default function BusinessConstruction() {
           <div className="max-w-7xl mx-auto px-4 md:px-6">
             <div className="reveal mb-9 md:mb-12">
               <p className="font-label text-accent-600 text-sm mb-3">Licenses</p>
-              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
                 시공 자격
               </h2>
             </div>
@@ -72,7 +72,7 @@ export default function BusinessConstruction() {
             <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
               <div>
                 <p className="font-label text-accent-600 text-sm mb-3">Scope</p>
-                <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
+                <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
                   시공 범위
                 </h2>
               </div>

@@ -8,7 +8,7 @@ export default function Departments() {
         <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9 md:mb-12">
           <div>
             <p className="font-label text-accent-600 text-sm mb-3">Contact by Department</p>
-            <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
               부서별 담당 안내
             </h2>
             <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed max-w-xl break-keep">

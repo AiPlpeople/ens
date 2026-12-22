@@ -52,7 +52,8 @@ export const navGroups: NavGroup[] = [
     label: '고객지원',
     href: '/support',
     items: [
-      { label: '견적 문의', href: '/support/contact' },
+      { label: '영업 · 견적 문의', href: '/support/contact' },
+      { label: '기술 문의', href: '/support/tech' },
       { label: '공공기관 구매 안내', href: '/support/public' },
       { label: '다운로드 센터', href: '/support/downloads' },
       { label: '유지보수 · A/S', href: '/support/as' },
@@ -67,7 +68,7 @@ export const navGroups: NavGroup[] = [
       { label: '공지사항', href: '/pr/notice' },
       { label: '보도자료', href: '/pr/press' },
       { label: '홍보영상', href: '/pr/video' },
-      { label: '블로그', href: '/pr/blog' },
+      { label: '블로그', href: 'https://blog.naver.com/ens-electric' },
     ],
   },
 ];
@@ -701,13 +702,41 @@ export const contactDepts = ['영업 · 견적 문의', '기술 상담', '조달
 export const contactInfo = [
   { icon: 'ri-phone-line', label: '대표전화', value: '031-481-8611' },
   { icon: 'ri-printer-line', label: '팩스', value: '031-481-9470' },
-  { icon: 'ri-map-pin-line', label: '주소', value: '경기 안산시 단원구 범지기로 13' },
+  { icon: 'ri-map-pin-line', label: '주소', value: '경기도 안산시 단원구 범지기로 13(목내동)' },
 ];
+
+/** 사업장 연락처 — 과천, 안산, 연구소 순서로 안내합니다. */
+export const sites = [
+  { key: 'gwacheon', name: '과천사무소', tel: '02-2240-9900', address: '경기도 과천시 과천대로7길 68 과천E타워 13F' },
+  { key: 'ansan', name: '본사 / 공장', tel: '031-481-8611', address: '경기도 안산시 단원구 범지기로 13(목내동)' },
+  { key: 'lab', name: '연구소', tel: '031-481-9468', address: '경기도 안산시 단원구 범지기로 19, 3F' },
+];
+
+export const salesContact = {
+  title: '과천사무소 (영업 · 견적)',
+  mapQuery: '경기도 과천시 과천대로7길 68',
+  info: [
+    { icon: 'ri-phone-line', label: '전화', value: '02-2240-9900' },
+    { icon: 'ri-printer-line', label: '팩스', value: '02-2240-9999' },
+    { icon: 'ri-map-pin-line', label: '주소', value: '경기도 과천시 과천대로7길 68 과천E타워 13F' },
+  ],
+};
+
+export const techContact = {
+  title: '본사 · 공장 / 연구소 (기술)',
+  mapQuery: '경기도 안산시 단원구 범지기로 13',
+  info: [
+    { icon: 'ri-phone-line', label: '본사 / 공장', value: '031-481-8611' },
+    { icon: 'ri-flask-line', label: '연구소', value: '031-481-9468' },
+    { icon: 'ri-printer-line', label: '팩스', value: '031-481-9470' },
+    { icon: 'ri-map-pin-line', label: '주소', value: '경기도 안산시 단원구 범지기로 13(목내동) · 연구소 범지기로 19, 3F' },
+  ],
+};
 
 export const officeInfo = {
   name: '(주)이엔에스일렉트릭',
   ceo: '안병운, 이재광',
-  address: '경기 안산시 단원구 범지기로 13 (목내동)',
+  address: '경기도 안산시 단원구 범지기로 13(목내동)',
   tel: '031-481-8611',
   fax: '031-481-9470',
 };

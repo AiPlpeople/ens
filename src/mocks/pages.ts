@@ -99,7 +99,8 @@ export const hubContents: Record<string, HubContent> = {
     introTitle: '고객지원',
     introDesc: '필요한 항목을 고르면 바로 해당 페이지로 이동합니다. 담당 부서와 연락처도 함께 안내합니다.',
     cards: [
-      { label: '견적 문의', href: '/support/contact', icon: 'ri-mail-send-line', desc: '제품·수량·납기를 알려주시면 견적을 제안합니다.' },
+      { label: '영업 · 견적 문의', href: '/support/contact', icon: 'ri-mail-send-line', desc: '과천사무소 영업 담당자가 반 구성과 견적을 안내합니다.' },
+      { label: '기술 문의', href: '/support/tech', icon: 'ri-tools-line', desc: '사양 검토·시험·인증 등 기술 문의는 본사·연구소에서 답변합니다.' },
       { label: '공공기관 구매 안내', href: '/support/public', icon: 'ri-government-line', desc: '혁신제품 수의계약 절차와 직접생산확인.' },
       { label: '다운로드 센터', href: '/support/downloads', icon: 'ri-download-2-line', desc: '카탈로그·인증·도면 자료를 요청하세요.' },
       { label: '유지보수 · A/S', href: '/support/as', icon: 'ri-tools-line', desc: '예방점검과 고장 대응 절차 안내.' },
@@ -125,7 +126,7 @@ export const hubContents: Record<string, HubContent> = {
       { label: '공지사항', href: '/pr/notice', icon: 'ri-notification-3-line', desc: '휴무·납기 일정과 운영 공지를 안내합니다.' },
       { label: '보도자료', href: '/pr/press', icon: 'ri-newspaper-line', desc: '혁신제품 지정, 인증 취득 등 언론 보도 소식.' },
       { label: '홍보영상', href: '/pr/video', icon: 'ri-video-line', desc: '회사와 제품을 소개하는 영상을 모았습니다.' },
-      { label: '블로그', href: '/pr/blog', icon: 'ri-article-line', desc: '현장 이야기와 기술 소식을 전합니다.' },
+      { label: '블로그', href: 'https://blog.naver.com/ens-electric', icon: 'ri-article-line', desc: '현장 이야기와 기술 소식을 전합니다.' },
     ],
     cta: {
       title: '납품 실적 자료가 필요하신가요?',
@@ -136,14 +137,13 @@ export const hubContents: Record<string, HubContent> = {
 };
 
 export const ceoGreeting = {
-  headline: '전력의 시작과 끝을 책임지는 회사가 되겠습니다',
+  headline: '기술혁신과 도전으로 세계를 향해 나아가는 기업이 되겠습니다',
   paragraphs: [
-    '이엔에스일렉트릭을 찾아주신 고객 여러분께 감사드립니다. 저희는 1998년 법인 설립 이후 수배전반과 가스절연개폐장치 한 분야에 집중해 왔습니다.',
-    '처음에는 소규모 배전반 제작에서 출발했지만, 지금은 안산 본사·공장에서 25.8kV Dry Air GIS와 스마트 안전 배전반을 직접 설계하고 생산합니다. 공공시설과 철도, 데이터센터, 재생에너지 현장까지 납품 범위를 넓혀 왔습니다.',
-    '저희가 중요하게 생각하는 것은 납품 그 자체가 아니라 납품 이후입니다. 출하 전 모든 반을 시험하고 시험성적서와 함께 전달하며, 설치 후에도 안전진단 소프트웨어로 설비 상태를 확인합니다. 설비 하나를 설치하더라도 그 뒤의 안전까지 책임지는 것이 저희가 일하는 방식입니다.',
-    '앞으로도 SF6를 대체하는 친환경 절연 기술과 실시간 안전진단 기술을 중심으로, 고객의 현장에 꼭 필요한 제품을 만들겠습니다.',
+    '㈜이엔에스일렉트릭은 산업용 수배전반, 전력 및 철도용 가스절연개폐장치(GIS), 관제시스템, 태양광 EPC(PV-ESS) 사업을 기반으로 성장해 온 **전력·에너지 전문기업**입니다.',
+    '축적된 기술력과 정보통신기술(ICT)의 융합을 통해 안정적이고 효율적인 전력 공급을 실현하며, 스마트에너지 산업 분야에서 기술 경쟁력을 강화하고 있습니다.',
+    '인공지능(AI)의 발전과 산업 전반의 디지털 전환으로 안정적인 전력 인프라의 중요성이 더욱 커지고 있습니다. 이에 이엔에스일렉트릭은 **지속적인 기술혁신과 선제적인 투자**를 통해 변화하는 전력 시장에 능동적으로 대응하고, 미래 에너지 산업을 선도하기 위한 새로운 성장동력을 확보해 나가고 있습니다.',
   ],
-  quote: '설비 하나를 납품하더라도, 그 뒤의 안전까지 함께 책임지겠습니다.',
+  quote: '㈜이엔에스일렉트릭은 신뢰와 창의적인 도전정신을 바탕으로 고객과 함께 성장하며, 대한민국을 대표하는 종합 전력 인프라 전문기업으로 도약하겠습니다.',
   signatureName: '대표이사 안병운 · 이재광',
   signatureCompany: '(주)이엔에스일렉트릭 임직원 일동',
   image:
@@ -390,31 +390,31 @@ export const benefits = [
 
 export const offices = [
   {
-    name: '본사 · 기술연구소',
-    address: '경기 안산시 단원구 범지기로 13',
-    tel: '031-481-8611',
-    area: '업무동 2개 층 · 연구동',
-    roles: ['경영지원', '영업', '기술 · 연구개발'],
-    desc: '설계와 연구개발, 영업, 품질관리가 함께 근무하는 본사입니다. 기업부설연구소와 시험 설비를 갖추고 있습니다.',
-    image: localPhoto('company-office-campus.webp'),
+    name: '과천사무소',
+    address: '경기도 과천시 과천대로7길 68 과천E타워 13F',
+    tel: '02-2240-9900',
+    area: '과천E타워 13층',
+    roles: ['영업', '견적'],
+    desc: '영업과 견적 상담을 맡는 사무소입니다. 제품 문의와 견적 요청은 과천사무소에서 안내해 드립니다.',
+    image: localPhoto('modern-office-building.webp'),
   },
   {
-    name: '안산 제1공장',
-    address: '경기 안산시 단원구 범지기로 13 (생산동)',
-    tel: '031-481-8612',
-    area: '조립 · 배선 라인 3개',
-    roles: ['생산', '품질'],
-    desc: '수배전반과 개폐장치를 조립·배선하는 생산동입니다. 반별 조립 후 출하 시험을 진행합니다.',
+    name: '본사 / 공장',
+    address: '경기도 안산시 단원구 범지기로 13(목내동)',
+    tel: '031-481-8611',
+    area: '생산동 · 출하 시험동',
+    roles: ['경영지원', '생산', '품질'],
+    desc: '수배전반과 개폐장치를 조립·배선하고, 출하 전 절연·내전압·온도상승 시험을 거쳐 시험성적서와 함께 내보냅니다.',
     image: localPhoto('switchgear-factory.webp'),
   },
   {
-    name: '출하 시험동',
-    address: '경기 안산시 단원구 범지기로 13 (시험동)',
-    tel: '031-481-8613',
-    area: '내전압 · 절연 시험 설비',
-    roles: ['품질', '생산 · 품질'],
-    desc: '출하 전 절연·내전압·온도상승 시험을 수행하고 시험성적서를 발행합니다.',
-    image: localPhoto('open-switchgear-cabinet.webp'),
+    name: '연구소',
+    address: '경기도 안산시 단원구 범지기로 19, 3F',
+    tel: '031-481-9468',
+    area: '기업부설연구소',
+    roles: ['기술 · 연구개발'],
+    desc: '2013년 설립한 기업부설연구소입니다. 절연·차단 기술과 안전진단 소프트웨어를 연구합니다.',
+    image: localPhoto('rnd-center-building.webp'),
   },
 ];
 

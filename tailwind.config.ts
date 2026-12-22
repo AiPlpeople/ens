@@ -13,6 +13,7 @@ export default {
         primary: scale('primary'),
         secondary: scale('secondary'),
         foreground: scale('foreground'),
+        brand: { DEFAULT: '#0073BC', dark: '#005A93', light: '#E6F2FA' },
       },
       fontFamily: {
         sans: ['var(--font-body)'],

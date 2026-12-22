@@ -79,7 +79,7 @@ export default function AboutClients() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Delivery Record</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 최근 납품 기록
               </h2>
             </div>

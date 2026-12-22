@@ -47,19 +47,27 @@ export default function AboutGreeting() {
 
             <div className="reveal lg:col-span-8 min-w-0">
               <p className="font-label text-accent-600 text-sm mb-3">Greeting</p>
-              <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-foreground-950 break-keep">
+              <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-brand break-keep">
                 {ceoGreeting.headline}
               </h2>
               <div className="mt-6 space-y-4">
                 {ceoGreeting.paragraphs.map((p) => (
                   <p key={p.slice(0, 24)} className="text-sm md:text-[15px] text-foreground-700 leading-[1.85] break-keep">
-                    {p}
+                    {p.split(/\*\*(.+?)\*\*/).map((part, i) =>
+                      i % 2 === 1 ? (
+                        <strong key={part} className="font-semibold text-brand">
+                          {part}
+                        </strong>
+                      ) : (
+                        part
+                      ),
+                    )}
                   </p>
                 ))}
               </div>
 
-              <blockquote className="mt-7 border-l-2 border-accent-500 bg-background-100 rounded-r-lg px-5 py-5">
-                <p className="font-heading text-[15px] md:text-lg font-bold text-primary-900 leading-relaxed break-keep">
+              <blockquote className="mt-7 border-l-2 border-brand bg-background-100 rounded-r-lg px-5 py-5">
+                <p className="font-heading text-[15px] md:text-lg font-bold text-brand leading-relaxed break-keep">
                   &ldquo;{ceoGreeting.quote}&rdquo;
                 </p>
                 <footer className="mt-3 text-[12px] text-foreground-500">{ceoGreeting.signatureName}</footer>

@@ -7,7 +7,7 @@ export default function History() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="reveal lg:col-span-4 lg:sticky lg:top-24 self-start">
             <p className="font-label text-accent-600 text-sm mb-3">History</p>
-            <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
               1998년부터<br />전력 설비만 만들어 왔습니다
             </h2>
             <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep">

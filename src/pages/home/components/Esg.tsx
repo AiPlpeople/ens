@@ -7,7 +7,7 @@ export default function Esg() {
         <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 md:mb-10">
           <div>
             <p className="font-label text-accent-600 text-sm mb-3">ESG</p>
-            <h2 className="font-heading text-2xl md:text-3xl font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold leading-snug text-brand">
               SF6를 빼는 것부터 시작했습니다
             </h2>
           </div>

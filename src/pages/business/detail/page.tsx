@@ -49,7 +49,7 @@ export default function BusinessDetail() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
               <div className="reveal lg:col-span-7">
                 <p className="font-label text-accent-600 text-sm mb-3">Overview</p>
-                <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-foreground-950 break-keep">
+                <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-brand break-keep">
                   {category.name}
                 </h2>
                 <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep">{category.summary}</p>

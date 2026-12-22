@@ -21,7 +21,7 @@ export default function PrVideo() {
           <span className="reveal mx-auto w-14 h-14 flex items-center justify-center rounded-full bg-accent-50 border border-accent-100 text-accent-600 text-2xl">
             <i className="ri-video-line" />
           </span>
-          <h2 className="reveal mt-5 font-heading text-xl md:text-2xl font-bold text-foreground-950">영상을 준비하고 있습니다</h2>
+          <h2 className="reveal mt-5 font-heading text-xl md:text-2xl font-bold text-brand">영상을 준비하고 있습니다</h2>
           <p className="reveal mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep">회사 소개 영상과 제품·생산 공정 영상을 준비 중입니다. 그동안 보도자료에서 최근 소식을 확인해 주세요.</p>
           <Link
             to="/pr/press"

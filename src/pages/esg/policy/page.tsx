@@ -30,7 +30,7 @@ export default function EsgPolicy() {
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="reveal mb-8 md:mb-10">
             <p className="font-label text-accent-600 text-sm mb-3">Our Direction</p>
-            <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
               E · S · G 운영 기준
             </h2>
           </div>
@@ -53,7 +53,7 @@ export default function EsgPolicy() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             <div className="reveal lg:col-span-5">
               <p className="font-label text-accent-600 text-sm mb-3">Principles</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 지키기로 한 네 가지
               </h2>
               <p className="mt-4 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep">

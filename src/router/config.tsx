@@ -26,10 +26,10 @@ import SupportDepartments from "../pages/support/departments/page";
 import Pr from "../pages/pr/page";
 import PrCases from "../pages/pr/cases/page";
 import SupportPublic from "../pages/support/public/page";
+import SupportTech from "../pages/support/tech/page";
 import PrNotice from "../pages/pr/notice/page";
 import PrPress from "../pages/pr/press/page";
 import PrVideo from "../pages/pr/video/page";
-import PrBlog from "../pages/pr/blog/page";
 import AboutFactory from "../pages/about/factory/page";
 import BusinessConstruction from "../pages/business/construction/page";
 import BookletPage from "../pages/booklet/page";
@@ -156,6 +156,10 @@ const routes: RouteObject[] = [
     element: <SupportPublic />,
   },
   {
+    path: "/support/tech",
+    element: <SupportTech />,
+  },
+  {
     path: "/pr/public",
     element: <Navigate to="/support/public" replace />,
   },
@@ -173,7 +177,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/pr/blog",
-    element: <PrBlog />,
+    element: <Navigate to="/pr" replace />,
   },
   {
     path: "/pr/news",

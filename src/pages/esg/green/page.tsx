@@ -25,7 +25,7 @@ export default function EsgGreen() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="reveal lg:col-span-6">
               <p className="font-label text-accent-600 text-sm mb-3">Why Dry Air</p>
-              <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-foreground-950 break-keep">
+              <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-brand break-keep">
                 가스를 빼면, 관리할 것도 줄어듭니다
               </h2>
               <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep">
@@ -102,7 +102,7 @@ export default function EsgGreen() {
           <div className="max-w-7xl mx-auto px-4 md:px-6">
             <div className="reveal mb-7">
               <p className="font-label text-accent-600 text-sm mb-3">Specification</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 적용 사양과 용도
               </h2>
             </div>

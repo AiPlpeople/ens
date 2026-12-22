@@ -31,7 +31,7 @@ export default function ClientLogoWall({
           <div>
             <p className="font-label text-accent-600 text-sm mb-3">{eyebrow}</p>
             <div className="flex items-end gap-2.5 flex-wrap">
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 {title}
               </h2>
               {clients.length > 0 && (

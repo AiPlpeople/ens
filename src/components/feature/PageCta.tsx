@@ -15,7 +15,7 @@ export default function PageCta({ title, desc }: PageCtaProps) {
         <div className="rounded-lg bg-accent-50 border border-accent-100 px-6 py-9 md:px-12 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
           <div className="max-w-2xl">
             <p className="font-label text-accent-700 text-xs md:text-sm tracking-[0.16em] mb-3">CONTACT</p>
-            <h2 className="font-heading text-xl md:text-[30px] font-bold leading-snug text-foreground-950 break-keep">{title}</h2>
+            <h2 className="font-heading text-xl md:text-[30px] font-bold leading-snug text-brand break-keep">{title}</h2>
             <p className="mt-3 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">{desc}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -24,7 +24,7 @@ export default function PageCta({ title, desc }: PageCtaProps) {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-md bg-accent-500 hover:bg-accent-600 text-background-50 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors"
             >
               <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>
-              견적 · 기술 문의
+              영업 · 견적 문의
             </Link>
             <a
               href={`tel:${(tel?.value ?? '031-481-8611').replace(/-/g, '')}`}

@@ -34,7 +34,7 @@ export default function SectionHead({ index, eyebrow, title, desc, link }: Secti
       </div>
 
       <div className="mt-6 md:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 lg:gap-12 items-end">
-        <h2 className="lg:col-span-7 font-heading text-[24px] leading-[1.36] md:text-[34px] md:leading-[1.32] font-bold tracking-[-0.025em] text-foreground-950 break-keep">
+        <h2 className="lg:col-span-7 font-heading text-[24px] leading-[1.36] md:text-[34px] md:leading-[1.32] font-bold tracking-[-0.025em] text-brand break-keep">
           {title}
         </h2>
         {desc && (

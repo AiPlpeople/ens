@@ -23,7 +23,7 @@ export default function RndLab() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="reveal lg:col-span-6">
               <p className="font-label text-accent-600 text-sm mb-3">About the Lab</p>
-              <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-foreground-950 break-keep">
+              <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-brand break-keep">
                 현장 문제를 제품으로 해결합니다
               </h2>
               <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep">
@@ -66,7 +66,7 @@ export default function RndLab() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Facility</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 연구 · 시험 설비
               </h2>
             </div>

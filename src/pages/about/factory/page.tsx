@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { offices, labEquipments } from '@/mocks/pages';
 
+const ansanSites = offices.filter((o) => !o.name.includes('과천'));
+
 const flow = [
   { no: '01', title: '설계', desc: '본사 설계팀이 현장 계통과 수전 용량에 맞춰 반 구성을 설계합니다.' },
   { no: '02', title: '조립 · 배선', desc: '안산 제1공장 조립·배선 라인에서 수배전반과 개폐장치를 제작합니다.' },
@@ -16,7 +18,7 @@ export default function AboutFactory() {
       pageLabel="공장 · 연구소"
       eyebrow="Factory & Lab"
       title="설계부터 출하 시험까지 한 곳에서"
-      desc="안산 본사 부지에 연구소, 생산동, 출하 시험동이 함께 있습니다. 설계한 설비를 직접 만들고, 시험해서 내보냅니다."
+      desc="안산 범지기로에 본사·공장과 연구소가 가까이 있습니다. 설계한 설비를 직접 만들고, 시험해서 내보냅니다."
       image="factory"
       documentTitle="공장 · 연구소 | 회사소개 | 이엔에스일렉트릭"
       cta={{
@@ -28,7 +30,7 @@ export default function AboutFactory() {
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="reveal mb-9 md:mb-12">
             <p className="font-label text-accent-600 text-sm mb-3">Production Flow</p>
-            <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950 break-keep">
+            <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand break-keep">
               한 부지 안에서 이어지는 생산 과정
             </h2>
           </div>
@@ -48,12 +50,12 @@ export default function AboutFactory() {
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="reveal mb-9 md:mb-12">
             <p className="font-label text-accent-600 text-sm mb-3">Facilities</p>
-            <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
-              연구소 · 생산동 · 시험동
+            <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
+              안산 본사 / 공장 · 연구소
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-            {offices.map((o) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+            {ansanSites.map((o) => (
               <article
                 key={o.name}
                 className="reveal flex flex-col bg-background-50 border border-background-200 rounded-lg overflow-hidden"
@@ -82,7 +84,7 @@ export default function AboutFactory() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Test Equipment</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 연구 · 시험 설비
               </h2>
             </div>

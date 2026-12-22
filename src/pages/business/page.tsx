@@ -35,7 +35,7 @@ export default function Business() {
             <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9 md:mb-12">
               <div>
                 <p className="font-label text-accent-600 text-sm mb-3">Product Category</p>
-                <h2 className="font-heading text-[26px] leading-[1.34] md:text-[38px] font-bold text-foreground-950 break-keep">
+                <h2 className="font-heading text-[26px] leading-[1.34] md:text-[38px] font-bold text-brand break-keep">
                   제품 카테고리
                 </h2>
                 <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed max-w-xl break-keep">

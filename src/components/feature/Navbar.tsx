@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import SmartLink from '@/components/feature/SmartLink';
+import LangToggle from '@/components/feature/LangToggle';
 import { navGroups } from '@/mocks/home';
 
 export default function Navbar() {
@@ -75,7 +77,7 @@ export default function Navbar() {
               {!open && active === g.label && (
                 <div className="absolute top-20 left-0 min-w-[212px] bg-background-50 border border-background-200 rounded-md py-1.5">
                   {g.items.map((it) => (
-                    <Link
+                    <SmartLink
                       key={`${g.label}-${it.label}`}
                       to={it.href}
                       className="flex items-center justify-between gap-3 px-4 py-2.5 text-[12.5px] text-foreground-700 hover:text-primary-800 hover:bg-background-100 whitespace-nowrap cursor-pointer transition-colors"
@@ -84,13 +86,16 @@ export default function Navbar() {
                       {it.isNew && (
                         <span className="px-1.5 py-0.5 rounded bg-accent-100 text-accent-800 text-[10px] font-medium">NEW</span>
                       )}
-                    </Link>
+                    </SmartLink>
                   ))}
                 </div>
               )}
             </li>
             );
           })}
+          <li className="h-full flex items-center pl-3">
+            <LangToggle />
+          </li>
           <li className="h-full flex items-center pl-1">
             <button
               type="button"
@@ -107,6 +112,7 @@ export default function Navbar() {
           </li>
         </ul>
 
+          <LangToggle className="lg:hidden" />
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -136,14 +142,14 @@ export default function Navbar() {
                 </Link>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {g.items.map((it) => (
-                    <Link
+                    <SmartLink
                       key={`m-${g.label}-${it.label}`}
                       to={it.href}
                       className="inline-flex items-center gap-1 rounded-md border border-background-200 bg-background-100 px-2.5 py-1.5 text-[12.5px] leading-none text-foreground-700 active:border-primary-300 active:text-primary-800 cursor-pointer"
                     >
                       {it.label}
                       {it.isNew && <span className="text-accent-700 text-[9.5px] font-semibold">N</span>}
-                    </Link>
+                    </SmartLink>
                   ))}
                 </div>
               </div>
@@ -156,7 +162,7 @@ export default function Navbar() {
                 className="flex items-center justify-center gap-2 py-3.5 rounded-md bg-primary-600 text-background-50 text-[14px] font-medium cursor-pointer"
               >
                 <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>
-                견적 · 기술 문의
+                영업 · 견적 문의
               </Link>
               <a
                 href="tel:0314818611"

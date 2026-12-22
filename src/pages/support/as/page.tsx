@@ -22,7 +22,7 @@ export default function SupportAs() {
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="reveal mb-8">
             <p className="font-label text-accent-600 text-sm mb-3">Service</p>
-            <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-brand">
               지원 범위
             </h2>
           </div>
@@ -45,7 +45,7 @@ export default function SupportAs() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Process</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 대응 절차
               </h2>
             </div>

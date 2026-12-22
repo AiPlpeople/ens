@@ -1,9 +1,30 @@
 import { useState, type FormEvent } from 'react';
-import { products, contactInfo, contactDepts } from '@/mocks/home';
+import { products, contactDepts, salesContact, techContact } from '@/mocks/home';
 
 const SUBMIT_URL = 'https://readdy.ai/api/form/dcgv36a9rgnnt8ifm77g';
 
-export default function Contact() {
+type ContactProps = {
+  variant?: 'sales' | 'tech';
+};
+
+const variantCopy = {
+  sales: {
+    eyebrow: 'Sales',
+    title: '영업 · 견적 문의',
+    desc: '제품 사양과 수량, 납기 희망일을 알려주시면 과천사무소 영업 담당자가 반 구성과 견적을 안내해 드립니다. 영업일 기준 1일 내에 연락드립니다.',
+    dept: '영업 · 견적 문의',
+  },
+  tech: {
+    eyebrow: 'Technical',
+    title: '기술 문의',
+    desc: '사양 검토, 계통 구성, 시험·인증 등 기술 관련 문의를 남겨주시면 안산 본사·연구소 기술 담당자가 답변드립니다. 영업일 기준 1일 내에 연락드립니다.',
+    dept: '기술 상담',
+  },
+};
+
+export default function Contact({ variant = 'sales' }: ContactProps) {
+  const copy = variantCopy[variant];
+  const office = variant === 'sales' ? salesContact : techContact;
   const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
   const [formError, setFormError] = useState('');
   const [count, setCount] = useState(0);
@@ -61,21 +82,21 @@ export default function Contact() {
     <section id="contact" className="bg-background-100 py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="reveal mb-10 md:mb-14">
-          <p className="font-label text-accent-600 text-sm mb-3">Contact</p>
-          <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-foreground-950">
-            문의
+          <p className="font-label text-accent-600 text-sm mb-3">{copy.eyebrow}</p>
+          <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
+            {copy.title}
           </h2>
           <p className="mt-4 text-sm text-foreground-600 leading-relaxed max-w-xl break-keep">
-            제품 문의 · 견적 요청 · 기술 상담을 부서를 골라 바로 접수하세요. 영업일 기준 1일 내에 담당자가 연락드립니다.
+            {copy.desc}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
           <div className="reveal lg:col-span-2 flex flex-col gap-4">
             <div className="bg-background-50 border border-background-200 rounded-lg p-6">
-              <h3 className="font-heading text-base font-bold text-foreground-950 mb-4">본사 · 공장</h3>
+              <h3 className="font-heading text-base font-bold text-foreground-950 mb-4">{office.title}</h3>
               <ul className="space-y-3.5">
-                {contactInfo.map((c) => (
+                {office.info.map((c) => (
                   <li key={c.label} className="flex items-start gap-3">
                     <span className="w-8 h-8 rounded-md bg-secondary-100 text-primary-700 flex items-center justify-center shrink-0">
                       <i className={c.icon} />
@@ -91,7 +112,7 @@ export default function Contact() {
             <div id="location" className="rounded-lg overflow-hidden border border-background-200 bg-background-50 h-64">
               <iframe
                 title="이엔에스일렉트릭 위치 안내"
-                src="https://maps.google.com/maps?q=경기 안산시 단원구 범지기로 13&z=16&output=embed"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&z=16&output=embed`}
                 className="w-full h-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -147,7 +168,7 @@ export default function Contact() {
                 <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="min-w-0">
                     <label htmlFor="dept" className="block text-[13px] font-medium text-foreground-800 mb-1.5">문의 부서</label>
-                    <select id="dept" name="dept" defaultValue={contactDepts[0]} className="w-full box-border px-3.5 py-2.5 rounded-md border border-background-300 text-sm text-foreground-900 focus:outline-none focus:border-accent-500 cursor-pointer">
+                    <select id="dept" name="dept" defaultValue={copy.dept} className="w-full box-border px-3.5 py-2.5 rounded-md border border-background-300 text-sm text-foreground-900 focus:outline-none focus:border-accent-500 cursor-pointer">
                       {contactDepts.map((d) => (
                         <option key={d} value={d}>{d}</option>
                       ))}

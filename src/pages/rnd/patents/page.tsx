@@ -36,7 +36,7 @@ export default function RndPatents() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Registered</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 등록 현황
               </h2>
             </div>
@@ -86,7 +86,7 @@ export default function RndPatents() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Industrial Property</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950">
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 산업재산권
               </h2>
               <p className="mt-3 text-[13px] text-foreground-700 leading-relaxed break-keep max-w-2xl">

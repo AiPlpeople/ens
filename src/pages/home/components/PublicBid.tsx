@@ -8,7 +8,7 @@ export default function PublicBid() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
           <div className="reveal lg:col-span-7 bg-background-50 border border-background-200 rounded-lg p-6 md:p-9">
             <p className="font-label text-accent-700 text-sm mb-3">Public Procurement</p>
-            <h2 className="font-heading text-xl md:text-3xl font-bold leading-snug text-foreground-950">
+            <h2 className="font-heading text-xl md:text-3xl font-bold leading-snug text-brand">
               공공기관 구매 안내
             </h2>
             <p className="mt-4 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">

@@ -1,6 +1,6 @@
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { offices, directions } from '@/mocks/pages';
-import { officeInfo, contactInfo } from '@/mocks/home';
+import { officeInfo, sites } from '@/mocks/home';
 
 export default function AboutLocation() {
   return (
@@ -8,8 +8,8 @@ export default function AboutLocation() {
       groupLabel="회사소개"
       pageLabel="사업장 소개"
       eyebrow="Location"
-      title="안산 본사 · 공장과 시험동"
-      desc="설계와 연구개발, 생산, 출하 시험을 한 부지에서 수행합니다. 방문 전 연락 주시면 담당자가 안내해 드립니다."
+      title="과천사무소와 안산 본사 · 공장 · 연구소"
+      desc="영업과 견적은 과천사무소에서, 설계·생산·출하 시험과 연구개발은 안산에서 맡습니다. 방문 전 연락 주시면 담당자가 안내해 드립니다."
       image="https://readdy.ai/api/search-image?query=Aerial%20view%20of%20a%20clean%20industrial%20complex%20with%20low%20rise%20factory%20buildings%2C%20loading%20docks%20and%20parking%20areas%20in%20daylight%2C%20cool%20neutral%20tones%2C%20professional%20architectural%20photography&width=1600&height=900&seq=ens-location-hero&orientation=landscape"
       documentTitle="사업장 소개 | 회사소개 | 이엔에스일렉트릭"
       cta={{
@@ -22,12 +22,12 @@ export default function AboutLocation() {
           <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
             <div>
               <p className="font-label text-accent-600 text-sm mb-3">Our Sites</p>
-              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-foreground-950">
-                한 부지에서 설계부터 시험까지
+              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
+                영업은 과천, 생산과 연구는 안산
               </h2>
             </div>
             <p className="text-[13px] md:text-sm text-foreground-600 max-w-md leading-relaxed break-keep">
-              본사·연구소, 생산동, 출하 시험동이 같은 주소에 있어 설계 변경과 품질 확인이 빠르게 이루어집니다.
+              과천사무소가 영업·견적을 맡고, 안산 본사·공장과 연구소가 가까이 있어 설계 변경과 품질 확인이 빠르게 이루어집니다.
             </p>
           </div>
 
@@ -90,8 +90,8 @@ export default function AboutLocation() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
             <div className="reveal lg:col-span-7">
               <p className="font-label text-accent-600 text-sm mb-3">Direction</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-foreground-950 mb-5">
-                오시는 길
+              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand mb-5">
+                오시는 길 <span className="text-foreground-500 text-base md:text-lg font-semibold">· 안산 본사 / 공장</span>
               </h2>
               <div className="rounded-lg overflow-hidden border border-background-200 bg-background-50 h-72 md:h-80">
                 <iframe
@@ -126,35 +126,23 @@ export default function AboutLocation() {
                     <dt className="text-[11px] text-foreground-500">대표이사</dt>
                     <dd className="text-[13px] text-foreground-900">{officeInfo.ceo}</dd>
                   </div>
-                  <div>
-                    <dt className="text-[11px] text-foreground-500">주소</dt>
-                    <dd className="text-[13px] text-foreground-900 leading-snug break-keep">{officeInfo.address}</dd>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <dt className="text-[11px] text-foreground-500">대표전화</dt>
-                      <dd className="text-[13px] text-foreground-900">{officeInfo.tel}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[11px] text-foreground-500">팩스</dt>
-                      <dd className="text-[13px] text-foreground-900">{officeInfo.fax}</dd>
-                    </div>
-                  </div>
                 </dl>
 
-                <div className="mt-5 pt-5 border-t border-background-200 space-y-2.5">
-                  {contactInfo.map((c) => (
-                    <div key={c.label} className="flex items-start gap-2.5">
-                      <span className="w-7 h-7 shrink-0 flex items-center justify-center rounded-md bg-secondary-100 text-primary-700">
-                        <i className={c.icon} />
+                <ul className="mt-5 pt-5 border-t border-background-200 space-y-3.5">
+                  {sites.map((st) => (
+                    <li key={st.key} className="flex items-start gap-2.5">
+                      <span className="w-7 h-7 shrink-0 flex items-center justify-center rounded-md bg-brand-light text-brand">
+                        <i className="ri-map-pin-line" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[10px] text-foreground-500">{c.label}</p>
-                        <p className="text-[12px] text-foreground-800 leading-snug break-keep">{c.value}</p>
+                        <p className="text-[12px] font-semibold text-foreground-900">
+                          {st.name} <span className="ml-1 font-normal text-foreground-600">{st.tel}</span>
+                        </p>
+                        <p className="mt-0.5 text-[12px] text-foreground-700 leading-snug break-keep">{st.address}</p>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
                 <p className="mt-5 text-[11px] text-foreground-500 leading-relaxed break-keep">
                   방문 시 사전에 담당자와 일정을 확인해 주세요. 출하 시험 참관은 시험 일정에 맞춰 진행됩니다.
                 </p>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { contactInfo, departments } from '@/mocks/home';
+import { sites, departments } from '@/mocks/home';
 
 export default function CtaBlock() {
   return (
@@ -20,7 +20,7 @@ export default function CtaBlock() {
 
         <div className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-7">
-            <h2 className="font-heading text-[25px] leading-[1.36] md:text-[38px] md:leading-[1.3] font-bold tracking-[-0.03em] text-foreground-950 break-keep">
+            <h2 className="font-heading text-[25px] leading-[1.36] md:text-[38px] md:leading-[1.3] font-bold tracking-[-0.03em] text-brand break-keep">
               현장에 맞는 전력설비,
               <br />
               설계 단계부터 함께 검토합니다.
@@ -66,20 +66,20 @@ export default function CtaBlock() {
           <div className="lg:col-span-5">
             <div className="rounded-lg border border-foreground-200 bg-background-50 p-5 md:p-6">
               <p className="font-tech text-[9.5px] uppercase tracking-[0.22em] text-foreground-400">
-                Head Office · Plant
+                Offices
               </p>
               <ul className="mt-4">
-                {contactInfo.map((c) => (
-                  <li key={c.label} className="flex items-start gap-3.5 border-b border-foreground-200 py-3.5 last:border-b-0">
-                    <span className="w-4 h-4 mt-0.5 shrink-0 flex items-center justify-center text-accent-600 text-[13px]">
-                      <i className={c.icon} />
+                {sites.map((st) => (
+                  <li key={st.key} className="flex items-start gap-3.5 border-b border-foreground-200 py-3.5 last:border-b-0">
+                    <span className="w-4 h-4 mt-0.5 shrink-0 flex items-center justify-center text-brand text-[13px]">
+                      <i className="ri-map-pin-line" />
                     </span>
                     <div className="min-w-0">
-                      <p className="font-tech text-[9px] uppercase tracking-[0.18em] text-foreground-400">
-                        {c.label}
+                      <p className="text-[12px] font-semibold text-foreground-900">
+                        {st.name} <span className="ml-1 font-medium text-brand">{st.tel}</span>
                       </p>
-                      <p className="mt-1 text-[12.5px] md:text-[13px] font-medium text-foreground-900 leading-snug break-keep">
-                        {c.value}
+                      <p className="mt-1 text-[12.5px] md:text-[13px] text-foreground-700 leading-snug break-keep">
+                        {st.address}
                       </p>
                     </div>
                   </li>
