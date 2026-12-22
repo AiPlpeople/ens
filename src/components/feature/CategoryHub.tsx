@@ -74,14 +74,16 @@ export default function CategoryHub({
                 </div>
               </div>
             ) : (
-              <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
-                <div>
-                  <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
-                  <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
-                    {introTitle}
-                  </h2>
+              <div className="reveal mb-9 md:mb-12">
+                <p className="font-label text-accent-600 text-sm mb-3">{introEyebrow ?? groupLabel}</p>
+                <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
+                  {introTitle}
+                </h2>
+                <div className="mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep space-y-3">
+                  {introParagraphs
+                    ? introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+                    : introDesc && <p>{introDesc}</p>}
                 </div>
-                {introBody}
               </div>
             )}
 
