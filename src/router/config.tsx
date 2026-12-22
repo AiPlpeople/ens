@@ -32,7 +32,6 @@ import PrPress from "../pages/pr/press/page";
 import PrVideo from "../pages/pr/video/page";
 import AboutFactory from "../pages/about/factory/page";
 import BusinessConstruction from "../pages/business/construction/page";
-import BookletPage from "../pages/booklet/page";
 
 const routes: RouteObject[] = [
   {
@@ -185,7 +184,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/booklet",
-    element: <BookletPage />,
+    element: <Navigate to="/" replace />,
   },
   {
     path: "*",

@@ -3,7 +3,6 @@ import { navGroups, sites } from '@/mocks/home';
 
 const footerNav = [
   ...navGroups.map((g) => ({ label: g.label, to: g.href })),
-  { label: '공약 책자', to: '/booklet' },
   { label: 'English', to: '/' },
   { label: '블로그', to: 'https://blog.naver.com/ens-electric' },
 ];
