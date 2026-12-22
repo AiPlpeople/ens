@@ -48,7 +48,11 @@ export default function SubPageLayout({
           eyebrow={eyebrow}
           title={title}
           desc={desc}
-          image={photoForContext(`${groupLabel} ${pageLabel} ${title}`)}
+          image={
+            image.startsWith(`${import.meta.env.BASE_URL}images/`)
+              ? image
+              : photoForContext(`${groupLabel} ${pageLabel} ${title}`)
+          }
           breadcrumb={[
             { label: '홈', href: '/' },
             { label: groupLabel, href: group?.href ?? '/' },
