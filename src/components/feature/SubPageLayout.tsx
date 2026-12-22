@@ -19,7 +19,7 @@ type SubPageLayoutProps = {
   desc: string;
   image: string;
   documentTitle: string;
-  cta: { title: string; desc: string };
+  cta: { title: string; desc: string; phone?: string };
   children: ReactNode;
 };
 
@@ -57,7 +57,7 @@ export default function SubPageLayout({
         />
         <SubNav items={items} />
         {children}
-        <PageCta title={cta.title} desc={cta.desc} />
+        <PageCta title={cta.title} desc={cta.desc} phone={cta.phone} />
       </main>
       <Footer />
       <MobileActionBar />

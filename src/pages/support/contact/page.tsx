@@ -14,6 +14,7 @@ export default function SupportContact() {
       cta={{
         title: '급한 납기 상담이 필요하신가요?',
         desc: '과천사무소 02-2240-9900으로 연락 주시면 영업 담당자가 바로 확인합니다.',
+        phone: '02-2240-9900',
       }}
     >
       <Contact variant="sales" />

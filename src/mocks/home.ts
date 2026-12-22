@@ -137,7 +137,7 @@ export const products = [
     image: localPhoto('switchgear-panels.webp'),
   },
   {
-    name: '철도용 관제 설비',
+    name: '철도 전력 제어설비',
     tag: '철도 전력',
     highlight: '29kV 철도 전용',
     desc: '29kV EGIS, 스마트 검전 시스템, 전철제어반으로 철도 전력 설비를 구성합니다.',
@@ -153,7 +153,7 @@ export const products = [
     image: localPhoto('datacenter-busduct.webp'),
   },
   {
-    name: 'ESS & 태양광',
+    name: '태양광 발전장치 및 ESS',
     tag: '재생에너지',
     highlight: '직접생산확인 품목',
     desc: '태양광 발전장치와 일체형 ESS를 연계한 분산전원 시스템. 직접생산확인 품목입니다.',
@@ -161,7 +161,7 @@ export const products = [
     image: localPhoto('energy-storage-system.webp'),
   },
   {
-    name: '시스템 솔루션',
+    name: '전력설비 통합 솔루션',
     tag: '시공 · 소프트웨어',
     highlight: '시공 + SW 통합',
     desc: '전기·정보통신공사 시공과 도어안전관제·안전진단 모니터링 소프트웨어를 함께 공급합니다.',

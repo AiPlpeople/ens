@@ -4,10 +4,11 @@ import { contactInfo } from '@/mocks/home';
 type PageCtaProps = {
   title: string;
   desc: string;
+  phone?: string;
 };
 
-export default function PageCta({ title, desc }: PageCtaProps) {
-  const tel = contactInfo.find((c) => c.icon === 'ri-phone-line');
+export default function PageCta({ title, desc, phone }: PageCtaProps) {
+  const tel = phone ? { value: phone } : contactInfo.find((c) => c.icon === 'ri-phone-line');
 
   return (
     <section className="bg-background-100 px-4 md:px-6 py-14 md:py-20">
