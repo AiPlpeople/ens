@@ -29,6 +29,7 @@ export default function SubPageLayout({
   eyebrow,
   title,
   desc,
+  image,
   documentTitle,
   cta,
   children,
