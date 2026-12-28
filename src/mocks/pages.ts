@@ -123,7 +123,7 @@ export const hubContents: Record<string, HubContent> = {
     introDesc: '납품 실적과 회사 소식을 페이지별로 나눠 제공합니다.',
     cards: [
       { label: '납품 사례', href: '/pr/cases', icon: 'ri-building-4-line', desc: '현장별 대표 납품 사례와 연도별 실적.' },
-      { label: '공지사항', href: '/pr/notice', icon: 'ri-notification-3-line', desc: '휴무·납기 일정과 운영 공지를 안내합니다.' },
+      { label: '공지사항', href: '/pr/notice', icon: 'ri-notification-3-line', desc: '회사 소식과 공지를 알려드립니다.' },
       { label: '보도자료', href: '/pr/press', icon: 'ri-newspaper-line', desc: '언론에 소개된 회사 소식을 모았습니다.' },
       { label: '홍보영상', href: '/pr/video', icon: 'ri-video-line', desc: '회사와 제품을 소개하는 영상을 모았습니다.' },
       { label: '블로그', href: 'https://blog.naver.com/ens-electric', icon: 'ri-article-line', desc: '현장 이야기와 기술 소식을 전합니다.' },
@@ -493,17 +493,6 @@ export const faqsExtra = [
     q: 'KS 인증 제품인가요?',
     a: '주요 제품은 KC 인증과 직접생산확인을 보유하고 있으며, 시험성적서는 요청 시 제공합니다. 프로젝트별 요구 규격은 기술 상담에서 확인해 드립니다.',
   },
-];
-
-export const newsList = [
-  { date: '2025.12', category: '공지', title: '2026년 설 명절 납기 및 휴무 일정 안내', summary: '설 연휴 기간 생산·출하 일정과 긴급 A/S 연락처를 안내드립니다.' },
-  { date: '2025.11', category: '공지', title: '2025 공공조달 혁신제품 상담회 참가 안내', summary: '조달청 혁신제품 상담회에서 스마트 안전 배전반을 소개했습니다.' },
-  { date: '2025.09', category: '보도', title: '친환경 Dry Air GIS, 조달청 혁신제품 지정', summary: 'SF6-free 절연 GIS가 혁신제품으로 지정되어 수의계약 구매가 가능해졌습니다.' },
-  { date: '2025.07', category: '실적', title: '브라질 산업단지 Smart MCC 수출 완료', summary: 'Smart MCC 18면을 납품하고 현지 시운전을 마쳤습니다.' },
-  { date: '2025.05', category: '보도', title: '안전진단모니터링시스템(SDMS), SW 품질인증 1등급', summary: '설비 상태를 실시간으로 진단하는 SDMS가 1등급 인증을 받았습니다.' },
-  { date: '2025.03', category: '공지', title: '개인정보 처리방침 개정 안내', summary: '문의 폼을 통한 개인정보 수집 항목과 보유 기간을 정비했습니다.' },
-  { date: '2025.01', category: '실적', title: '수도권 데이터센터 직류 배전 설비 구축', summary: 'DC 부스덕트 420m를 시공하고 원격 모니터링을 연계했습니다.' },
-  { date: '2024.12', category: '보도', title: '스마트 안전 배전반 조달청 혁신제품 지정', summary: '실시간 안전진단을 결합한 배전반이 혁신제품으로 선정되었습니다.' },
 ];
 
 export type PropertyCert = {
