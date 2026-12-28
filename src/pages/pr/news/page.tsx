@@ -55,10 +55,10 @@ export function NewsBoard({ kind }: { kind: NewsKind }) {
                     aria-expanded={openIdx === i}
                     className="w-full px-5 py-4 text-left hover:bg-background-100 transition-colors cursor-pointer sm:grid sm:grid-cols-[100px_90px_1fr_24px] sm:items-center sm:gap-4"
                   >
-                    <span className="flex items-center gap-2 sm:block">
+                    <span className="flex items-center gap-2 sm:contents">
                       <span className="text-[11.5px] sm:text-[12px] text-foreground-500 whitespace-nowrap">{n.date}</span>
                       <span
-                        className={`inline-block px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap ${
+                        className={`inline-block sm:justify-self-start px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap ${
                           n.category === '보도'
                             ? 'bg-accent-100 text-accent-800'
                             : n.category === '실적'
@@ -80,7 +80,7 @@ export function NewsBoard({ kind }: { kind: NewsKind }) {
                     </span>
                   </button>
                   {openIdx === i && (
-                    <div className="px-5 pb-5 sm:pl-[194px]">
+                    <div className="px-5 pb-5 sm:pl-[242px]">
                       <p className="text-[12px] md:text-[13px] text-foreground-600 leading-relaxed break-keep">
                         {n.summary}
                       </p>

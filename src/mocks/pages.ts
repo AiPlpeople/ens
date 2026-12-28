@@ -124,7 +124,7 @@ export const hubContents: Record<string, HubContent> = {
     cards: [
       { label: '납품 사례', href: '/pr/cases', icon: 'ri-building-4-line', desc: '현장별 대표 납품 사례와 연도별 실적.' },
       { label: '공지사항', href: '/pr/notice', icon: 'ri-notification-3-line', desc: '휴무·납기 일정과 운영 공지를 안내합니다.' },
-      { label: '보도자료', href: '/pr/press', icon: 'ri-newspaper-line', desc: '혁신제품 지정, 인증 취득 등 언론 보도 소식.' },
+      { label: '보도자료', href: '/pr/press', icon: 'ri-newspaper-line', desc: '언론에 소개된 회사 소식을 모았습니다.' },
       { label: '홍보영상', href: '/pr/video', icon: 'ri-video-line', desc: '회사와 제품을 소개하는 영상을 모았습니다.' },
       { label: '블로그', href: 'https://blog.naver.com/ens-electric', icon: 'ri-article-line', desc: '현장 이야기와 기술 소식을 전합니다.' },
     ],
