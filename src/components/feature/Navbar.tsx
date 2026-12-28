@@ -49,7 +49,7 @@ export default function Navbar() {
       }`}
       onMouseLeave={() => setActive(null)}
     >
-      <nav className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6">
+      <nav className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6 lg:pr-[max(1.5rem,calc((100%-77rem)/2))]">
         <Link to="/" className="flex items-center gap-2 cursor-pointer shrink-0" aria-label="ENS Electric 홈">
           <img
             src={`${import.meta.env.BASE_URL}images/ens-star.png`}
@@ -63,7 +63,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2 md:gap-4 shrink-0 ">
+        <div className="flex items-center gap-2 md:gap-4 shrink-0">
         <ul className="hidden lg:flex items-center h-20">
           {navGroups.map((g) => {
             const isCurrent = g.href === currentHref;
@@ -71,14 +71,12 @@ export default function Navbar() {
             <li key={g.label} className="relative h-full flex items-center" onMouseEnter={() => { if (!open) { setActive(g.label); setActiveSub(null); } }}>
               <Link
                 to={g.href}
+                aria-current={isCurrent ? 'true' : undefined}
                 className={`relative px-2.5 xl:px-3 min-[1440px]:px-4 h-full flex items-center text-[18px] xl:text-[22px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-colors ${
                   active === g.label || isCurrent ? 'text-primary-700' : textColor
                 }`}
               >
                 {g.label}
-                {isCurrent && (
-                  <span className="absolute bottom-5 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-accent-500" />
-                )}
               </Link>
               {!open && active === g.label && g.items.length > 0 && (
                 <div className="absolute top-20 left-0 min-w-[212px] bg-background-50 border border-background-200 rounded-md py-1.5">
@@ -124,20 +122,6 @@ export default function Navbar() {
           <li className="h-full flex items-center pl-3">
             <LangToggle />
           </li>
-          <li className="h-full flex items-center pl-1">
-            <button
-              type="button"
-              onClick={() => setOpen(!open)}
-              className={`w-11 h-11 flex items-center justify-center text-2xl cursor-pointer transition-colors ${
-                active ? 'text-primary-700' : textColor
-              } hover:text-primary-700`}
-              aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
-              aria-expanded={open}
-              onMouseEnter={() => setActive(null)}
-            >
-              <i className={open ? 'ri-close-line' : 'ri-menu-line'} />
-            </button>
-          </li>
         </ul>
 
           <LangToggle className="lg:hidden" />
@@ -154,7 +138,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="bg-background-50 border-t border-background-200 overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] pb-safe">
+        <div className="lg:hidden bg-background-50 border-t border-background-200 overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] pb-safe">
           <div className="max-w-7xl mx-auto px-4 md:px-6 pt-2 md:pt-7 pb-4 md:pb-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-1">
             {navGroups.map((g) => (
