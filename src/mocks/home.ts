@@ -239,7 +239,7 @@ export const applications = [
     title: '공공시설',
     desc: '지자체·공공기관의 수배전 설비를 혁신제품 수의계약으로 공급합니다.',
     tags: ['혁신제품', '수의계약'],
-    image: localPhoto('public-institution.webp'),
+    image: localPhoto('public-cityhall.webp'),
   },
   {
     no: '02',
