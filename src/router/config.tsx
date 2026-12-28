@@ -11,6 +11,7 @@ import AboutBenefits from "../pages/about/benefits/page";
 import AboutLocation from "../pages/about/location/page";
 import Business from "../pages/business/page";
 import BusinessDetail from "../pages/business/detail/page";
+import BusinessProduct from "../pages/business/product/page";
 import EsgPage from "../pages/esg/page";
 import EsgPolicy from "../pages/esg/policy/page";
 import EsgGreen from "../pages/esg/green/page";
@@ -81,6 +82,10 @@ const routes: RouteObject[] = [
   {
     path: "/business/:slug",
     element: <BusinessDetail />,
+  },
+  {
+    path: "/business/:slug/:product",
+    element: <BusinessProduct />,
   },
   {
     path: "/esg",

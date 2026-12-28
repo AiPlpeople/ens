@@ -8,7 +8,6 @@ export type HeroSlide = {
   image: string;
   alt: string;
   label: string;
-  caption: string;
 };
 
 const localImage = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
@@ -16,25 +15,21 @@ const localImage = (filename: string) => `${import.meta.env.BASE_URL}images/${fi
 export const heroSlides: HeroSlide[] = [
   {
     label: '25.8kV Dry Air GIS',
-    caption: '고압 전기를 안전하게 연결·차단하는 친환경 개폐장치',
     alt: '야간 도심의 건설 현장과 전력 인프라',
     image: localImage('m-1.jpg'),
   },
   {
     label: '스마트 수배전반',
-    caption: '전기를 안전하게 나누고, 이상을 미리 알려주는 배전 설비',
     alt: '산과 강을 배경으로 한 지속 가능한 자연 경관',
     image: localImage('m-2.jpg'),
   },
   {
     label: '시공 · 유지보수',
-    caption: '설계부터 시운전까지 한 회사가 맡습니다',
     alt: '야경 속 도심과 조명이 켜진 대교',
     image: localImage('m-3.png'),
   },
   {
     label: '부스덕트',
-    caption: '데이터센터에 대용량 전기를 안정적으로 전달하는 설비',
     alt: '세계지도 그래픽으로 표현한 글로벌 네트워크',
     image: localImage('m-4.jpg'),
   },

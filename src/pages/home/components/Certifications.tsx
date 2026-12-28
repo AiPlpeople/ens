@@ -1,10 +1,21 @@
 import { useState } from 'react';
 import { certifications, certificateImages, certificateCategories } from '@/mocks/home';
 
+/** 띄어쓰기와 대소문자, 가운뎃점 차이는 무시하고 비교합니다. */
+const normalize = (text: string) => text.toLowerCase().replace(/[\s·]/g, '');
+
 export default function Certifications() {
   const [active, setActive] = useState('전체');
   const [preview, setPreview] = useState<null | { name: string; no: string; image: string }>(null);
-  const list = active === '전체' ? certificateImages : certificateImages.filter((c) => c.category === active);
+  const [query, setQuery] = useState('');
+  const keyword = normalize(query);
+  const matched = certificateImages.filter((c) => normalize(`${c.name} ${c.no} ${c.category}`).includes(keyword));
+  const list = active === '전체' ? matched : matched.filter((c) => c.category === active);
+
+  const handleSearch = (value: string) => {
+    setQuery(value);
+    setActive('전체');
+  };
 
   return (
     <section id="certifications" className="bg-background-50 py-16 md:py-24">
@@ -37,7 +48,8 @@ export default function Certifications() {
           </div>
         </div>
 
-        <div className="reveal flex flex-wrap items-center gap-1.5 mb-5">
+        <div className="reveal flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
+          <div className="flex flex-wrap items-center gap-1.5">
           {certificateCategories.map((c) => (
             <button
               key={c}
@@ -51,11 +63,42 @@ export default function Certifications() {
             >
               {c}
               <span className={`ml-1.5 text-[11px] ${active === c ? 'text-background-50/70' : 'text-foreground-500'}`}>
-                {c === '전체' ? certificateImages.length : certificateImages.filter((item) => item.category === c).length}
+                {c === '전체' ? matched.length : matched.filter((item) => item.category === c).length}
               </span>
             </button>
           ))}
+          </div>
+
+          <div className="relative w-full lg:w-72 shrink-0">
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 flex items-center justify-center text-foreground-500">
+              <i className="ri-search-line" />
+            </span>
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => handleSearch(e.target.value)}
+              placeholder="인증서 이름 · 번호 검색"
+              aria-label="인증서 검색"
+              className="w-full box-border pl-9 pr-10 py-2.5 rounded-md border border-background-300 bg-background-50 text-[16px] md:text-[13px] text-foreground-900 placeholder:text-foreground-500 focus:outline-none focus:border-accent-500"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => handleSearch('')}
+                aria-label="검색어 지우기"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-foreground-500 hover:text-accent-700 cursor-pointer"
+              >
+                <i className="ri-close-line" />
+              </button>
+            )}
+          </div>
         </div>
+
+        {list.length === 0 && (
+          <p role="status" className="py-14 text-center text-[14px] text-foreground-600 bg-background-100 border border-background-200 rounded-lg break-keep">
+            검색 결과가 없습니다. 다른 검색어를 입력해 주세요.
+          </p>
+        )}
 
         <div className="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
           {list.map((c) => (
@@ -98,7 +141,7 @@ export default function Certifications() {
             ))}
           </div>
           <p className="mt-4 text-[11px] text-foreground-500 leading-relaxed break-keep">
-            인증서 원본이 필요한 경우 문의 폼에서 부서를 &lsquo;영업 · 견적 문의&rsquo; 또는 &lsquo;생산 · 품질&rsquo;로 선택해 요청해 주시면
+            인증서 원본이 필요한 경우 문의 폼에서 부서를 &lsquo;영업 · 견적 문의&rsquo;로 선택해 요청해 주시면
             용도에 맞는 사본을 보내드립니다.
           </p>
         </div>

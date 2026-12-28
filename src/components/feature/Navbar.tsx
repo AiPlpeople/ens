@@ -8,6 +8,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [activeSub, setActiveSub] = useState<string | null>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -34,6 +35,11 @@ export default function Navbar() {
   }, [open]);
 
   const solid = scrolled || open;
+  // 인증현황처럼 다른 메뉴의 하위 주소를 쓰는 항목이 있어, 가장 길게 일치하는 메뉴 하나만 선택 표시합니다.
+  const currentHref = navGroups
+    .map((g) => g.href)
+    .filter((href) => location.pathname === href || location.pathname.startsWith(`${href}/`))
+    .sort((a, b) => b.length - a.length)[0];
   const textColor = 'text-foreground-900';
 
   return (
@@ -57,36 +63,58 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2 md:gap-4 shrink-0 lg:mr-8 xl:mr-14">
-        <ul className="hidden lg:flex items-center gap-0.5 h-20 lg:mr-16 xl:mr-24">
+        <div className="flex items-center gap-2 md:gap-4 shrink-0 ">
+        <ul className="hidden lg:flex items-center h-20">
           {navGroups.map((g) => {
-            const isCurrent = location.pathname === g.href || location.pathname.startsWith(`${g.href}/`);
+            const isCurrent = g.href === currentHref;
             return (
-            <li key={g.label} className="relative h-full flex items-center" onMouseEnter={() => { if (!open) setActive(g.label); }}>
+            <li key={g.label} className="relative h-full flex items-center" onMouseEnter={() => { if (!open) { setActive(g.label); setActiveSub(null); } }}>
               <Link
                 to={g.href}
-                className={`relative px-4 h-full flex items-center text-[13.5px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-colors ${
+                className={`relative px-2 min-[1440px]:px-3 min-[1600px]:px-4 h-full flex items-center text-[18px] xl:text-[27px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-colors ${
                   active === g.label || isCurrent ? 'text-primary-700' : textColor
                 }`}
               >
                 {g.label}
                 {isCurrent && (
-                  <span className="absolute bottom-6 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-accent-500" />
+                  <span className="absolute bottom-4 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-accent-500" />
                 )}
               </Link>
-              {!open && active === g.label && (
+              {!open && active === g.label && g.items.length > 0 && (
                 <div className="absolute top-20 left-0 min-w-[212px] bg-background-50 border border-background-200 rounded-md py-1.5">
                   {g.items.map((it) => (
-                    <SmartLink
+                    <div
                       key={`${g.label}-${it.label}`}
+                      className="relative"
+                      onMouseEnter={() => setActiveSub(it.label)}
+                      onFocus={() => setActiveSub(it.label)}
+                    >
+                    <SmartLink
                       to={it.href}
-                      className="flex items-center justify-between gap-3 px-4 py-2.5 text-[12.5px] text-foreground-700 hover:text-primary-800 hover:bg-background-100 whitespace-nowrap cursor-pointer transition-colors"
+                      className={`flex items-center justify-between gap-3 px-4 py-2.5 text-[15px] hover:text-primary-800 hover:bg-background-100 whitespace-nowrap cursor-pointer transition-colors ${
+                        activeSub === it.label ? 'text-primary-800 bg-background-100' : 'text-foreground-700'
+                      }`}
                     >
                       <span>{it.label}</span>
                       {it.isNew && (
                         <span className="px-1.5 py-0.5 rounded bg-accent-100 text-accent-800 text-[10px] font-medium">NEW</span>
                       )}
+                      {it.children && <i className="ri-arrow-right-s-line text-foreground-400" />}
                     </SmartLink>
+                    {it.children && activeSub === it.label && (
+                      <div className="absolute top-0 left-full -mt-[7px] min-w-[230px] bg-background-50 border border-background-200 rounded-md py-1.5">
+                        {it.children.map((child) => (
+                          <Link
+                            key={child.href}
+                            to={child.href}
+                            className="block px-4 py-2.5 text-[15px] text-foreground-700 hover:text-primary-800 hover:bg-background-100 whitespace-nowrap cursor-pointer transition-colors"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                    </div>
                   ))}
                 </div>
               )}
@@ -140,6 +168,7 @@ export default function Navbar() {
                     <i className="ri-arrow-right-s-line" />
                   </span>
                 </Link>
+                {g.items.length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {g.items.map((it) => (
                     <SmartLink
@@ -152,6 +181,7 @@ export default function Navbar() {
                     </SmartLink>
                   ))}
                 </div>
+                )}
               </div>
             ))}
             </div>

@@ -25,94 +25,58 @@ export default function Hero() {
   const slide = heroSlides[index];
 
   return (
-    <section id="top" className="relative w-full overflow-hidden bg-background-50 pt-16 md:pt-20 pb-12 md:pb-20">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="pt-10 md:pt-16 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 lg:items-end">
-          <div className="lg:col-span-8">
-            <p className="animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.22em] text-foreground-500">
-              <span className="inline-flex items-center gap-2 text-accent-700 font-semibold">
-                <span className="w-6 h-px bg-accent-500" />
+    <section id="top" className="relative w-full overflow-hidden bg-background-50 pt-16 md:pt-20 pb-6 md:pb-10">
+      <div className="relative w-full h-[calc(100svh-4rem)] md:h-[calc(100svh-5rem)] min-h-[480px] overflow-hidden bg-foreground-950">
+        {heroSlides.map((s, i) => (
+          <img
+            key={`hero-img-${s.label}`}
+            src={s.image}
+            alt={`이엔에스일렉트릭 ${s.alt}`}
+            title={`이엔에스일렉트릭 ${s.label} 설비`}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-[1400ms] ease-out ${
+              i === index ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.04]'
+            }`}
+            fetchPriority={i === 0 ? 'high' : undefined}
+          />
+        ))}
+
+        <div className="pointer-events-none absolute inset-0 bg-foreground-950/30" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-foreground-950/70 to-transparent" />
+
+        <div className="relative h-full max-w-7xl mx-auto px-4 md:px-6 flex flex-col">
+          <div className="flex-1 flex flex-col justify-center">
+            <p className="animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] md:text-[12px] uppercase tracking-[0.22em] text-background-50/85">
+              <span className="inline-flex items-center gap-2 text-background-50 font-semibold">
+                <span className="w-6 h-px bg-background-50/80" />
                 POWER DISTRIBUTION &amp; CONTROL
               </span>
-              <span className="text-foreground-300">·</span>
+              <span className="text-background-50/50">·</span>
               <span>Since 1998</span>
-              <span className="text-foreground-300">·</span>
+              <span className="text-background-50/50">·</span>
               <span>Ansan, Korea</span>
             </p>
 
             <h1
-              className="animate-fade-up mt-5 md:mt-6 font-heading text-[27px] leading-[1.36] sm:text-[34px] md:text-[44px] md:leading-[1.28] font-bold tracking-[-0.035em] text-foreground-950 break-keep"
+              className="animate-fade-up mt-5 md:mt-7 font-heading text-[29px] leading-[1.36] sm:text-[40px] md:text-[52px] lg:text-[62px] md:leading-[1.28] font-bold tracking-[-0.035em] text-background-50 break-keep"
               style={{ animationDelay: '0.08s' }}
             >
               전기가 필요한 곳에,
               <br className="hidden sm:block" />{' '}
-              <span className="text-brand">안전하고 정확하게 전달하는 설비</span>를 만듭니다.
+              <span className="text-[#8fd0ff]">안전하고 정확하게 전달하는 설비</span>를 만듭니다.
             </h1>
-
-            <p
-              className="animate-fade-up mt-4 md:mt-5 max-w-xl text-[13px] md:text-[14px] leading-[1.9] text-foreground-600 break-keep"
-              style={{ animationDelay: '0.14s' }}
-            >
-              이엔에스일렉트릭은 공장·건물·철도·데이터센터에 전기를 나누고, 연결·차단하고, 실어 나르는
-              수배전반·친환경 개폐장치·부스덕트를 직접 설계하고 제조합니다.
-            </p>
           </div>
 
-          <div
-            className="animate-fade-up lg:col-span-4 flex flex-col sm:flex-row lg:flex-col lg:items-end gap-3 sm:gap-3 lg:gap-4"
-            style={{ animationDelay: '0.2s' }}
-          >
-            <Link
-              to="/support/contact"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-accent-600 hover:bg-accent-500 text-background-50 text-[13px] font-medium tracking-wide whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>
-              견적 문의하기
-            </Link>
-            <Link
-              to="/business"
-              className="group inline-flex items-center justify-center gap-1.5 px-1 py-1 text-[12.5px] text-foreground-700 hover:text-accent-700 tracking-wide whitespace-nowrap cursor-pointer transition-colors"
-            >
-              사업분야 살펴보기
-              <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                <i className="ri-arrow-right-line" />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 md:px-6 mt-8 md:mt-11">
-        <div className="animate-fade-up relative w-full h-[248px] sm:h-[340px] md:h-[430px] lg:h-[500px] overflow-hidden rounded-lg bg-background-200">
-          {heroSlides.map((s, i) => (
-            <img
-              key={`hero-img-${s.label}`}
-              src={s.image}
-              alt={`이엔에스일렉트릭 ${s.alt}`}
-              title={`이엔에스일렉트릭 ${s.label} 설비`}
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-[1400ms] ease-out ${
-                i === index ? 'opacity-100 scale-100' : 'opacity-0 scale-[1.04]'
-              }`}
-              fetchPriority={i === 0 ? 'high' : undefined}
-            />
-          ))}
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-foreground-950/75 via-foreground-950/25 to-transparent" />
-
-          <div className="absolute inset-x-0 bottom-0 px-4 py-4 md:px-8 md:py-7 flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-8">
+          <div className="pb-24 lg:pb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-8">
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-[9.5px] md:text-[10px] uppercase tracking-[0.22em] text-background-50/80">
+              <p className="flex items-center gap-2 text-[9.5px] md:text-[11px] uppercase tracking-[0.22em] text-background-50/80">
                 <span className="font-display font-semibold text-accent-300">
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="w-5 h-px bg-background-50/50" />
                 Main Product
               </p>
-              <p className="mt-2 md:mt-3 text-[15px] md:text-[22px] font-semibold tracking-[-0.02em] text-background-50 break-keep">
+              <p className="mt-2 md:mt-3 text-[17px] md:text-[24px] font-semibold tracking-[-0.02em] text-background-50 break-keep">
                 {slide.label}
-              </p>
-              <p className="mt-1 md:mt-1.5 text-[11px] md:text-[12.5px] text-background-50/80 break-keep">
-                {slide.caption}
               </p>
             </div>
 

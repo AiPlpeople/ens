@@ -1,6 +1,14 @@
 const localPhoto = (filename: string) => `${import.meta.env.BASE_URL}images/${filename}`;
 
-export type NavItem = { label: string; href: string; isNew?: boolean };
+export type NavItem = {
+  label: string;
+  href: string;
+  isNew?: boolean;
+  /** 사업분야의 세부 제품 목록 */
+  children?: NavItem[];
+  /** 기존 홈페이지의 같은 제품 페이지 주소 (상세 내용을 옮기기 전까지 연결) */
+  sourceUrl?: string;
+};
 export type NavGroup = { label: string; href: string; items: NavItem[] };
 
 export const navGroups: NavGroup[] = [
@@ -29,12 +37,68 @@ export const navGroups: NavGroup[] = [
     label: '사업분야',
     href: '/business',
     items: [
-      { label: '수배전반', href: '/business/switchgear' },
-      { label: '가스절연개폐장치', href: '/business/gis' },
-      { label: '철도 전력 제어설비', href: '/business/rail' },
-      { label: '부스덕트', href: '/business/busduct' },
-      { label: '태양광 발전장치 및 ESS', href: '/business/ess' },
-      { label: '전력설비 통합 솔루션', href: '/business/solution' },
+      {
+        label: '수배전반',
+        href: '/business/switchgear',
+        children: [
+          { label: '스마트 안전 배전반', href: '/business/switchgear/smart-safety', sourceUrl: 'https://ens-km.co.kr/pages/solution-smartsafety-dcms' },
+          { label: '25.8kV 폐쇄배전반', href: '/business/switchgear/25-8kv-mcsg', sourceUrl: 'https://ens-km.co.kr/pages/product-258kv-mmcs' },
+          { label: '7.2kV 폐쇄배전반', href: '/business/switchgear/7-2kv-mcsg', sourceUrl: 'https://ens-km.co.kr/pages/product-72kv-mmcs' },
+          { label: '480V 저압배전반', href: '/business/switchgear/480v-lv', sourceUrl: 'https://ens-km.co.kr/pages/product-480v-lmcs' },
+          { label: '전동기제어반 (일반 MCC)', href: '/business/switchgear/mcc', sourceUrl: 'https://ens-km.co.kr/pages/product-mcc' },
+          { label: '전동기제어반 (Intelligent MCC)', href: '/business/switchgear/intelligent-mcc', sourceUrl: 'https://ens-km.co.kr/pages/product-smcc' },
+          { label: '분전반', href: '/business/switchgear/panelboard', sourceUrl: 'https://ens-km.co.kr/pages/product-panelboard' },
+        ],
+      },
+      {
+        label: '가스절연개폐장치',
+        href: '/business/gis',
+        children: [
+          { label: '25.8kV EGIS (한전용)', href: '/business/gis/25-8kv-egis', sourceUrl: 'https://ens-km.co.kr/pages/product-258kv-egis' },
+          { label: '25.8kV EC-GIS (민/관수용)', href: '/business/gis/25-8kv-ec-gis', sourceUrl: 'https://ens-km.co.kr/pages/product-258kv-ecgis' },
+          { label: '29kV EGIS (철도용)', href: '/business/gis/29kv-egis', sourceUrl: 'https://ens-km.co.kr/pages/product-29kv-egis' },
+          { label: '에폭시절연 지중용부하개폐기', href: '/business/gis/underground-lbs', sourceUrl: 'https://ens-km.co.kr/pages/product-slbs-epoxy-lbs' },
+          { label: '에폭시절연 가공용부하개폐기', href: '/business/gis/overhead-lbs', sourceUrl: 'https://ens-km.co.kr/pages/product-eco-epoxy-lbs' },
+          { label: '리클로저', href: '/business/gis/recloser', sourceUrl: 'https://ens-km.co.kr/pages/product-recloser' },
+        ],
+      },
+      {
+        label: '철도 전력 제어설비',
+        href: '/business/rail',
+        children: [
+          { label: '스마트급전 시스템', href: '/business/rail/smart-power-supply', sourceUrl: 'https://ens-km.co.kr/pages/product-smartpowersupply' },
+          { label: '전철제어반', href: '/business/rail/railway-control-panel', sourceUrl: 'https://ens-km.co.kr/pages/product-glds' },
+          { label: 'CU', href: '/business/rail/cu', sourceUrl: 'https://ens-km.co.kr/pages/product-cu' },
+        ],
+      },
+      {
+        label: '부스덕트',
+        href: '/business/busduct',
+        children: [
+          { label: '고압 부스덕트', href: '/business/busduct/high-voltage', sourceUrl: 'https://ens-km.co.kr/pages/product-busduct' },
+          { label: '저압 부스덕트', href: '/business/busduct/low-voltage', sourceUrl: 'https://ens-km.co.kr/pages/product-lv-busduct' },
+          { label: 'DC 부스덕트', href: '/business/busduct/dc', sourceUrl: 'https://ens-km.co.kr/pages/product-dc-busduct' },
+        ],
+      },
+      {
+        label: '태양광 발전장치 및 ESS',
+        href: '/business/ess',
+        children: [
+          { label: 'All in one ESS', href: '/business/ess/all-in-one-ess', sourceUrl: 'https://ens-km.co.kr/pages/product-allinone-ess' },
+          { label: 'EMEG (PV통합발전 솔루션)', href: '/business/ess/emeg', sourceUrl: 'https://ens-km.co.kr/pages/solution-emeg' },
+          { label: 'ESS Monitoring Service', href: '/business/ess/ess-monitoring', sourceUrl: 'https://ens-km.co.kr/pages/solution-essservice02' },
+          { label: 'ePMS (EMS+PMS)', href: '/business/ess/epms', sourceUrl: 'https://ens-km.co.kr/pages/solution-epms02' },
+        ],
+      },
+      {
+        label: '전력설비 통합 솔루션',
+        href: '/business/solution',
+        children: [
+          { label: '무선 온도감시 시스템', href: '/business/solution/wireless-temperature', sourceUrl: 'https://ens-km.co.kr/pages/solution-harvesting' },
+          { label: '열화감시 원격모니터링 시스템', href: '/business/solution/remote-monitoring', sourceUrl: 'https://ens-km.co.kr/pages/solution-gistemp' },
+          { label: '함체관리 시스템', href: '/business/solution/enclosure', sourceUrl: 'https://ens-km.co.kr/pages/solution-enclosure' },
+        ],
+      },
       { label: '전기 · 정보통신공사', href: '/business/construction' },
       { label: '적용 분야별 보기', href: '/business#applications' },
     ],
@@ -48,6 +112,7 @@ export const navGroups: NavGroup[] = [
       { label: '산업재산권', href: '/rnd/patents' },
     ],
   },
+  { label: '인증현황', href: '/about/certifications', items: [] },
   {
     label: '고객지원',
     href: '/support',
@@ -527,28 +592,12 @@ export const departments = [
     email: 'tech@ens-electric.co.kr',
   },
   {
-    icon: 'ri-shield-check-line',
-    name: '생산 · 품질',
-    duty: '시험성적서 · 인증 증빙',
-    detail: 'KERI 시험, ISO 인증, 공장 시험 일정을 담당합니다.',
-    contact: '031-481-8613',
-    email: 'quality@ens-electric.co.kr',
-  },
-  {
     icon: 'ri-customer-service-2-line',
     name: '유지보수 · A/S',
     duty: '점검 · 부품 · 원격 모니터링',
     detail: '납품 후 예방점검과 고장 대응을 전담 엔지니어가 처리합니다.',
     contact: '031-481-8614',
     email: 'service@ens-electric.co.kr',
-  },
-  {
-    icon: 'ri-building-2-line',
-    name: '관리 · 경영지원',
-    duty: '회사소개서 · CI · 대외 자료',
-    detail: '회사소개서, 인사말·연혁, 로고 원본 등 대외 제공 자료를 담당합니다.',
-    contact: '031-481-8615',
-    email: 'admin@ens-electric.co.kr',
   },
 ];
 

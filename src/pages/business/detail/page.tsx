@@ -169,7 +169,7 @@ export default function BusinessDetail() {
         </section>
 
         <PageCta
-          title={`${category.name} 담당자에게 바로 문의하세요`}
+          title={`${category.slug === 'switchgear' ? '수배전반' : category.name} 담당자에게 바로 문의하세요`}
           desc="현장 조건과 필요한 수량을 알려주시면 담당 엔지니어가 사양 검토 후 견적과 납기를 안내드립니다."
         />
       </main>
