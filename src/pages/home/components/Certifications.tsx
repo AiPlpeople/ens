@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import CertificatePreview, { type CertificatePreviewItem } from '@/components/feature/CertificatePreview';
 import { certifications, certificateImages, certificateCategories } from '@/mocks/home';
 
 /** 띄어쓰기와 대소문자, 가운뎃점 차이는 무시하고 비교합니다. */
@@ -6,7 +7,8 @@ const normalize = (text: string) => text.toLowerCase().replace(/[\s·]/g, '');
 
 export default function Certifications() {
   const [active, setActive] = useState('전체');
-  const [preview, setPreview] = useState<null | { name: string; no: string; image: string }>(null);
+  const [preview, setPreview] = useState<null | CertificatePreviewItem>(null);
+  const closePreview = useCallback(() => setPreview(null), []);
   const [query, setQuery] = useState('');
   const keyword = normalize(query);
   const matched = certificateImages.filter((c) => normalize(`${c.name} ${c.no} ${c.category}`).includes(keyword));
@@ -147,40 +149,7 @@ export default function Certifications() {
         </div>
       </div>
 
-      {preview && (
-        <div
-          className="fixed inset-0 z-50 bg-foreground-950/70 px-4 py-8 flex items-center justify-center"
-          onClick={() => setPreview(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl bg-background-50 rounded-lg overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-background-200">
-              <div className="min-w-0">
-                <p className="text-[13px] font-medium text-foreground-950 truncate">{preview.name}</p>
-                <p className="text-[10px] text-foreground-500 truncate">{preview.no}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreview(null)}
-                className="shrink-0 w-8 h-8 flex items-center justify-center rounded-md border border-background-200 text-foreground-700 hover:border-accent-400 hover:text-accent-700 cursor-pointer transition-colors"
-                aria-label="인증서 닫기"
-              >
-                <i className="ri-close-line" />
-              </button>
-            </div>
-            <div className="bg-background-100 p-3 md:p-5">
-              <img
-                src={preview.image}
-                alt={`이엔에스일렉트릭 ${preview.name} 인증서 원본`}
-                title={`이엔에스일렉트릭 ${preview.name} 인증서`}
-                className="w-full max-h-[70vh] object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      {preview && <CertificatePreview item={preview} onClose={closePreview} />}
     </section>
   );
 }

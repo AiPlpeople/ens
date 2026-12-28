@@ -1,3 +1,4 @@
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
@@ -5,16 +6,17 @@ import PageHero from '@/components/feature/PageHero';
 import PageCta from '@/components/feature/PageCta';
 import SubNav from '@/components/feature/SubNav';
 import MobileActionBar from '@/components/feature/MobileActionBar';
+import CertificatePreview, { type CertificatePreviewItem } from '@/components/feature/CertificatePreview';
 import useReveal from '@/hooks/useReveal';
 import usePageTitle from '@/hooks/usePageTitle';
-import { navGroups } from '@/mocks/home';
+import { certificateImages, navGroups } from '@/mocks/home';
 import { localPhoto } from '@/utils/photos';
 
 const businessNavItems = navGroups.find((g) => g.href === '/business')?.items ?? [];
 
 const licenses = [
-  { icon: 'ri-flashlight-line', title: '전기공사업 등록', desc: '2013년 전기공사업 면허를 취득해 수배전반 설치와 전기 설비 공사를 직접 수행합니다.' },
-  { icon: 'ri-wifi-line', title: '정보통신공사업 등록', desc: '안전진단·원격 모니터링에 필요한 통신망과 관제 설비 공사를 함께 맡습니다.' },
+  { icon: 'ri-flashlight-line', title: '전기공사업 등록', desc: '2013년 전기공사업 면허를 취득해 수배전반 설치와 전기 설비 공사를 직접 수행합니다.', certificate: '전기공사업 등록증', date: '2013.05.07' },
+  { icon: 'ri-wifi-line', title: '정보통신공사업 등록', desc: '안전진단·원격 모니터링에 필요한 통신망과 관제 설비 공사를 함께 맡습니다.', certificate: '정보통신공사업 등록증', date: '2018.05.14' },
 ];
 
 const scopes = [
@@ -26,6 +28,8 @@ const scopes = [
 
 export default function BusinessConstruction() {
   useReveal();
+  const [preview, setPreview] = useState<null | CertificatePreviewItem>(null);
+  const closePreview = useCallback(() => setPreview(null), []);
   usePageTitle('전기 · 정보통신공사 | 이엔에스일렉트릭');
 
   return (
@@ -54,15 +58,46 @@ export default function BusinessConstruction() {
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-              {licenses.map((l) => (
-                <article key={l.title} className="reveal bg-background-100 border border-background-200 rounded-lg p-6">
-                  <span className="w-11 h-11 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-xl">
-                    <i className={l.icon} />
-                  </span>
-                  <h3 className="mt-4 font-heading text-[17px] font-bold text-foreground-950">{l.title}</h3>
-                  <p className="mt-2 text-[13px] text-foreground-600 leading-relaxed break-keep">{l.desc}</p>
-                </article>
-              ))}
+              {licenses.map((l) => {
+                const certificate = certificateImages.find((c) => c.name === l.certificate);
+                return (
+                  <article key={l.title} className="reveal bg-background-100 border border-background-200 rounded-lg p-5 md:p-6 flex flex-col sm:flex-row md:flex-col lg:flex-row gap-5 md:gap-6">
+                    {certificate && (
+                      <button
+                        type="button"
+                        onClick={() => setPreview(certificate)}
+                        aria-label={`${certificate.name} 크게 보기`}
+                        className="group relative shrink-0 self-center sm:self-start md:self-center lg:self-start w-52 sm:w-44 md:w-52 xl:w-56 aspect-[595/842] bg-white border border-background-300 rounded-md overflow-hidden hover:border-accent-400 cursor-pointer transition-colors"
+                      >
+                        <img
+                          src={certificate.image}
+                          alt={`이엔에스일렉트릭 ${certificate.name}`}
+                          title={`이엔에스일렉트릭 ${certificate.name}`}
+                          className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                        />
+                        <span className="absolute top-2 right-2 w-7 h-7 flex items-center justify-center rounded-md bg-background-50/90 border border-background-200 text-foreground-700 text-[13px]">
+                          <i className="ri-zoom-in-line" />
+                        </span>
+                      </button>
+                    )}
+                    <div className="min-w-0">
+                      <span className="w-11 h-11 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-xl">
+                        <i className={l.icon} />
+                      </span>
+                      <h3 className="mt-4 font-heading text-[17px] font-bold text-foreground-950">{l.title}</h3>
+                      <p className="mt-2 text-[13px] text-foreground-600 leading-relaxed break-keep">{l.desc}</p>
+                      {certificate && (
+                        <dl className="mt-4 pt-4 border-t border-background-300 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+                          <dt className="text-foreground-500 whitespace-nowrap">등록번호</dt>
+                          <dd className="text-foreground-900 font-medium">{certificate.no}</dd>
+                          <dt className="text-foreground-500 whitespace-nowrap">등록일</dt>
+                          <dd className="text-foreground-900 font-medium">{l.date}</dd>
+                        </dl>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -102,6 +137,7 @@ export default function BusinessConstruction() {
         />
       </main>
       <Footer />
+      {preview && <CertificatePreview item={preview} onClose={closePreview} />}
       <MobileActionBar />
     </div>
   );
