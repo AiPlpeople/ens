@@ -49,7 +49,7 @@ export default function Navbar() {
       }`}
       onMouseLeave={() => setActive(null)}
     >
-      <nav className="flex items-center justify-between h-16 md:h-20 px-4 md:px-6 lg:pr-[max(1.5rem,calc((100%-77rem)/2))]">
+      <nav className="relative flex items-center justify-between h-16 md:h-20 px-4 md:px-6 lg:pr-[max(4.75rem,calc((100%-77rem)/2))]">
         <Link to="/" className="flex items-center gap-2 cursor-pointer shrink-0" aria-label="ENS Electric 홈">
           <img
             src={`${import.meta.env.BASE_URL}images/ens-star.png`}
@@ -128,7 +128,8 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className={`lg:hidden w-11 h-11 flex items-center justify-center text-2xl cursor-pointer ${textColor}`}
+            className={`w-11 h-11 flex items-center justify-center text-2xl cursor-pointer transition-colors hover:text-primary-700 lg:absolute lg:right-6 lg:top-1/2 lg:-translate-y-1/2 ${textColor}`}
+            onMouseEnter={() => setActive(null)}
             aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
             aria-expanded={open}
           >
@@ -138,7 +139,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden bg-background-50 border-t border-background-200 overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] pb-safe">
+        <div className="bg-background-50 border-t border-background-200 overflow-y-auto overscroll-contain max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] pb-safe">
           <div className="max-w-7xl mx-auto px-4 md:px-6 pt-2 md:pt-7 pb-4 md:pb-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-1">
             {navGroups.map((g) => (
