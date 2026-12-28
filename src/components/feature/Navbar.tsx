@@ -71,13 +71,13 @@ export default function Navbar() {
             <li key={g.label} className="relative h-full flex items-center" onMouseEnter={() => { if (!open) { setActive(g.label); setActiveSub(null); } }}>
               <Link
                 to={g.href}
-                className={`relative px-2 min-[1440px]:px-3 min-[1600px]:px-4 h-full flex items-center text-[18px] xl:text-[27px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-colors ${
+                className={`relative px-2.5 xl:px-4 h-full flex items-center text-[18px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer transition-colors ${
                   active === g.label || isCurrent ? 'text-primary-700' : textColor
                 }`}
               >
                 {g.label}
                 {isCurrent && (
-                  <span className="absolute bottom-4 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-accent-500" />
+                  <span className="absolute bottom-5 left-1/2 -translate-x-1/2 w-6 h-[2px] bg-accent-500" />
                 )}
               </Link>
               {!open && active === g.label && g.items.length > 0 && (
