@@ -68,16 +68,18 @@ function Table({ caption, head, rows }: ProductTable) {
 }
 
 function Images({ images }: { images: ProductImage[] }) {
+  // 같은 줄의 카드끼리 이미지 칸과 설명 칸의 높이를 맞춥니다.
+  const captioned = images.some((image) => image.caption);
   const layout = images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : images.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
   return (
     <div className={`grid grid-cols-1 gap-4 md:gap-5 ${layout}`}>
       {images.map((image) => (
-        <figure key={image.src} className="flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden">
+        <figure key={image.src} className={`rounded-lg border border-background-200 bg-white overflow-hidden ${captioned ? 'grid row-span-2 grid-rows-subgrid gap-y-0' : 'flex flex-col'}`}>
           <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="flex-1 flex items-center justify-center p-3 md:p-5 cursor-pointer">
             <img src={image.src} alt={image.alt} loading="lazy" className="max-w-full max-h-[520px] w-auto h-auto object-contain" />
           </a>
           {image.caption && (
-            <figcaption className={`border-t border-background-200 bg-background-100 px-4 py-2.5 ${image.points ? 'md:min-h-[116px]' : 'text-center'}`}>
+            <figcaption className={`border-t border-background-200 bg-background-100 px-4 py-2.5 ${image.points ? '' : 'text-center'}`}>
               <span className={image.points ? 'block pt-1 text-[15px] font-semibold text-foreground-950 break-keep' : 'text-[13px] text-foreground-700 break-keep'}>{image.caption}</span>
               {image.points && (
                 <ul className="mt-2 pb-1.5 space-y-1">
