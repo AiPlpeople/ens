@@ -35,7 +35,7 @@ export default function Navbar() {
   }, [open]);
 
   const solid = scrolled || open;
-  // 인증현황처럼 다른 메뉴의 하위 주소를 쓰는 항목이 있어, 가장 길게 일치하는 메뉴 하나만 선택 표시합니다.
+  // 주소가 가장 길게 일치하는 메뉴 하나만 선택 표시합니다.
   const currentHref = navGroups
     .map((g) => g.href)
     .filter((href) => location.pathname === href || location.pathname.startsWith(`${href}/`))

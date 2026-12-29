@@ -56,6 +56,10 @@ const routes: RouteObject[] = [
     element: <AboutCertifications />,
   },
   {
+    path: "/certifications",
+    element: <AboutCertifications standalone />,
+  },
+  {
     path: "/about/clients",
     element: <AboutClients />,
   },
