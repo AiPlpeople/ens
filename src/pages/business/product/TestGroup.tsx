@@ -6,8 +6,8 @@ export function TestCards({ reports = [], photos = [], large }: { reports?: Prod
   return (
     <div className={large ? 'grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5' : 'grid grid-cols-2 gap-3 md:flex md:flex-wrap md:gap-4'}>
       {cards.map(({ image, photo }) => (
-        <figure key={image.src} className={`flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden ${photo || large ? '' : 'md:w-[180px]'}`}>
-          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className={`relative flex justify-center cursor-pointer ${large ? 'aspect-square' : 'h-[120px] md:h-[160px]'}`}>
+        <figure key={image.src} className={`flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden ${photo || large ? '' : 'md:w-[220px]'}`}>
+          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className={`relative flex justify-center cursor-pointer ${large ? 'aspect-square' : 'h-[140px] md:h-[200px]'}`}>
             <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className={large ? `absolute inset-0 h-full w-full ${photo ? 'object-cover' : 'object-contain p-3'}` : photo ? 'h-full w-full object-cover md:w-auto md:max-w-none' : 'h-full w-full object-contain p-2'} />
           </a>
           <figcaption className="flex-1 border-t border-background-200 bg-background-100 px-3 py-2.5 md:w-0 md:min-w-full">
