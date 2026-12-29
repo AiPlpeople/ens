@@ -156,7 +156,7 @@ export default function ProductSections({ badge, intro, sections }: { badge?: Pr
             )}
             {section.diagrams?.map((name) => <ProductDiagram key={name} name={name} />)}
             {section.tests && (
-              <div className="space-y-5 md:space-y-6">
+              <div className="space-y-10 md:space-y-12">
                 {section.tests.map((test) => <TestGroup key={test.title} {...test} />)}
               </div>
             )}
