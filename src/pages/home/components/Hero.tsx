@@ -138,16 +138,16 @@ export default function Hero() {
                 to={p.href}
                 className={`group flex items-center gap-3 px-1 py-5 md:py-6 cursor-pointer transition-colors ${i === 0 ? 'md:pl-0 md:pr-5' : 'md:px-5'}`}
               >
-                <span className="font-display text-[13px] font-semibold tracking-[0.08em] text-foreground-500 group-hover:text-accent-600 transition-colors">
+                <span className="font-display text-[13px] font-semibold tracking-[0.08em] text-foreground-500 group-hover:text-brand transition-colors">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="flex flex-col min-w-0 flex-1">
-                  <span className="text-[17px] md:text-[18px] font-semibold leading-snug text-foreground-900 tracking-[-0.01em] truncate group-hover:text-accent-700 transition-colors">
+                  <span className="text-[17px] md:text-[18px] font-semibold leading-snug text-foreground-900 tracking-[-0.01em] truncate group-hover:text-brand transition-colors">
                     {p.name}
                   </span>
-                  <span className="mt-1 text-[14px] md:text-[15px] text-foreground-600 truncate">{p.tag}</span>
+                  <span className="mt-1 text-[14px] md:text-[15px] text-foreground-600 truncate group-hover:text-brand transition-colors">{p.tag}</span>
                 </span>
-                <span className="w-5 h-5 shrink-0 flex items-center justify-center text-[18px] text-foreground-400 group-hover:text-accent-600 group-hover:translate-x-0.5 transition-all">
+                <span className="w-5 h-5 shrink-0 flex items-center justify-center text-[18px] text-foreground-400 group-hover:text-brand group-hover:translate-x-1.5 transition-all duration-300">
                   <i className="ri-arrow-right-line" />
                 </span>
               </Link>
