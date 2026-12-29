@@ -29,11 +29,13 @@ export default function SupportAs() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {supportItems.map((s) => (
               <article key={s.title} className="reveal bg-background-100 border border-background-200 rounded-lg p-5 md:p-6">
-                <span className="w-10 h-10 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
-                  <i className={s.icon} />
-                </span>
-                <h3 className="mt-4 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
-                <p className="mt-1.5 text-[13px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 shrink-0 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
+                    <i className={s.icon} />
+                  </span>
+                  <h3 className="font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
+                </div>
+                <p className="mt-3 text-[13px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </article>
             ))}
           </div>
@@ -57,9 +59,11 @@ export default function SupportAs() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {asSteps.map((s) => (
               <div key={s.no} className="reveal bg-background-50 border border-background-200 rounded-lg px-5 py-5">
-                <p className="font-heading text-[13px] font-bold text-accent-600">{s.no}</p>
-                <h3 className="mt-2 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
-                <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
+                <h3 className="flex items-baseline gap-2 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">
+                  <span className="text-accent-600">{s.no}</span>
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-[12px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </div>
             ))}
           </div>
