@@ -52,7 +52,7 @@ export default function AboutBenefits() {
                     {b.tag}
                   </span>
                 </div>
-                <h3 className="mt-4 font-heading text-[15px] font-bold text-foreground-950 leading-snug break-keep">
+                <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950 leading-snug break-keep">
                   {b.title}
                 </h3>
                 <p className="mt-2 text-[12px] leading-relaxed text-foreground-600 break-keep">{b.desc}</p>
@@ -82,7 +82,7 @@ export default function AboutBenefits() {
               </div>
             </div>
             <div className="lg:col-span-5 bg-background-100 border border-background-200 rounded-lg p-6 md:p-7 flex flex-col">
-              <h3 className="font-heading text-base font-bold text-foreground-950">안전 · 건강 기준</h3>
+              <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">안전 · 건강 기준</h3>
               <ul className="mt-4 space-y-3">
                 {[
                   'ISO 45001 기준 위험성 평가 상시 운영',
@@ -124,7 +124,7 @@ export default function AboutBenefits() {
             {hiringSteps.map((s) => (
               <div key={s.no} className="reveal bg-background-50 border border-background-200 rounded-lg px-5 py-5">
                 <p className="font-heading text-[13px] font-bold text-accent-600">{s.no}</p>
-                <p className="mt-2 text-[14px] font-medium text-foreground-900">{s.title}</p>
+                <p className="mt-2 text-base md:text-lg font-bold text-foreground-900">{s.title}</p>
                 <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </div>
             ))}

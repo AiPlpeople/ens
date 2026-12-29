@@ -39,7 +39,7 @@ export default function EsgGreen() {
                       <i className={f.icon} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[13px] font-medium text-foreground-900">{f.title}</p>
+                      <p className="text-base md:text-lg font-bold text-foreground-900">{f.title}</p>
                       <p className="mt-1 text-[12px] text-foreground-600 leading-relaxed break-keep">{f.desc}</p>
                     </div>
                   </div>
@@ -58,7 +58,7 @@ export default function EsgGreen() {
                   />
                 </div>
                 <div className="bg-background-50 p-5">
-                  <h3 className="font-heading text-[15px] font-bold text-foreground-950">SF6 방식과 비교</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">SF6 방식과 비교</h3>
                   <div className="mt-3 overflow-hidden rounded-md border border-background-200">
                     <div className="grid grid-cols-[1fr_1fr_1fr] bg-secondary-100 text-[11px] font-medium text-secondary-900">
                       <span className="px-3 py-2">항목</span>
@@ -80,7 +80,7 @@ export default function EsgGreen() {
               </div>
 
               <div className="mt-4 bg-accent-50 border border-accent-100 rounded-lg p-5 md:p-6">
-                <p className="text-[13px] font-medium text-foreground-950">제품 상세 사양 보기</p>
+                <p className="text-base md:text-lg font-bold text-foreground-950">제품 상세 사양 보기</p>
                 <p className="mt-1.5 text-[12px] text-foreground-700 leading-relaxed break-keep">
                   정격전압 25.8kV, 절연방식 Dry Air, 적용 규격과 반 구성을 제품 페이지에서 확인하세요.
                 </p>
@@ -122,7 +122,7 @@ export default function EsgGreen() {
               </div>
               <div className="reveal lg:col-span-5 flex flex-col gap-4">
                 <div className="bg-background-50 border border-background-200 rounded-lg p-5">
-                  <h3 className="font-heading text-[14px] font-bold text-foreground-950">적용 분야</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">적용 분야</h3>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {gis.applications.map((a) => (
                       <span key={a} className="px-2.5 py-1 rounded-md bg-secondary-100 text-secondary-900 text-[11px] whitespace-nowrap">
@@ -132,7 +132,7 @@ export default function EsgGreen() {
                   </div>
                 </div>
                 <div className="bg-background-50 border border-background-200 rounded-lg p-5">
-                  <h3 className="font-heading text-[14px] font-bold text-foreground-950">관련 인증</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">관련 인증</h3>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {gis.certifications.map((a) => (
                       <span key={a} className="px-2.5 py-1 rounded-md bg-accent-100 text-accent-900 text-[11px] whitespace-nowrap">

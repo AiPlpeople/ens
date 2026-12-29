@@ -261,7 +261,7 @@ export default function ProductDiagram({ name }: { name: DiagramName }) {
       <p className="lg:hidden border-t border-background-200 bg-background-100 px-4 py-2 text-center text-[12px] text-foreground-600">옆으로 밀면 전체 {caption ? '화면을' : '구성도를'} 볼 수 있습니다</p>
       {caption && (
         <figcaption className="border-t border-background-200 bg-background-100 px-5 py-4">
-          <span className="block text-[15px] font-semibold text-foreground-950">{caption.title}</span>
+          <span className="block text-base md:text-lg font-bold text-foreground-950">{caption.title}</span>
           <ul className="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-1">
             {caption.points.map((text) => (
               <li key={text} className="flex items-start gap-2 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">

@@ -55,7 +55,7 @@ export default function BusinessDetail() {
                 <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep">{category.summary}</p>
 
                 <div className="mt-7">
-                  <h3 className="font-heading text-[15px] font-bold text-foreground-950">적용 분야</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">적용 분야</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {category.applications.map((a) => (
                       <span key={a} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary-100 text-secondary-900 text-[14px] whitespace-nowrap">
@@ -93,7 +93,7 @@ export default function BusinessDetail() {
                   />
                 </div>
                 <div className="mt-4 bg-background-100 border border-background-200 rounded-lg p-5">
-                  <h3 className="font-heading text-[15px] font-bold text-foreground-950 mb-3">관련 인증 · 자격</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950 mb-3">관련 인증 · 자격</h3>
                   <ul className="space-y-2">
                     {category.certifications.map((cert) => (
                       <li key={cert} className="flex items-start gap-2 text-[14px] text-foreground-700">
@@ -118,7 +118,7 @@ export default function BusinessDetail() {
                     <span className="w-10 h-10 rounded-md bg-accent-50 border border-accent-100 text-accent-600 flex items-center justify-center text-lg">
                       <i className={p.icon} />
                     </span>
-                    <h4 className="mt-4 font-heading text-[15px] font-bold text-foreground-950">{p.title}</h4>
+                    <h4 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950">{p.title}</h4>
                     <p className="mt-2 text-[14px] md:text-[15px] leading-relaxed text-foreground-600 break-keep">{p.desc}</p>
                   </article>
                 ))}
@@ -155,7 +155,7 @@ export default function BusinessDetail() {
                     className="group flex items-center justify-between gap-2 bg-background-100 border border-background-200 rounded-lg px-4 py-4 md:px-5 md:py-5 hover:border-brand cursor-pointer transition-colors"
                   >
                     <span className="min-w-0">
-                      <span className="block text-[16px] md:text-[17px] font-semibold leading-snug tracking-[-0.02em] text-foreground-950 break-keep group-hover:text-brand transition-colors">{o.name}</span>
+                      <span className="block text-base md:text-lg font-bold leading-snug tracking-[-0.02em] text-foreground-950 break-keep group-hover:text-brand transition-colors">{o.name}</span>
                       <span className="mt-1 block text-[14px] md:text-[15px] text-foreground-600 group-hover:text-brand transition-colors">{o.tag}</span>
                     </span>
                     <span className="shrink-0 w-6 h-6 flex items-center justify-center text-[20px] text-accent-700 group-hover:text-brand group-hover:translate-x-1 transition-all">

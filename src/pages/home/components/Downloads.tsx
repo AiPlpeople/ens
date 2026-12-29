@@ -29,7 +29,7 @@ export default function Downloads() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           <div className="reveal lg:col-span-4 flex flex-col gap-3">
             <div className="bg-background-50 border border-background-200 rounded-lg p-5">
-              <h3 className="font-heading text-[15px] font-bold text-foreground-950">자료 구성 원칙</h3>
+              <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">자료 구성 원칙</h3>
               <ul className="mt-3.5 space-y-2.5">
                 {downloadPrinciples.map((t) => (
                   <li key={t} className="flex items-start gap-2 text-[12px] text-foreground-600 leading-relaxed">
@@ -40,7 +40,7 @@ export default function Downloads() {
               </ul>
             </div>
             <div className="bg-accent-50 border border-accent-100 rounded-lg p-5">
-              <p className="text-[13px] font-medium text-foreground-950">바로 필요한 자료가 있으신가요?</p>
+              <p className="text-base md:text-lg font-bold text-foreground-950">바로 필요한 자료가 있으신가요?</p>
               <p className="mt-1.5 text-[12px] text-foreground-700 leading-relaxed break-keep">
                 문의 폼에서 부서를 &lsquo;영업 · 견적 문의&rsquo;로 선택하고 필요한 자료명을 적어 주시면
                 담당자가 확인 후 이메일로 보내드립니다.

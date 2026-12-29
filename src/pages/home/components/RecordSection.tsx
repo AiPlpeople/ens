@@ -32,7 +32,7 @@ export default function RecordSection() {
                   <span className="w-px h-3 bg-background-300" />
                   <span className="whitespace-nowrap">납품 완료</span>
                 </div>
-                <h3 className="mt-2 font-heading text-[15px] font-bold text-foreground-950 leading-snug break-keep">{c.title}</h3>
+                <h3 className="mt-2 font-heading text-base md:text-lg font-bold text-foreground-950 leading-snug break-keep">{c.title}</h3>
                 <ul className="mt-3 space-y-1.5">
                   {c.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-1.5 text-[12px] text-foreground-600">
@@ -87,7 +87,7 @@ export default function RecordSection() {
 
         <div className="reveal mt-8 bg-background-100 border border-background-200 rounded-lg px-5 md:px-8 py-7">
           <div className="flex flex-col md:flex-row md:items-center gap-6">
-            <h3 className="font-heading text-base font-bold text-foreground-950 whitespace-nowrap">고객사</h3>
+            <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950 whitespace-nowrap">고객사</h3>
             <div className="flex flex-wrap gap-2.5">
               {clients.map((c) => (
                 <span key={c} className="px-4 py-2 rounded-md bg-background-50 border border-background-200 text-[13px] text-foreground-800 whitespace-nowrap">{c}</span>

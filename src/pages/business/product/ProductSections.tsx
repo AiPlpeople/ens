@@ -13,7 +13,7 @@ function Bullets({ items }: { items: string[] }) {
         {items.map((text, i) => (
           <li key={text} className="rounded-lg border border-background-200 bg-white px-4 py-4 md:px-5">
             <span className="font-label text-[13px] font-semibold text-brand">{String(i + 1).padStart(2, '0')}</span>
-            <p className="mt-1 text-sm md:text-[15px] font-medium text-foreground-900 leading-snug break-keep">{text}</p>
+            <p className="mt-1 text-base md:text-lg font-bold text-foreground-900 leading-snug break-keep">{text}</p>
           </li>
         ))}
       </ol>
@@ -35,7 +35,7 @@ function Table({ caption, head, rows }: ProductTable) {
   const columns = rows[0].length;
   return (
     <div className="min-w-0">
-      {caption && <h3 className="mb-3 font-heading text-[15px] md:text-base font-bold text-foreground-950">{caption}</h3>}
+      {caption && <h3 className="mb-3 font-heading text-base md:text-lg font-bold text-foreground-950">{caption}</h3>}
       <div className="overflow-x-auto rounded-lg border border-background-300">
         <table className={`w-full border-collapse text-[13px] md:text-[14px] leading-relaxed ${columns > 4 ? 'min-w-[820px]' : columns > 2 ? 'min-w-[560px]' : ''}`}>
           {head && (
@@ -81,7 +81,7 @@ function Images({ images, small }: { images: ProductImage[]; small?: boolean }) 
           </a>
           {image.caption && (
             <figcaption className={`border-t border-background-200 bg-background-100 px-4 py-2.5 ${image.points ? '' : 'text-center'}`}>
-              <span className={image.points ? 'block pt-1 text-[15px] font-semibold text-foreground-950 break-keep' : 'text-[13px] text-foreground-700 break-keep'}>{image.caption}</span>
+              <span className={image.points ? 'block pt-1 text-base md:text-lg font-bold text-foreground-950 break-keep' : 'text-[13px] text-foreground-700 break-keep'}>{image.caption}</span>
               {image.points && (
                 <ul className="mt-2 pb-1.5 space-y-1">
                   {image.points.map((text) => (
@@ -135,7 +135,7 @@ export default function ProductSections({ intro, sections }: { intro?: ProductIn
               <div className={`grid grid-cols-1 gap-4 md:gap-5 ${section.groups.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} ${section.title === '키워드' && section.groups.length === 4 ? 'lg:grid-cols-4' : ''}`}>
                 {section.groups.map((group) => (
                   <div key={group.title} className="rounded-lg border border-background-200 border-t-[3px] border-t-brand bg-white p-5">
-                    <h3 className="font-heading text-[15px] md:text-base font-bold text-foreground-950 break-keep">{group.title}</h3>
+                    <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950 break-keep">{group.title}</h3>
                     <ul className="mt-2 space-y-1.5">
                       {group.items.map((text) => (
                         <li key={text} className="text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">{text}</li>

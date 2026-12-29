@@ -54,7 +54,7 @@ export default function RndLab() {
                     {s.value}
                     <span className="ml-1 text-xs md:text-sm text-accent-600 font-bold">{s.unit}</span>
                   </p>
-                  <p className="mt-2.5 text-[12px] font-medium text-foreground-800 leading-snug break-keep">{s.label}</p>
+                  <p className="mt-2.5 text-base md:text-lg font-bold text-foreground-900 leading-snug break-keep">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -91,7 +91,7 @@ export default function RndLab() {
                 <span className="w-10 h-10 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
                   <i className={e.icon} />
                 </span>
-                <h3 className="mt-4 font-heading text-[14px] font-bold text-foreground-950 leading-snug break-keep">
+                <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950 leading-snug break-keep">
                   {e.name}
                 </h3>
                 <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{e.desc}</p>

@@ -38,7 +38,7 @@ export default function AboutFactory() {
             {flow.map((f) => (
               <li key={f.no} className="reveal bg-background-100 border border-background-200 rounded-lg p-5">
                 <span className="font-display text-[13px] text-accent-600">{f.no}</span>
-                <h3 className="mt-2 font-heading text-[16px] font-bold text-foreground-950">{f.title}</h3>
+                <h3 className="mt-2 font-heading text-base md:text-lg font-bold text-foreground-950">{f.title}</h3>
                 <p className="mt-2 text-[12.5px] text-foreground-600 leading-relaxed break-keep">{f.desc}</p>
               </li>
             ))}
@@ -69,7 +69,7 @@ export default function AboutFactory() {
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="font-heading text-[15px] font-bold text-foreground-950">{o.name}</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">{o.name}</h3>
                   <p className="mt-2 text-[12px] text-foreground-600 leading-relaxed break-keep">{o.desc}</p>
                   <p className="mt-3 pt-3 border-t border-background-200 text-[11px] text-foreground-500 break-keep">{o.area}</p>
                 </div>
@@ -102,7 +102,7 @@ export default function AboutFactory() {
                 <span className="w-10 h-10 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
                   <i className={e.icon} />
                 </span>
-                <h3 className="mt-4 font-heading text-[14px] font-bold text-foreground-950 leading-snug break-keep">{e.name}</h3>
+                <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950 leading-snug break-keep">{e.name}</h3>
                 <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{e.desc}</p>
               </article>
             ))}

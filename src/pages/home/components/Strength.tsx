@@ -99,7 +99,7 @@ export default function Strength() {
               </div>
 
               <div className="flex flex-1 flex-col p-3 md:p-3.5">
-                <h3 className="font-heading text-[15px] md:text-[17px] font-semibold leading-[1.42] tracking-[-0.02em] text-foreground-950 break-keep">
+                <h3 className="font-heading text-base md:text-lg font-bold leading-[1.42] tracking-[-0.02em] text-foreground-950 break-keep">
                   {c.title}
                 </h3>
                 <p className="mt-2 text-[14px] leading-[1.65] text-foreground-600 break-keep line-clamp-4">

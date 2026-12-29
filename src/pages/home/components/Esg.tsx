@@ -21,7 +21,7 @@ export default function Esg() {
               <span className="w-10 h-10 rounded-md bg-accent-100 text-accent-700 flex items-center justify-center text-lg">
                 <i className={e.icon} />
               </span>
-              <h3 className="mt-4 font-heading text-base font-bold text-foreground-950">{e.title}</h3>
+              <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950">{e.title}</h3>
               <p className="mt-2 text-[13px] leading-relaxed text-foreground-600 break-keep">{e.desc}</p>
             </article>
           ))}

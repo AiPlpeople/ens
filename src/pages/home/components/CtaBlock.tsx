@@ -75,7 +75,7 @@ export default function CtaBlock() {
                       <i className="ri-map-pin-line" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[14px] font-semibold text-foreground-900">
+                      <p className="text-base md:text-lg font-bold text-foreground-900">
                         {st.name} <span className="ml-1 font-medium text-brand">{st.tel}</span>
                       </p>
                       <p className="mt-1 text-[14.5px] md:text-[15px] text-foreground-700 leading-snug break-keep">

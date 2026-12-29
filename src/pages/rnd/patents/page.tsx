@@ -28,7 +28,7 @@ export default function RndPatents() {
                   {s.value}
                   <span className="ml-1 text-xs md:text-sm text-accent-600 font-bold">{s.unit}</span>
                 </p>
-                <p className="mt-2.5 text-[12px] font-medium text-foreground-800 leading-snug break-keep">{s.label}</p>
+                <p className="mt-2.5 text-base md:text-lg font-bold text-foreground-900 leading-snug break-keep">{s.label}</p>
               </div>
             ))}
           </div>
@@ -72,7 +72,7 @@ export default function RndPatents() {
           </div>
 
           <div className="reveal mt-4 bg-accent-50 border border-accent-100 rounded-lg px-6 py-6 md:px-8">
-            <p className="text-[13px] font-medium text-foreground-950">소프트웨어 저작권</p>
+            <p className="text-base md:text-lg font-bold text-foreground-950">소프트웨어 저작권</p>
             <p className="mt-2 text-[12px] md:text-[13px] text-foreground-700 leading-relaxed break-keep">
               안전진단모니터링시스템(SDMS)과 도어안전관제시스템(DCMS)은 프로그램 저작권을 등록하고
               SW 품질인증 1등급을 획득했습니다. 등록 현황은 인증현황 페이지에서 함께 확인하실 수 있습니다.

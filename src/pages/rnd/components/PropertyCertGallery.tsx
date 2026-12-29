@@ -57,7 +57,7 @@ export default function PropertyCertGallery({
             </div>
             <div className="mt-3">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-[13px] font-semibold text-foreground-950 leading-snug break-keep">{cert.name}</p>
+                <p className="text-[14px] md:text-[15px] font-bold text-foreground-950 leading-snug break-keep">{cert.name}</p>
                 <span className="shrink-0 w-6 h-6 flex items-center justify-center rounded-md bg-secondary-100 text-secondary-900 opacity-0 group-hover:opacity-100 transition-opacity">
                   <i className="ri-zoom-in-line text-[13px]" />
                 </span>

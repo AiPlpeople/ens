@@ -22,7 +22,7 @@ export default function PublicBid() {
                     <i className={p.icon} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[14px] font-medium text-foreground-950">{p.title}</p>
+                    <p className="text-base md:text-lg font-bold text-foreground-950">{p.title}</p>
                     <p className="mt-1 text-[12px] md:text-[13px] text-foreground-600 leading-relaxed break-keep">{p.desc}</p>
                   </div>
                 </li>

@@ -84,7 +84,7 @@ export default function BusinessConstruction() {
                       <span className="w-11 h-11 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-xl">
                         <i className={l.icon} />
                       </span>
-                      <h3 className="mt-4 font-heading text-[17px] font-bold text-foreground-950">{l.title}</h3>
+                      <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950">{l.title}</h3>
                       <p className="mt-2 text-[13px] text-foreground-600 leading-relaxed break-keep">{l.desc}</p>
                       {certificate && (
                         <dl className="mt-4 pt-4 border-t border-background-300 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[13px]">
@@ -123,7 +123,7 @@ export default function BusinessConstruction() {
               {scopes.map((s) => (
                 <li key={s.no} className="reveal bg-background-50 border border-background-200 rounded-lg p-5">
                   <span className="font-display text-[13px] text-accent-600">{s.no}</span>
-                  <h3 className="mt-2 font-heading text-[16px] font-bold text-foreground-950">{s.title}</h3>
+                  <h3 className="mt-2 font-heading text-base md:text-lg font-bold text-foreground-950">{s.title}</h3>
                   <p className="mt-2 text-[12.5px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
                 </li>
               ))}

@@ -122,7 +122,7 @@ export default function Certifications() {
                 </span>
               </div>
               <div className="px-3 py-3 border-t border-background-200">
-                <p className="text-[12px] font-medium text-foreground-900 leading-snug break-keep">{c.name}</p>
+                <p className="text-[14px] sm:text-base md:text-lg font-bold text-foreground-900 leading-snug break-keep">{c.name}</p>
                 <p className="mt-1 text-[10px] text-foreground-500 leading-snug break-all">{c.no}</p>
               </div>
             </button>
@@ -136,7 +136,7 @@ export default function Certifications() {
               <div key={`${c.name}-${c.detail}`} className="flex items-start gap-2.5 bg-background-100 border border-background-200 rounded-lg px-4 py-3">
                 <span className="w-4 h-4 mt-0.5 flex items-center justify-center text-accent-600 shrink-0"><i className="ri-checkbox-circle-fill" /></span>
                 <div className="min-w-0">
-                  <p className="text-[12px] font-medium text-foreground-900 leading-snug break-keep">{c.name}</p>
+                  <p className="text-base md:text-lg font-bold text-foreground-900 leading-snug break-keep">{c.name}</p>
                   <p className="text-[10px] text-foreground-500 mt-0.5 break-keep">{c.detail}</p>
                 </div>
               </div>

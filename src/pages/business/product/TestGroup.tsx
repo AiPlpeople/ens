@@ -11,7 +11,7 @@ export function TestCards({ reports = [], photos = [], large }: { reports?: Prod
             <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className={large ? `absolute inset-0 h-full w-full ${photo ? 'object-cover' : 'object-contain p-3'}` : photo ? 'h-full w-full object-cover' : 'h-full w-full object-contain p-2'} />
           </a>
           <figcaption className="flex-1 border-t border-background-200 bg-background-100 px-3 py-2.5">
-            <span className="block text-[13px] md:text-sm font-semibold text-foreground-950 break-keep">{image.caption}</span>
+            <span className="block text-base md:text-lg font-bold text-foreground-950 break-keep">{image.caption}</span>
             {image.points && (
               <ul className="mt-1 space-y-0.5">
                 {image.points.map((text) => (

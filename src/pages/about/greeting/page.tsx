@@ -30,7 +30,7 @@ export default function AboutGreeting() {
                 />
               </div>
               <div className="mt-4 bg-background-100 border border-background-200 rounded-lg px-5 py-5">
-                <p className="font-heading text-[15px] font-bold text-foreground-950">{ceoGreeting.signatureName}</p>
+                <p className="font-heading text-base md:text-lg font-bold text-foreground-950">{ceoGreeting.signatureName}</p>
                 <p className="mt-1 text-[12px] text-foreground-600">{ceoGreeting.signatureCompany}</p>
                 <div className="mt-4 pt-4 border-t border-background-200 space-y-1.5">
                   <p className="text-[12px] text-foreground-600 flex items-center gap-1.5">
@@ -81,7 +81,7 @@ export default function AboutGreeting() {
                       <span className="w-9 h-9 flex items-center justify-center rounded-md bg-accent-100 text-accent-700 text-lg">
                         <i className={v.icon} />
                       </span>
-                      <p className="mt-3 text-[13px] font-medium text-foreground-900">{v.title}</p>
+                      <p className="mt-3 text-base md:text-lg font-bold text-foreground-900">{v.title}</p>
                       <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{v.desc}</p>
                     </div>
                   ))}
@@ -102,7 +102,7 @@ export default function AboutGreeting() {
                     {n.value}
                     <span className="ml-1 text-sm md:text-base text-accent-600 font-bold">{n.unit}</span>
                   </p>
-                  <p className="mt-3 text-[13px] font-medium text-foreground-900">{n.label}</p>
+                  <p className="mt-3 text-base md:text-lg font-bold text-foreground-900">{n.label}</p>
                   <p className="mt-1 text-[11px] text-foreground-500 break-keep">{n.desc}</p>
                 </div>
               ))}

@@ -28,7 +28,7 @@ export default function History() {
             </div>
 
             <div className="mt-6 bg-accent-50 border border-accent-100 rounded-lg px-5 py-4">
-              <p className="text-[12px] font-medium text-foreground-950">2026년 주요 성과</p>
+              <p className="text-base md:text-lg font-bold text-foreground-950">2026년 주요 성과</p>
               <p className="mt-1.5 text-[12px] text-foreground-700 leading-relaxed break-keep">
                 ISO 45001 안전보건경영 인증, ESG 평가등급, 가족친화기업 인증까지
                 경영 전반의 기준을 함께 갖추었습니다.

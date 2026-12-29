@@ -45,7 +45,7 @@ export default function TechShowcase() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-3">
                           <span
-                            className={`font-heading text-[15px] md:text-[17px] font-semibold tracking-[-0.015em] transition-colors ${
+                            className={`font-heading text-base md:text-lg font-semibold tracking-[-0.015em] transition-colors ${
                               isActive ? 'text-foreground-950' : 'text-foreground-600 group-hover:text-foreground-900'
                             }`}
                           >

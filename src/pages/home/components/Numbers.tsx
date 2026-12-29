@@ -68,7 +68,7 @@ export default function Numbers() {
                   {n.value}
                   <span className="ml-1 text-sm md:text-base text-accent-600 font-bold">{n.unit}</span>
                 </p>
-                <p className="mt-3 text-[13px] font-medium text-foreground-900">{n.label}</p>
+                <p className="mt-3 text-base md:text-lg font-bold text-foreground-900">{n.label}</p>
                 <p className="mt-1 text-[11px] text-foreground-500">{n.desc}</p>
               </div>
             ))}
@@ -82,7 +82,7 @@ export default function Numbers() {
                 <i className="ri-building-4-line" />
               </span>
               <div className="min-w-0">
-                <p className="text-[13px] font-medium text-foreground-900">{f.name}</p>
+                <p className="text-base md:text-lg font-bold text-foreground-900">{f.name}</p>
                 <p className="mt-0.5 text-[11px] text-foreground-500">{f.place} · {f.detail}</p>
               </div>
             </div>

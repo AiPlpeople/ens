@@ -33,7 +33,7 @@ export default function BusinessCards({ compact = false }: BusinessCardsProps) {
             </span>
           </div>
           <div className="flex flex-col flex-1 p-5">
-            <h3 className="font-heading text-base md:text-[17px] font-bold text-foreground-950">{c.name}</h3>
+            <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">{c.name}</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-foreground-600 break-keep line-clamp-3">{c.summary}</p>
             <div className="mt-auto pt-4 flex items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5 min-w-0">

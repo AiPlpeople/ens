@@ -47,7 +47,7 @@ export default function AboutLocation() {
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="font-heading text-[15px] font-bold text-foreground-950">{o.name}</h3>
+                  <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">{o.name}</h3>
                   <p className="mt-2 text-[12px] text-foreground-600 leading-relaxed break-keep">{o.desc}</p>
                   <dl className="mt-3.5 pt-3.5 border-t border-background-200 space-y-1.5">
                     <div className="flex items-start gap-1.5">
@@ -108,7 +108,7 @@ export default function AboutLocation() {
                     <span className="w-8 h-8 flex items-center justify-center rounded-md bg-accent-100 text-accent-700 text-base">
                       <i className={d.icon} />
                     </span>
-                    <p className="mt-2.5 text-[12px] font-medium text-foreground-900">{d.title}</p>
+                    <p className="mt-2.5 text-base md:text-lg font-bold text-foreground-900">{d.title}</p>
                     <p className="mt-1 text-[11px] text-foreground-600 leading-relaxed break-keep">{d.desc}</p>
                   </div>
                 ))}
@@ -117,7 +117,7 @@ export default function AboutLocation() {
 
             <div className="reveal lg:col-span-5">
               <div className="bg-background-50 border border-background-200 rounded-lg p-6 md:p-7 h-full">
-                <h3 className="font-heading text-base font-bold text-foreground-950">사업장 정보</h3>
+                <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">사업장 정보</h3>
                 <dl className="mt-4 space-y-3">
                   <div>
                     <dt className="text-[11px] text-foreground-500">상호</dt>
@@ -136,7 +136,7 @@ export default function AboutLocation() {
                         <i className="ri-map-pin-line" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[12px] font-semibold text-foreground-900">
+                        <p className="text-base md:text-lg font-bold text-foreground-900">
                           {st.name} <span className="ml-1 font-normal text-foreground-600">{st.tel}</span>
                         </p>
                         <p className="mt-0.5 text-[12px] text-foreground-700 leading-snug break-keep">{st.address}</p>

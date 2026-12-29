@@ -32,7 +32,7 @@ export default function PrVideo() {
                 allowFullScreen
                 className="block w-full aspect-video bg-foreground-950"
               />
-              <figcaption className="px-5 py-4 text-center text-[15px] md:text-[16px] font-medium text-foreground-900 break-keep">
+              <figcaption className="px-5 py-4 text-center text-base md:text-lg font-bold text-foreground-900 break-keep">
                 {v.title}
               </figcaption>
             </figure>

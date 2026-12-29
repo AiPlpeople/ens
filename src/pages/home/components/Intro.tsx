@@ -75,7 +75,7 @@ export default function Intro() {
                       </span>
                       <span className="font-heading text-[13px] md:text-[13.5px] text-accent-600">{n.unit}</span>
                     </p>
-                    <p className="mt-2 flex items-center gap-1 text-[14px] md:text-[14.5px] font-medium text-foreground-900 group-hover:text-accent-700 transition-colors">
+                    <p className="mt-2 flex items-center gap-1 text-base md:text-lg font-bold text-foreground-900 group-hover:text-accent-700 transition-colors">
                       {n.label}
                       {n.href && (
                         <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">

@@ -40,7 +40,7 @@ export default function EsgPolicy() {
                 <span className="w-11 h-11 rounded-md bg-accent-50 border border-accent-100 text-accent-600 flex items-center justify-center text-xl">
                   <i className={g.icon} />
                 </span>
-                <h3 className="mt-4 font-heading text-base font-bold text-foreground-950">{g.title}</h3>
+                <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950">{g.title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-foreground-600 break-keep">{g.desc}</p>
               </article>
             ))}

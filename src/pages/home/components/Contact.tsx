@@ -94,7 +94,7 @@ export default function Contact({ variant = 'sales' }: ContactProps) {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
           <div className="reveal lg:col-span-2 flex flex-col gap-4">
             <div className="bg-background-50 border border-background-200 rounded-lg p-6">
-              <h3 className="font-heading text-base font-bold text-foreground-950 mb-4">{office.title}</h3>
+              <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950 mb-4">{office.title}</h3>
               <ul className="space-y-3.5">
                 {office.info.map((c) => (
                   <li key={c.label} className="flex items-start gap-3">
