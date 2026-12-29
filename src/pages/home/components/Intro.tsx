@@ -21,7 +21,7 @@ export default function Intro() {
               <br className="hidden md:block" /> 전력설비 제조기업
             </>
           }
-          desc="설계·제조·시공부터 안전관리까지, 현장에 전기가 안정적으로 전달되도록 책임집니다."
+          desc={['설계·제조·시공부터 안전관리까지,', '현장에 전기가 안정적으로 전달되도록 책임집니다.']}
           link={{ label: '회사소개', to: '/about' }}
         />
 

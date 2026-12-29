@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { benefits } from '@/mocks/pages';
+import TitleRow from '@/components/feature/TitleRow';
 
 const hiringSteps = [
   { no: '01', title: '서류 접수', desc: '직무 기술서 중심으로 경력과 수행 프로젝트를 확인합니다.' },
@@ -26,16 +27,13 @@ export default function AboutBenefits() {
     >
       <section className="bg-background-50 py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
-            <div>
-              <p className="font-label text-accent-600 text-sm mb-3">Welfare</p>
-              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
-                제도와 환경
-              </h2>
-            </div>
-            <p className="text-[13px] md:text-sm text-foreground-600 max-w-md leading-relaxed break-keep">
-              제조 현장과 사무직의 근무 형태가 다르기 때문에, 제도는 직군별로 적용 기준을 나눠 운영합니다.
-            </p>
+          <div className="reveal mb-9 md:mb-12">
+            <p className="font-label text-accent-600 text-sm mb-3">Welfare</p>
+            <TitleRow
+              title="제도와 환경"
+              titleClass="text-2xl md:text-[34px] leading-snug text-brand"
+              desc={['제조 현장과 사무직의 근무 형태가 다르기 때문에,', '제도는 직군별로 적용 기준을 나눠 운영합니다.']}
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

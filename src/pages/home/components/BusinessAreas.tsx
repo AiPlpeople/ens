@@ -14,7 +14,7 @@ export default function BusinessAreas() {
           index="02"
           eyebrow="PRODUCTS & SOLUTIONS"
           title="산업을 움직이는 전력설비"
-          desc="공장, 철도, 데이터센터, 공공시설부터 신재생에너지까지 다양한 산업 현장에 전기를 안정적으로 공급하고 정확하게 제어하는 설비를 만듭니다."
+          desc={['공장, 철도, 데이터센터, 공공시설부터 신재생에너지까지 다양한 산업 현장에', '전기를 안정적으로 공급하고 정확하게 제어하는 설비를 만듭니다.']}
           link={{ label: '전체 사업분야', to: '/business' }}
         />
 

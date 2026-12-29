@@ -3,6 +3,7 @@ import SubPageLayout from '@/components/feature/SubPageLayout';
 import { labEquipments } from '@/mocks/pages';
 import { rndStats } from '@/mocks/home';
 import { localPhoto } from '@/utils/photos';
+import TitleRow from '@/components/feature/TitleRow';
 
 export default function RndLab() {
   return (
@@ -74,16 +75,13 @@ export default function RndLab() {
 
       <section className="bg-background-100 py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="font-label text-accent-600 text-sm mb-3">Facility</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
-                연구 · 시험 설비
-              </h2>
-            </div>
-            <p className="text-[13px] text-foreground-600 max-w-md leading-relaxed break-keep">
-              사내 시험 설비로 절연·내전압·온도상승 시험을 상시 수행합니다. 외부 공인 시험은 KERI 등 기관과 함께 진행합니다.
-            </p>
+          <div className="reveal mb-8">
+            <p className="font-label text-accent-600 text-sm mb-3">Facility</p>
+            <TitleRow
+              title="연구 · 시험 설비"
+              titleClass="text-2xl md:text-[30px] leading-snug text-brand"
+              desc={['사내 시험 설비로 절연·내전압·온도상승 시험을 상시 수행합니다.', '외부 공인 시험은 KERI 등 기관과 함께 진행합니다.']}
+            />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {labEquipments.map((e) => (

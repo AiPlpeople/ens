@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import TitleRow from '@/components/feature/TitleRow';
 
 type SectionHeadProps = {
   index: string;
   eyebrow: string;
   title: ReactNode;
-  desc?: string;
+  desc?: string[];
   link?: { label: string; to: string };
 };
 
@@ -33,15 +34,12 @@ export default function SectionHead({ index, eyebrow, title, desc, link }: Secti
         )}
       </div>
 
-      <div className="mt-6 md:mt-8 grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-6 lg:gap-12 items-end">
-        <h2 className="lg:col-span-7 font-heading text-[24px] leading-[1.36] md:text-[34px] md:leading-[1.32] font-bold tracking-[-0.025em] text-brand break-keep">
-          {title}
-        </h2>
-        {desc && (
-          <p className="lg:col-span-5 text-[14.5px] md:text-[15px] leading-[1.95] text-foreground-600 break-keep">
-            {desc}
-          </p>
-        )}
+      <div className="mt-6 md:mt-8">
+        <TitleRow
+          title={title}
+          titleClass="text-[24px] leading-[1.36] md:text-[34px] md:leading-[1.32] tracking-[-0.025em] text-brand"
+          desc={desc}
+        />
       </div>
     </div>
   );

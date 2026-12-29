@@ -1,4 +1,5 @@
 import { applications } from '@/mocks/home';
+import TitleRow from '@/components/feature/TitleRow';
 
 export default function Applications() {
   return (
@@ -6,16 +7,11 @@ export default function Applications() {
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         <div className="reveal mb-9 md:mb-12">
           <p className="font-label text-accent-600 text-sm mb-3">Applications</p>
-          <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-[21px]">
-            <h2 className="shrink-0 font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
-              적용 분야
-            </h2>
-            <p className="md:relative md:top-[3px] text-sm text-foreground-700 leading-[21px] break-keep">
-              같은 제품도 설치 환경에 따라 구성이 달라집니다.
-              <br />
-              현장 조건에 맞춰 설계합니다.
-            </p>
-          </div>
+          <TitleRow
+            title="적용 분야"
+            titleClass="text-2xl md:text-4xl leading-snug text-brand"
+            desc={['같은 제품도 설치 환경에 따라 구성이 달라집니다.', '현장 조건에 맞춰 설계합니다.']}
+          />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

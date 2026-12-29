@@ -2,6 +2,7 @@ import SubPageLayout from '@/components/feature/SubPageLayout';
 import { offices, directions } from '@/mocks/pages';
 import { localPhoto } from '@/utils/photos';
 import { officeInfo, sites } from '@/mocks/home';
+import TitleRow from '@/components/feature/TitleRow';
 
 export default function AboutLocation() {
   return (
@@ -20,16 +21,13 @@ export default function AboutLocation() {
     >
       <section className="bg-background-50 py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 md:mb-12">
-            <div>
-              <p className="font-label text-accent-600 text-sm mb-3">Our Sites</p>
-              <h2 className="font-heading text-2xl md:text-[34px] font-bold leading-snug text-brand">
-                영업은 과천, 생산과 연구는 안산
-              </h2>
-            </div>
-            <p className="text-[13px] md:text-sm text-foreground-600 max-w-md leading-relaxed break-keep">
-              과천사무소가 영업·견적을 맡고, 안산 본사·공장과 연구소가 가까이 있어 설계 변경과 품질 확인이 빠르게 이루어집니다.
-            </p>
+          <div className="reveal mb-9 md:mb-12">
+            <p className="font-label text-accent-600 text-sm mb-3">Our Sites</p>
+            <TitleRow
+              title="영업은 과천, 생산과 연구는 안산"
+              titleClass="text-2xl md:text-[34px] leading-snug text-brand"
+              desc={['과천사무소가 영업·견적을 맡고, 안산 본사·공장과 연구소가 가까이 있어', '설계 변경과 품질 확인이 빠르게 이루어집니다.']}
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">

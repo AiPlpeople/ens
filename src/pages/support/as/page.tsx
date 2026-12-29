@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { asSteps } from '@/mocks/pages';
 import { supportItems } from '@/mocks/home';
+import TitleRow from '@/components/feature/TitleRow';
 
 export default function SupportAs() {
   return (
@@ -44,15 +45,11 @@ export default function SupportAs() {
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="reveal mb-7">
             <p className="font-label text-accent-600 text-sm mb-3">Process</p>
-            <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-[21px]">
-              <h2 className="shrink-0 font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
-                대응 절차
-              </h2>
-              <p className="md:relative md:top-[3px] text-sm text-foreground-700 leading-[21px] break-keep">
-                모니터링 연계 설비는 원격 확인을 먼저 진행해
-                <br className="hidden md:block" /> 방문 없이 해결되는 경우도 있습니다.
-              </p>
-            </div>
+            <TitleRow
+              title="대응 절차"
+              titleClass="text-2xl md:text-[30px] leading-snug text-brand"
+              desc={['모니터링 연계 설비는 원격 확인을 먼저 진행해', '방문 없이 해결되는 경우도 있습니다.']}
+            />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {asSteps.map((s) => (

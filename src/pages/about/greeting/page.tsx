@@ -1,6 +1,7 @@
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { ceoGreeting, coreValues } from '@/mocks/pages';
 import { numbers } from '@/mocks/home';
+import TitleRow from '@/components/feature/TitleRow';
 
 export default function AboutGreeting() {
   return (
@@ -91,9 +92,13 @@ export default function AboutGreeting() {
           </div>
 
           <div className="reveal mt-14 md:mt-16 border-t border-background-200 pt-10">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-              <h3 className="font-heading text-xl md:text-2xl font-bold text-foreground-950">숫자로 보는 이엔에스</h3>
-              <p className="text-xs md:text-[13px] text-foreground-500">현장에서 쌓인 결과만 정리했습니다.</p>
+            <div className="mb-6">
+              <TitleRow
+                as="h3"
+                title="숫자로 보는 이엔에스"
+                titleClass="text-xl md:text-2xl text-foreground-950"
+                desc={['현장에서 쌓인 결과만 정리했습니다.']}
+              />
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {numbers.map((n) => (
