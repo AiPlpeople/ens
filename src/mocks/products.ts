@@ -5,6 +5,8 @@ import type { SizeSpec } from '@/components/diagrams/SizeDiagram';
 export type ProductTable = { caption?: string; head?: string[]; rows: string[][] };
 export type ProductImage = { src: string; alt: string; caption?: string; points?: string[] };
 export type ProductFeature = { icon: string; text: string; wide?: boolean };
+/** 한 시험의 성적서와 현장 사진 묶음. photos는 세로 칸 단위이며, 한 칸에 두 장이면 위아래로 쌓습니다. */
+export type ProductTest = { title: string; items: string[]; reports: ProductImage[]; photos: ProductImage[][] };
 export type ProductSection = {
   title: string;
   paragraphs?: string[];
@@ -15,6 +17,7 @@ export type ProductSection = {
   tables?: ProductTable[];
   /** 직접 그린 구성도 */
   diagrams?: DiagramName[];
+  tests?: ProductTest[];
   images?: ProductImage[];
   /** 인증서처럼 원본이 작은 이미지는 개수와 상관없이 4칸 크기로 작게 보여 줍니다. */
   smallImages?: boolean;
@@ -147,23 +150,29 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
-        smallImages: true,
-        bullets: [
-          '국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료',
-          '국제표준 IEC 62271-200 Internal arc test 기준 내아크 시험 완료',
-          '국립전파연구원 2022-7호에 준하는 내진시험 완료',
-        ],
-        images: [
-          img('25-8kv-report-type', '25.8kV 폐쇄배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2011', '발행 2021-12-17']),
-          img('25-8kv-report-arc', '25.8kV 폐쇄배전반 내아크 시험 성적서', '내아크 시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2011 Internal arc test', '발행 2021-12-22']),
-          img('25-8kv-report-seismic', '25.8kV 폐쇄배전반 내진시험 성적서', '내진시험 성적서', ['한국산업기술시험원(KTL)']),
-        ],
-        gallery: [
-          img('25-8kv-arc-test-1', '25.8kV 폐쇄배전반 내아크 시험 현장', '내아크 시험'),
-          img('25-8kv-arc-test-2', '25.8kV 폐쇄배전반 내아크 시험 준비', '내아크 시험'),
-          img('25-8kv-seismic-1', '25.8kV 폐쇄배전반 내진시험 현장', '내진시험'),
-          img('25-8kv-seismic-2', '25.8kV 폐쇄배전반 내진시험 진동대', '내진시험 진동대'),
-          img('25-8kv-seismic-3', '25.8kV 폐쇄배전반 내진시험 진동대 측면', '내진시험 진동대'),
+        tests: [
+          {
+            title: '형식시험 · 내아크 시험',
+            items: ['국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료', '국제표준 IEC 62271-200 Internal arc test 기준 내아크 시험 완료'],
+            reports: [
+              img('25-8kv-report-type', '25.8kV 폐쇄배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2011', '발행 2021-12-17']),
+              img('25-8kv-report-arc', '25.8kV 폐쇄배전반 내아크 시험 성적서', '내아크 시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2011 Internal arc test', '발행 2021-12-22']),
+            ],
+            photos: [
+              [img('25-8kv-arc-test-1', '25.8kV 폐쇄배전반 내아크 시험 현장', '내아크 시험'), img('25-8kv-arc-test-2', '25.8kV 폐쇄배전반 내아크 시험 준비', '내아크 시험')],
+            ],
+          },
+          {
+            title: '내진시험',
+            items: ['국립전파연구원 2022-7호에 준하는 내진시험 완료'],
+            reports: [
+              img('25-8kv-report-seismic', '25.8kV 폐쇄배전반 내진시험 성적서', '내진시험 성적서', ['한국산업기술시험원(KTL)']),
+            ],
+            photos: [
+              [img('25-8kv-seismic-1', '25.8kV 폐쇄배전반 내진시험 현장', '내진시험')],
+              [img('25-8kv-seismic-2', '25.8kV 폐쇄배전반 내진시험 진동대', '내진시험 진동대'), img('25-8kv-seismic-3', '25.8kV 폐쇄배전반 내진시험 진동대 측면', '내진시험 진동대')],
+            ],
+          },
         ],
       },
     ],
@@ -215,21 +224,28 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
-        smallImages: true,
-        bullets: [
-          '국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료',
-          '국제표준 IEC 62271-200 Internal arc test 기준 내아크 시험 완료',
-          '국립전파연구원 2022-7호에 준하는 내진시험 완료',
-        ],
-        images: [
-          img('7-2kv-report-type', '7.2kV 폐쇄배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2021', '발행 2022-11-11']),
-          img('7-2kv-report-arc', '7.2kV 폐쇄배전반 내아크 시험 성적서', '내아크 시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2021 Internal arc test', '발행 2022-07-19']),
-          img('7-2kv-report-seismic', '7.2kV 폐쇄배전반 내진시험 성적서', '내진시험 성적서', ['한국에스지에스(주) 동탄시험소', '발행 2022-11-11']),
-        ],
-        gallery: [
-          img('7-2kv-arc-test-1', '7.2kV 폐쇄배전반 내아크 시험 현장', '내아크 시험'),
-          img('7-2kv-arc-test-2', '7.2kV 폐쇄배전반 내아크 시험 설비', '내아크 시험'),
-          img('7-2kv-seismic-1', '7.2kV 폐쇄배전반 내진시험 현장', '내진시험'),
+        tests: [
+          {
+            title: '형식시험 · 내아크 시험',
+            items: ['국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료', '국제표준 IEC 62271-200 Internal arc test 기준 내아크 시험 완료'],
+            reports: [
+              img('7-2kv-report-type', '7.2kV 폐쇄배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2021', '발행 2022-11-11']),
+              img('7-2kv-report-arc', '7.2kV 폐쇄배전반 내아크 시험 성적서', '내아크 시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2021 Internal arc test', '발행 2022-07-19']),
+            ],
+            photos: [
+              [img('7-2kv-arc-test-1', '7.2kV 폐쇄배전반 내아크 시험 현장', '내아크 시험'), img('7-2kv-arc-test-2', '7.2kV 폐쇄배전반 내아크 시험 설비', '내아크 시험')],
+            ],
+          },
+          {
+            title: '내진시험',
+            items: ['국립전파연구원 2022-7호에 준하는 내진시험 완료'],
+            reports: [
+              img('7-2kv-report-seismic', '7.2kV 폐쇄배전반 내진시험 성적서', '내진시험 성적서', ['한국에스지에스(주) 동탄시험소', '발행 2022-11-11']),
+            ],
+            photos: [
+              [img('7-2kv-seismic-1', '7.2kV 폐쇄배전반 내진시험 현장', '내진시험')],
+            ],
+          },
         ],
       },
     ],
@@ -280,19 +296,28 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
-        smallImages: true,
-        bullets: [
-          '국제표준 IEC 61439-2 : 2020 기준 적용 설계 및 형식시험 완료',
-          '국립전파연구원 2022-7호에 준하는 내진시험 완료',
-        ],
-        images: [
-          img('480v-report-type', '480V 저압배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 61439-2:2020', '발행 2023-03-08']),
-          img('480v-report-seismic', '480V 저압배전반 내진시험 성적서', '내진시험 성적서', ['한국에스지에스(주) 동탄시험소', '발행 2023-02-21']),
-        ],
-        gallery: [
-          img('480v-type-test-1', '480V 저압배전반 형식시험 현장', '형식시험'),
-          img('480v-type-test-2', '480V 저압배전반 내부 차단기', '형식시험 (내부)'),
-          img('480v-seismic-1', '480V 저압배전반 내진시험 현장', '내진시험'),
+        tests: [
+          {
+            title: '형식시험',
+            items: ['국제표준 IEC 61439-2 : 2020 기준 적용 설계 및 형식시험 완료'],
+            reports: [
+              img('480v-report-type', '480V 저압배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 61439-2:2020', '발행 2023-03-08']),
+            ],
+            photos: [
+              [img('480v-type-test-1', '480V 저압배전반 형식시험 현장', '형식시험')],
+              [img('480v-type-test-2', '480V 저압배전반 내부 차단기', '형식시험 (내부)')],
+            ],
+          },
+          {
+            title: '내진시험',
+            items: ['국립전파연구원 2022-7호에 준하는 내진시험 완료'],
+            reports: [
+              img('480v-report-seismic', '480V 저압배전반 내진시험 성적서', '내진시험 성적서', ['한국에스지에스(주) 동탄시험소', '발행 2023-02-21']),
+            ],
+            photos: [
+              [img('480v-seismic-1', '480V 저압배전반 내진시험 현장', '내진시험')],
+            ],
+          },
         ],
       },
     ],

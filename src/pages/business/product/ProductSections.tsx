@@ -2,6 +2,7 @@ import ProductDiagram from '@/components/diagrams/ProductDiagram';
 import SizeDiagram from '@/components/diagrams/SizeDiagram';
 import FeatureCard from './FeatureCard';
 import ProductIntro from './ProductIntro';
+import TestGroup from './TestGroup';
 import type { ProductContent, ProductImage, ProductIntroContent, ProductSection, ProductTable } from '@/mocks/products';
 
 /** 짧은 항목이 여러 개면 번호 카드로, 문장이면 글머리표로 보여 줍니다. */
@@ -154,6 +155,11 @@ export default function ProductSections({ badge, intro, sections }: { badge?: Pr
               </div>
             )}
             {section.diagrams?.map((name) => <ProductDiagram key={name} name={name} />)}
+            {section.tests && (
+              <div className="space-y-5 md:space-y-6">
+                {section.tests.map((test) => <TestGroup key={test.title} {...test} />)}
+              </div>
+            )}
             {section.images && <Images images={section.images} small={section.smallImages} />}
             {section.gallery && <Gallery images={section.gallery} small={section.smallImages} />}
             {section.sizes && (
