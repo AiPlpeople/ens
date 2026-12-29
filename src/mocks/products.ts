@@ -1278,7 +1278,7 @@ export const productContents: Record<string, ProductContent> = {
             ],
           },
         ],
-        images: [img('wireless-temperature-1', '터치패널 외형과 치수', '터치패널 외형')],
+        diagrams: ['touch-panel-size'],
       },
       {
         title: 'Network · 관제 시스템 구성도',

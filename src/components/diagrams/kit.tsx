@@ -56,6 +56,19 @@ export function Line({ d, color = C.brand, dash, start, end, width = 2.5 }: Line
   );
 }
 
+/** 도면 치수선. at은 가로 치수면 y, 세로 치수면 x입니다. */
+export function DimLine({ from, to, at, vertical, text, shift = 0 }: { from: number; to: number; at: number; vertical?: boolean; text: string; shift?: number }) {
+  const mid = (from + to) / 2;
+  const tick = (p: number) => (vertical ? `M${at - 5} ${p + 5}L${at + 5} ${p - 5}` : `M${p - 5} ${at + 5}L${p + 5} ${at - 5}`);
+  return (
+    <g>
+      <path d={vertical ? `M${at} ${from}V${to}` : `M${from} ${at}H${to}`} stroke={C.line} strokeWidth={1.4} fill="none" />
+      <path d={tick(from) + tick(to)} stroke={C.dark} strokeWidth={1.8} />
+      <T x={vertical ? at + shift : mid + shift} y={vertical ? mid + 7 : at - 8} size={19} fill={C.sub}>{text}</T>
+    </g>
+  );
+}
+
 export function Zone({ x, y, w, h, title, dash }: { x: number; y: number; w: number; h: number; title?: string; dash?: boolean }) {
   return (
     <g>

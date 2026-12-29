@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { C } from './colors';
-import { Canvas, T } from './kit';
+import { Canvas, DimLine, T } from './kit';
 
 /** 도면 좌표(mm, 컨테이너 바깥 왼쪽 위가 0)를 화면 좌표로 바꿉니다. */
 const K = 0.2;
@@ -10,18 +10,9 @@ const Y = (mm: number) => 175 + mm * K;
 const thin = { stroke: C.line, strokeWidth: 1.4, fill: 'none' };
 const solid = { stroke: C.dark, strokeWidth: 2.2 };
 
-/** 치수선. at은 가로 치수면 y, 세로 치수면 x의 화면 좌표입니다. */
-function Dim({ from, to, at, vertical, text, shift = 0 }: { from: number; to: number; at: number; vertical?: boolean; text: string; shift?: number }) {
-  const [a, b] = vertical ? [Y(from), Y(to)] : [X(from), X(to)];
-  const mid = (a + b) / 2;
-  const tick = (p: number) => (vertical ? `M${at - 5} ${p + 5}L${at + 5} ${p - 5}` : `M${p - 5} ${at + 5}L${p + 5} ${at - 5}`);
-  return (
-    <g>
-      <path d={vertical ? `M${at} ${a}V${b}` : `M${a} ${at}H${b}`} {...thin} />
-      <path d={tick(a) + tick(b)} stroke={C.dark} strokeWidth={1.8} />
-      <T x={vertical ? at + shift : mid + shift} y={vertical ? mid + 7 : at - 8} size={19} fill={C.sub}>{text}</T>
-    </g>
-  );
+/** 도면 좌표(mm)로 적는 치수선. at은 화면 좌표입니다. */
+function Dim({ from, to, vertical, ...rest }: { from: number; to: number; at: number; vertical?: boolean; text: string; shift?: number }) {
+  return <DimLine from={vertical ? Y(from) : X(from)} to={vertical ? Y(to) : X(to)} vertical={vertical} {...rest} />;
 }
 
 function Unit({ x, y, w, h, stroke = C.dark, fill = '#fff', dash, children }: { x: number; y: number; w: number; h: number; stroke?: string; fill?: string; dash?: boolean; children?: ReactNode }) {
