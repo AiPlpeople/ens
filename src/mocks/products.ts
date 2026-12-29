@@ -41,8 +41,6 @@ export type ProductIntroContent = {
 export type ProductContent = {
   /** 첫 화면 소개 문구 */
   lead: string;
-  /** 있으면 맨 위에 지정 마크를 보여 줍니다. */
-  badge?: { image: ProductImage; title: string; desc: string };
   /** 있으면 '개요'를 사진과 핵심 사양이 있는 화면으로 보여 줍니다. */
   intro?: ProductIntroContent;
   sections: ProductSection[];
@@ -61,11 +59,6 @@ const same = (label: string, value: string, count: number) => [label, ...Array<s
 export const productContents: Record<string, ProductContent> = {
   'switchgear/smart-safety': {
     lead: '배전반의 문과 내부 상태를 원격에서 확인하고 제어하는 스마트 관리 시스템(Smart Safety DCMS Ver1.0)입니다.',
-    badge: {
-      image: img('innovation-mark', '조달청 혁신제품 마크'),
-      title: '조달청 혁신제품 지정',
-      desc: '스마트 안전 배전반 · 인증번호 제 2024-421호',
-    },
     sections: [
       {
         title: '개요',
