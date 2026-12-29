@@ -31,7 +31,7 @@ export default function BusinessAreas() {
                     className="group flex items-center gap-4 md:gap-5 py-3 md:py-3.5 cursor-pointer"
                   >
                     <span
-                      className={`font-display text-[10px] md:text-[11px] font-semibold tracking-[0.1em] shrink-0 transition-colors ${
+                      className={`font-display text-[12px] md:text-[13.5px] font-semibold tracking-[0.1em] shrink-0 transition-colors ${
                         isActive ? 'text-accent-600' : 'text-foreground-300'
                       }`}
                     >
@@ -47,17 +47,17 @@ export default function BusinessAreas() {
                         >
                           {c.name}
                         </span>
-                        <span className="inline-flex items-center rounded-full bg-secondary-100 px-2 py-0.5 text-[9px] md:text-[9.5px] font-medium text-secondary-900 whitespace-nowrap">
+                        <span className="inline-flex items-center rounded-full bg-secondary-100 px-2 py-0.5 text-[11px] md:text-[11.5px] font-medium text-secondary-900 whitespace-nowrap">
                           {c.tag}
                         </span>
                       </span>
-                      <span className="mt-1 block text-[10.5px] md:text-[11.5px] leading-[1.65] text-foreground-500 break-keep line-clamp-2 lg:line-clamp-1">
+                      <span className="mt-1 block text-[13px] md:text-[14px] leading-[1.65] text-foreground-500 break-keep line-clamp-2 lg:line-clamp-1">
                         {c.headline}
                       </span>
                     </span>
 
                     <span
-                      className={`w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full flex items-center justify-center text-[13px] transition-colors ${
+                      className={`w-7 h-7 md:w-8 md:h-8 shrink-0 rounded-full flex items-center justify-center text-[15px] transition-colors ${
                         isActive
                           ? 'bg-primary-600 text-background-50'
                           : 'border border-background-300 text-foreground-400'
@@ -90,16 +90,16 @@ export default function BusinessAreas() {
               ))}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-primary-950/85 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="font-tech text-[9.5px] uppercase tracking-[0.2em] text-accent-300">
+                <p className="font-tech text-[11.5px] uppercase tracking-[0.2em] text-accent-300">
                   {String(active + 1).padStart(2, '0')} · {current.tag}
                 </p>
                 <p className="mt-1.5 font-heading text-[17px] font-semibold text-background-50 break-keep">
                   {current.name}
                 </p>
-                <p className="mt-1.5 text-[11.5px] leading-[1.8] text-background-50/75 break-keep line-clamp-3">
+                <p className="mt-1.5 text-[14px] leading-[1.8] text-background-50/75 break-keep line-clamp-3">
                   {current.summary}
                 </p>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-background-50 group-hover:text-accent-300 whitespace-nowrap transition-colors">
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[14px] text-background-50 group-hover:text-accent-300 whitespace-nowrap transition-colors">
                   자세히 보기
                   <span className="w-3.5 h-3.5 flex items-center justify-center"><i className="ri-arrow-right-line" /></span>
                 </span>
@@ -110,7 +110,7 @@ export default function BusinessAreas() {
 
         <Link
           to="/business"
-          className="group mt-7 inline-flex items-center gap-2 rounded-md bg-primary-600 hover:bg-primary-700 px-5 py-3 text-[12px] font-medium text-background-50 whitespace-nowrap cursor-pointer transition-colors lg:hidden"
+          className="group mt-7 inline-flex items-center gap-2 rounded-md bg-primary-600 hover:bg-primary-700 px-5 py-3 text-[14px] font-medium text-background-50 whitespace-nowrap cursor-pointer transition-colors lg:hidden"
         >
           전체 사업분야 보기
           <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">

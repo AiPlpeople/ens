@@ -35,10 +35,10 @@ export default function Intro() {
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute left-3 right-3 bottom-3 rounded-md bg-background-50/95 backdrop-blur-sm px-4 py-2.5 flex items-center justify-between gap-3">
-                <span className="text-[9.5px] uppercase tracking-[0.18em] text-foreground-600">
+                <span className="text-[11.5px] uppercase tracking-[0.18em] text-foreground-600">
                   Ansan Plant · Assembly
                 </span>
-                <span className="text-[9.5px] tracking-[0.12em] text-accent-700">KR-ANSAN</span>
+                <span className="text-[11.5px] tracking-[0.12em] text-accent-700">KR-ANSAN</span>
               </div>
             </div>
           </div>
@@ -46,7 +46,7 @@ export default function Intro() {
           <div className="reveal lg:col-span-7 flex flex-col">
             <div className="space-y-4 md:space-y-5">
               {aboutParagraphs.map((p) => (
-                <p key={p} className="text-[13px] md:text-[13.5px] leading-[2] text-foreground-700 break-keep">
+                <p key={p} className="text-[15px] md:text-[15px] leading-[2] text-foreground-700 break-keep">
                   {p}
                 </p>
               ))}
@@ -57,7 +57,7 @@ export default function Intro() {
                 <Link
                   key={l.to}
                   to={l.to}
-                  className="group inline-flex items-center gap-1.5 text-[11.5px] md:text-[12px] text-foreground-600 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-[14px] md:text-[14px] text-foreground-600 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors"
                 >
                   <span className="w-3.5 h-px bg-accent-500 group-hover:w-5 transition-all" />
                   {l.label}
@@ -73,9 +73,9 @@ export default function Intro() {
                       <span className="font-display text-[34px] md:text-[44px] leading-none font-semibold tracking-[-0.02em] text-foreground-950">
                         {n.value}
                       </span>
-                      <span className="font-heading text-[10.5px] md:text-[11px] text-accent-600">{n.unit}</span>
+                      <span className="font-heading text-[13px] md:text-[13.5px] text-accent-600">{n.unit}</span>
                     </p>
-                    <p className="mt-2 flex items-center gap-1 text-[12px] md:text-[12.5px] font-medium text-foreground-900 group-hover:text-accent-700 transition-colors">
+                    <p className="mt-2 flex items-center gap-1 text-[14px] md:text-[14.5px] font-medium text-foreground-900 group-hover:text-accent-700 transition-colors">
                       {n.label}
                       {n.href && (
                         <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
@@ -83,7 +83,7 @@ export default function Intro() {
                         </span>
                       )}
                     </p>
-                    <p className="mt-0.5 text-[10.5px] md:text-[11px] leading-[1.7] text-foreground-500 break-keep">
+                    <p className="mt-0.5 text-[13px] md:text-[13.5px] leading-[1.7] text-foreground-500 break-keep">
                       {n.desc}
                     </p>
                   </>

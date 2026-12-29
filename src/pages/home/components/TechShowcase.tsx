@@ -36,7 +36,7 @@ export default function TechShowcase() {
                       className="group w-full text-left cursor-pointer py-4 md:py-5 flex items-start gap-4"
                     >
                       <span
-                        className={`font-display text-[10px] font-semibold leading-6 tracking-[0.12em] shrink-0 transition-colors ${
+                        className={`font-display text-[12px] font-semibold leading-6 tracking-[0.12em] shrink-0 transition-colors ${
                           isActive ? 'text-accent-600' : 'text-foreground-300'
                         }`}
                       >
@@ -59,7 +59,7 @@ export default function TechShowcase() {
                             <i className={isActive ? 'ri-arrow-right-up-line' : 'ri-arrow-right-line'} />
                           </span>
                         </span>
-                        <span className="mt-1 block font-tech text-[9px] uppercase tracking-[0.2em] text-foreground-400">
+                        <span className="mt-1 block font-tech text-[11px] uppercase tracking-[0.2em] text-foreground-400">
                           {p.eyebrow}
                         </span>
                         <span
@@ -67,10 +67,10 @@ export default function TechShowcase() {
                             isActive ? 'max-h-40 opacity-100 mt-2' : 'max-h-0 opacity-0 mt-0'
                           }`}
                         >
-                          <span className="block text-[11.5px] md:text-[12.5px] leading-[1.85] text-foreground-500 break-keep">
+                          <span className="block text-[14px] md:text-[14.5px] leading-[1.85] text-foreground-500 break-keep">
                             {p.desc}
                           </span>
-                          <span className="mt-1.5 block text-[10.5px] md:text-[11px] leading-[1.7] text-foreground-600 break-keep">
+                          <span className="mt-1.5 block text-[13px] md:text-[13.5px] leading-[1.7] text-foreground-600 break-keep">
                             <span className="font-semibold text-foreground-700">핵심 가치:</span> {p.coreValue}
                           </span>
                         </span>
@@ -83,7 +83,7 @@ export default function TechShowcase() {
 
             <Link
               to={current.href}
-              className="group mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-md border border-foreground-300 hover:border-accent-500 hover:text-accent-700 text-[12px] text-foreground-800 whitespace-nowrap cursor-pointer transition-colors"
+              className="group mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-md border border-foreground-300 hover:border-accent-500 hover:text-accent-700 text-[14px] text-foreground-800 whitespace-nowrap cursor-pointer transition-colors"
             >
               {current.title} 자세히 보기
               <span className="w-3.5 h-3.5 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
@@ -108,14 +108,14 @@ export default function TechShowcase() {
               <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
                 <div className="rounded-md bg-background-50/95 backdrop-blur-sm px-4 py-3 flex items-end justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="text-[9.5px] uppercase tracking-[0.2em] text-accent-700">
+                    <p className="text-[11.5px] uppercase tracking-[0.2em] text-accent-700">
                       {current.no} · {current.eyebrow}
                     </p>
                     <h3 className="mt-1 font-heading text-[17px] md:text-[22px] font-bold text-foreground-950 break-keep">
                       {current.title}
                     </h3>
                   </div>
-                  <span className="font-display text-[10px] font-semibold tracking-[0.1em] text-foreground-500 shrink-0 hidden sm:block">
+                  <span className="font-display text-[12px] font-semibold tracking-[0.1em] text-foreground-500 shrink-0 hidden sm:block">
                     {String(active + 1).padStart(2, '0')} / {String(showcasePanels.length).padStart(2, '0')}
                   </span>
                 </div>

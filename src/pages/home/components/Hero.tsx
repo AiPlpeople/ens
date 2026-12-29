@@ -45,7 +45,7 @@ export default function Hero() {
 
         <div className="relative h-full max-w-7xl mx-auto px-4 md:px-6 flex flex-col">
           <div className="flex-1 flex flex-col justify-center">
-            <p className="animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] md:text-[12px] uppercase tracking-[0.22em] text-background-50/85">
+            <p className="animate-fade-up flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] md:text-[14px] uppercase tracking-[0.18em] text-background-50/85">
               <span className="inline-flex items-center gap-2 text-background-50 font-semibold">
                 <span className="w-6 h-px bg-background-50/80" />
                 POWER DISTRIBUTION &amp; CONTROL
@@ -68,7 +68,7 @@ export default function Hero() {
 
           <div className="pb-24 lg:pb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-8">
             <div className="min-w-0">
-              <p className="flex items-center gap-2 text-[9.5px] md:text-[11px] uppercase tracking-[0.22em] text-background-50/80">
+              <p className="flex items-center gap-2 text-[11px] md:text-[13px] uppercase tracking-[0.22em] text-background-50/80">
                 <span className="font-display font-semibold text-accent-300">
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -136,18 +136,18 @@ export default function Hero() {
             <li key={p.name} className="border-b border-background-300/70 lg:border-b-0 lg:border-r last:border-r-0">
               <Link
                 to={p.href}
-                className={`group flex items-center gap-3 px-1 py-4 md:py-5 cursor-pointer transition-colors ${i === 0 ? 'md:pl-0 md:pr-5' : 'md:px-5'}`}
+                className={`group flex items-center gap-3 px-1 py-5 md:py-6 cursor-pointer transition-colors ${i === 0 ? 'md:pl-0 md:pr-5' : 'md:px-5'}`}
               >
-                <span className="font-display text-[9.5px] font-semibold tracking-[0.12em] text-foreground-400 group-hover:text-accent-600 transition-colors">
+                <span className="font-display text-[13px] font-semibold tracking-[0.08em] text-foreground-500 group-hover:text-accent-600 transition-colors">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="flex flex-col min-w-0 flex-1">
-                  <span className="text-[12.5px] md:text-[13px] font-semibold text-foreground-900 tracking-[-0.01em] truncate group-hover:text-accent-700 transition-colors">
+                  <span className="text-[17px] md:text-[18px] font-semibold leading-snug text-foreground-900 tracking-[-0.01em] truncate group-hover:text-accent-700 transition-colors">
                     {p.name}
                   </span>
-                  <span className="mt-0.5 text-[10.5px] text-foreground-500 truncate">{p.tag}</span>
+                  <span className="mt-1 text-[14px] md:text-[15px] text-foreground-600 truncate">{p.tag}</span>
                 </span>
-                <span className="w-4 h-4 shrink-0 flex items-center justify-center text-foreground-300 group-hover:text-accent-600 group-hover:translate-x-0.5 transition-all">
+                <span className="w-5 h-5 shrink-0 flex items-center justify-center text-[18px] text-foreground-400 group-hover:text-accent-600 group-hover:translate-x-0.5 transition-all">
                   <i className="ri-arrow-right-line" />
                 </span>
               </Link>

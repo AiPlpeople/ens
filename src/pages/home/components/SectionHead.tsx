@@ -14,16 +14,16 @@ export default function SectionHead({ index, eyebrow, title, desc, link }: Secti
     <div className="reveal mb-9 md:mb-14">
       <div className="flex items-center justify-between gap-4 border-b border-foreground-200 pb-3.5">
         <p className="flex items-center gap-3 min-w-0">
-          <span className="font-tech text-[10.5px] tracking-[0.18em] text-accent-600">{index}</span>
+          <span className="font-tech text-[13px] tracking-[0.18em] text-accent-600">{index}</span>
           <span className="w-px h-3 bg-foreground-300" />
-          <span className="font-tech text-[9.5px] md:text-[10px] tracking-[0.26em] uppercase text-foreground-500 truncate">
+          <span className="font-tech text-[11.5px] md:text-[12px] tracking-[0.26em] uppercase text-foreground-500 truncate">
             {eyebrow}
           </span>
         </p>
         {link && (
           <Link
             to={link.to}
-            className="group shrink-0 inline-flex items-center gap-1.5 font-tech text-[9.5px] md:text-[10px] tracking-[0.14em] uppercase text-foreground-600 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors"
+            className="group shrink-0 inline-flex items-center gap-1.5 font-tech text-[11.5px] md:text-[12px] tracking-[0.14em] uppercase text-foreground-600 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors"
           >
             {link.label}
             <span className="w-4 h-4 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
@@ -38,7 +38,7 @@ export default function SectionHead({ index, eyebrow, title, desc, link }: Secti
           {title}
         </h2>
         {desc && (
-          <p className="lg:col-span-5 text-[12.5px] md:text-[13px] leading-[1.95] text-foreground-600 break-keep">
+          <p className="lg:col-span-5 text-[14.5px] md:text-[15px] leading-[1.95] text-foreground-600 break-keep">
             {desc}
           </p>
         )}
