@@ -171,8 +171,8 @@ export const productContents: Record<string, ProductContent> = {
             ],
             photos: [
               img('25-8kv-seismic-1', '25.8kV 폐쇄배전반 내진시험 현장', '내진시험'),
-              img('25-8kv-seismic-2', '25.8kV 폐쇄배전반 내진시험 진동대', '내진시험 진동대'),
-              img('25-8kv-seismic-3', '25.8kV 폐쇄배전반 내진시험 진동대 측면', '내진시험 진동대'),
+              img('25-8kv-seismic-table-1', '25.8kV 폐쇄배전반 내진시험 진동대', '내진시험 진동대'),
+              img('25-8kv-seismic-table-2', '25.8kV 폐쇄배전반 내진시험 진동대 측면', '내진시험 진동대'),
             ],
           },
         ],
