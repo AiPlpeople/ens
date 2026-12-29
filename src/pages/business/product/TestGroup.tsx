@@ -1,14 +1,14 @@
 import type { ProductImage, ProductTest } from '@/mocks/products';
 
 /** 원본이 작은 성적서와 사진을 늘어나 깨지지 않는 작은 카드로 보여 줍니다. PC에서는 높이만 맞추고 폭은 원본 비율을 따릅니다. */
-export function TestCards({ reports = [], photos = [] }: { reports?: ProductImage[]; photos?: ProductImage[] }) {
+export function TestCards({ reports = [], photos = [], large }: { reports?: ProductImage[]; photos?: ProductImage[]; large?: boolean }) {
   const cards = [...reports.map((image) => ({ image, photo: false })), ...photos.map((image) => ({ image, photo: true }))];
   return (
-    <div className="grid grid-cols-2 gap-3 md:flex md:flex-wrap md:gap-4">
+    <div className={large ? 'grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5' : 'grid grid-cols-2 gap-3 md:flex md:flex-wrap md:gap-4'}>
       {cards.map(({ image, photo }) => (
-        <figure key={image.src} className={`flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden ${photo ? '' : 'md:w-[180px]'}`}>
-          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="flex justify-center h-[120px] md:h-[160px] cursor-pointer">
-            <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className={photo ? 'h-full w-full object-cover md:w-auto md:max-w-none' : 'h-full w-full object-contain p-2'} />
+        <figure key={image.src} className={`flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden ${photo || large ? '' : 'md:w-[180px]'}`}>
+          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className={`relative flex justify-center cursor-pointer ${large ? 'aspect-square' : 'h-[120px] md:h-[160px]'}`}>
+            <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className={large ? `absolute inset-0 h-full w-full ${photo ? 'object-cover' : 'object-contain p-3'}` : photo ? 'h-full w-full object-cover md:w-auto md:max-w-none' : 'h-full w-full object-contain p-2'} />
           </a>
           <figcaption className="flex-1 border-t border-background-200 bg-background-100 px-3 py-2.5 md:w-0 md:min-w-full">
             <span className="block text-[13px] md:text-sm font-semibold text-foreground-950 break-keep">{image.caption}</span>

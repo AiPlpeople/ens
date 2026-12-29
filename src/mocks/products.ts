@@ -25,6 +25,8 @@ export type ProductSection = {
   images?: ProductImage[];
   /** 인증서처럼 원본이 작은 이미지는 개수와 상관없이 4칸 크기로 작게 보여 줍니다. */
   smallImages?: boolean;
+  /** reports·photos 카드를 4칸 크기의 정사각형으로 보여 줍니다. */
+  largeCards?: boolean;
   /** 같은 크기로 잘라 보여 주는 현장 사진 */
   gallery?: ProductImage[];
   /** 사양표 치수로 그리는 외형도 */
@@ -41,8 +43,6 @@ export type ProductIntroContent = {
   photo?: boolean;
   features: ProductFeature[];
   specs?: { label: string; value: string; unit?: string }[];
-  /** 원본이 작아 흐려 보이는 대표 사진의 최대 폭(px) */
-  imageWidth?: number;
 };
 export type ProductContent = {
   /** 첫 화면 소개 문구 */
@@ -421,7 +421,6 @@ export const productContents: Record<string, ProductContent> = {
     lead: '전면 밀폐 보호 구조로 안전하고 유지보수가 쉬운 분전반입니다.',
     intro: {
       images: [img('panelboard-1', '분전반')],
-      imageWidth: 270,
       features: [
         { icon: 'ri-shield-check-line', text: 'IEC 61439-2 기준에 의거해 제작' },
         { icon: 'ri-lock-line', text: '전면 밀폐 보호 구조 및 Bolt-on Type MCCB 설치방식 적용' },
@@ -903,7 +902,6 @@ export const productContents: Record<string, ProductContent> = {
     lead: '한정된 공간에서 고압의 대규모 배선을 효율적으로 구성하는 고압 부스덕트(NSPB)입니다.',
     intro: {
       images: [img('high-voltage-1', '고압 부스덕트 설치 현장')],
-      imageWidth: 420,
       photo: true,
       features: [
         { icon: 'ri-aspect-ratio-line', text: '고압의 전압이 필요한 대규모 배선의 경우에도 한정된 공간만을 차지하여 공간효율 상승' },
@@ -941,7 +939,6 @@ export const productContents: Record<string, ProductContent> = {
     lead: '설치와 이동배치가 쉬운 분산 급전 방식의 저압 부스덕트입니다.',
     intro: {
       images: [img('low-voltage-1', '저압 부스덕트')],
-      imageWidth: 390,
       features: [
         { icon: 'ri-git-branch-line', text: '전원공급에 있어 부하 계통별 분산 급전시스템 개념을 도입하여 설치나 이동배치가 용이' },
         { icon: 'ri-drag-move-line', text: 'Busway Section이 설치된 어떠한 위치에서도 쉽게 삽입, 설치할 수 있도록 제작' },
@@ -1014,7 +1011,6 @@ export const productContents: Record<string, ProductContent> = {
     lead: '배터리, 전력변환장치, 운영 시스템을 하나로 구성한 에너지저장장치입니다.',
     intro: {
       images: [img('all-in-one-ess-render', 'All in one ESS 외형')],
-      imageWidth: 270,
       features: [
         { icon: 'ri-calendar-check-line', text: 'EMS를 통한 최적 운전 스케줄링 수행' },
         { icon: 'ri-line-chart-line', text: '실시간 모니터링을 통한 시스템 분석 수행' },
@@ -1293,6 +1289,7 @@ export const productContents: Record<string, ProductContent> = {
         title: 'Network · 관제 시스템 구성도',
         bullets: ['데스크탑, 태블릿, 스마트폰 원격 관제기능', '온·습도, 진동에 의한 이벤트 발생 시 SNS 통보', '온·습도, 진동 패턴 분석 기능', '설비 이력·유지·보수 관리'],
         diagrams: ['wireless-network', 'wireless-panels'],
+        largeCards: true,
         reports: [img('wireless-cabinet-inside', '센서를 설치한 배전반 내부', '배전반 내부')],
         photos: [img('wireless-sensor-closeup', '설비에 부착한 무선 센서', '센서 부착 모습')],
       },
