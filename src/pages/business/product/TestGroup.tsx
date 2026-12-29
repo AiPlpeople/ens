@@ -1,10 +1,10 @@
 import type { ProductImage, ProductTest } from '@/mocks/products';
 
 /** 성적서와 사진을 같은 크기의 작은 카드로 보여 줍니다. 원본이 작아 크게 늘리면 깨집니다. */
-export function TestCards({ reports = [], photos = [] }: { reports?: ProductImage[]; photos?: ProductImage[] }) {
+export function TestCards({ reports = [], photos = [], small }: { reports?: ProductImage[]; photos?: ProductImage[]; small?: boolean }) {
   const cards = [...reports.map((image) => ({ image, photo: false })), ...photos.map((image) => ({ image, photo: true }))];
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+    <div className={`grid grid-cols-2 gap-3 md:gap-5 ${small ? 'sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5' : 'md:grid-cols-4'}`}>
       {cards.map(({ image, photo }) => (
         <figure key={image.src} className="flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden">
           <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="relative block aspect-square cursor-pointer">

@@ -93,8 +93,10 @@ export const productContents: Record<string, ProductContent> = {
       {
         title: '인증 및 구축',
         smallImages: true,
-        images: [
+        reports: [
           img('smart-safety-8', 'Smart Safety DCMS 소프트웨어품질인증서', '소프트웨어 품질인증 1등급'),
+        ],
+        photos: [
           img('smart-safety-9', 'DCMS 현장 구축 화면', '구축 화면'),
           img('smart-safety-site', '배전반 앞에서 DCMS 화면을 확인하는 구축 현장', '구축 현장'),
         ],
