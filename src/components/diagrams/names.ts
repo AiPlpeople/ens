@@ -1,6 +1,7 @@
 export type DiagramName =
   | 'dcms'
   | 'all-in-one-ess'
+  | 'ess-layout'
   | 'cu'
   | 'railway-control-panel'
   | 'smart-power-supply'

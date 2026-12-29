@@ -105,7 +105,7 @@ function Gallery({ images, small }: { images: ProductImage[]; small?: boolean })
   return (
     <div className={`grid grid-cols-2 gap-3 md:gap-5 ${layout}`}>
       {images.map((image) => (
-        <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-foreground-950 cursor-pointer">
+        <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="group relative block aspect-video overflow-hidden rounded-lg bg-foreground-950 cursor-pointer">
           <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3.5 pt-8 pb-2.5 text-[13px] font-medium text-white break-keep">{image.caption}</span>
         </a>

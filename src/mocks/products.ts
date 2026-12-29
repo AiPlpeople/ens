@@ -1047,15 +1047,14 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '구성',
-        diagrams: ['all-in-one-ess'],
-        images: [img('all-in-one-ess-layout', 'All in one ESS 내부 배치도', '내부 배치도')],
+        diagrams: ['all-in-one-ess', 'ess-layout'],
       },
       {
         title: '구축현황',
         gallery: [
-          img('all-in-one-ess-3', '경주시 서면 심곡 태양광 발전소 ESS', '경주시 서면 심곡 태양광 발전소'),
-          img('all-in-one-ess-4', '경주시 서면 심곡 태양광 발전소 ESS', '경주시 서면 심곡 태양광 발전소'),
-          img('all-in-one-ess-5', 'ENS 안산공장 태양광 발전소 ESS', 'ENS 안산공장 태양광 발전소'),
+          img('all-in-one-ess-site-1', '경주시 서면 심곡 태양광 발전소 ESS', '경주시 서면 심곡 태양광 발전소'),
+          img('all-in-one-ess-site-2', '경주시 서면 심곡 태양광 발전소 ESS', '경주시 서면 심곡 태양광 발전소'),
+          img('all-in-one-ess-site-3', 'ENS 안산공장 태양광 발전소 ESS', 'ENS 안산공장 태양광 발전소'),
         ],
         tables: [
           {

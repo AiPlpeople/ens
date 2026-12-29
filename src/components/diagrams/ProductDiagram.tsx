@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { C } from './colors';
+import EssLayout from './EssLayout';
 import type { DiagramName } from './names';
 import {
   Battery, Box, Building, Cabinet, CabinetSide, Camera, Canvas, Cloud, Database, DoorLock, EssContainer, GasCylinder, Gateway, Gis, Hub,
@@ -221,6 +222,7 @@ const RailEgis = () => (
 const diagrams: Record<DiagramName, () => ReactNode> = {
   dcms: Dcms,
   'all-in-one-ess': AllInOneEss,
+  'ess-layout': EssLayout,
   cu: Cu,
   'railway-control-panel': RailwayControlPanel,
   'smart-power-supply': SmartPowerSupply,
