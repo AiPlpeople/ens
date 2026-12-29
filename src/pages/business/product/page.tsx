@@ -44,7 +44,7 @@ export default function BusinessProduct() {
         />
         <SubNav items={businessNavItems} />
 
-        <ProductSections intro={content.intro} sections={content.sections} />
+        <ProductSections badge={content.badge} intro={content.intro} sections={content.sections} />
 
         <PageCta
           title={`${item.label} 담당자에게 바로 문의하세요`}

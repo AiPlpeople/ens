@@ -38,6 +38,8 @@ export type ProductIntroContent = {
 export type ProductContent = {
   /** 첫 화면 소개 문구 */
   lead: string;
+  /** 있으면 맨 위에 지정 마크를 보여 줍니다. */
+  badge?: { image: ProductImage; title: string; desc: string };
   /** 있으면 '개요'를 사진과 핵심 사양이 있는 화면으로 보여 줍니다. */
   intro?: ProductIntroContent;
   sections: ProductSection[];
@@ -56,6 +58,11 @@ const same = (label: string, value: string, count: number) => [label, ...Array<s
 export const productContents: Record<string, ProductContent> = {
   'switchgear/smart-safety': {
     lead: '배전반의 문과 내부 상태를 원격에서 확인하고 제어하는 스마트 관리 시스템(Smart Safety DCMS Ver1.0)입니다.',
+    badge: {
+      image: img('innovation-mark', '조달청 혁신제품 마크'),
+      title: '조달청 혁신제품 지정',
+      desc: '스마트 안전 배전반 · 인증번호 제 2024-421호',
+    },
     sections: [
       {
         title: '개요',
@@ -89,6 +96,7 @@ export const productContents: Record<string, ProductContent> = {
         images: [
           img('smart-safety-8', 'Smart Safety DCMS 소프트웨어품질인증서', '소프트웨어 품질인증 1등급'),
           img('smart-safety-9', 'DCMS 현장 구축 화면', '구축 화면'),
+          img('smart-safety-site', '배전반 앞에서 DCMS 화면을 확인하는 구축 현장', '구축 현장'),
         ],
       },
     ],
@@ -1112,6 +1120,7 @@ export const productContents: Record<string, ProductContent> = {
               ['양산자원', '2,500 kW', '1,644 kWh', '2018. 09', '운영'],
               ['아진피앤피', '2,000 kW', '8,401 kWh', '2018. 11', '운영'],
               ['피엔씨테크', '100 kW', '296 kWh', '2021. 02', '운영'],
+              ['광명전기', '100 kW', '296 kWh', '2021. 02', '운영'],
               ['피에스 솔라1호', '1,000 kW', '1,739 kWh', '2022. 10', '운영'],
             ],
           },
@@ -1250,7 +1259,13 @@ export const productContents: Record<string, ProductContent> = {
             ],
           },
         ],
-        images: [img('wireless-temperature-1', '터치패널 외형과 치수', '터치패널 외형')],
+        smallImages: true,
+        images: [
+          img('wireless-temp-sensor', '무선 온도 센서 외형과 치수', '온도 센서'),
+          img('wireless-humidity-sensor', '무선 습도 센서 외형과 치수', '습도 센서'),
+          img('wireless-receiver', '무선수신기 외형과 치수', '무선수신기'),
+          img('wireless-temperature-1', '터치패널 외형과 치수', '터치패널'),
+        ],
       },
       {
         title: 'Network · 관제 시스템 구성도',
@@ -1265,7 +1280,14 @@ export const productContents: Record<string, ProductContent> = {
           { title: 'Open Protocol', items: ['외부와의 통신을 위한 open protocol 지원', 'RTU Serial 485 Modbus', 'TCP Lan Modbus'] },
           { title: '원격 관제', items: ['VNC를 이용한 터치화면과 동일한 상태의 PC 원격관제기능'] },
         ],
-        images: [img('wireless-temperature-3', '터치패널 메인 메뉴 화면')],
+        smallImages: true,
+        images: [
+          img('wireless-temperature-3', '터치패널 메인 메뉴 화면', '메인 메뉴'),
+          img('wireless-screen-monitor', '터치패널 감시현황 화면', '감시현황'),
+          img('wireless-screen-history', '터치패널 이력리스트 화면', '이력리스트'),
+          img('wireless-screen-alarm', '터치패널 알람 LIST 화면', '알람 LIST'),
+          img('wireless-screen-chart', '터치패널 이력 Chart 화면', '이력 Chart'),
+        ],
       },
     ],
   },

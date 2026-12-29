@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { labEquipments } from '@/mocks/pages';
 import { rndStats } from '@/mocks/home';
+import { localPhoto } from '@/utils/photos';
 
 export default function RndLab() {
   return (
@@ -58,6 +59,16 @@ export default function RndLab() {
               ))}
             </div>
           </div>
+          <figure className="reveal mt-10 md:mt-14 overflow-hidden rounded-lg border border-background-200 bg-background-100">
+            <img
+              src={localPhoto('elecs-exhibition-booth.webp')}
+              alt="ELECS 전시회에 참가한 이엔에스 전시 부스"
+              title="ELECS 전시회에 참가한 이엔에스 전시 부스"
+              loading="lazy"
+              className="w-full h-auto"
+            />
+            <figcaption className="px-4 py-3 text-center text-[13px] text-foreground-700 break-keep">ELECS(Electric Energy Show) 전시 부스</figcaption>
+          </figure>
         </div>
       </section>
 

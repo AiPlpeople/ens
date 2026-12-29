@@ -2,7 +2,7 @@ import ProductDiagram from '@/components/diagrams/ProductDiagram';
 import SizeDiagram from '@/components/diagrams/SizeDiagram';
 import FeatureCard from './FeatureCard';
 import ProductIntro from './ProductIntro';
-import type { ProductImage, ProductIntroContent, ProductSection, ProductTable } from '@/mocks/products';
+import type { ProductContent, ProductImage, ProductIntroContent, ProductSection, ProductTable } from '@/mocks/products';
 
 /** 짧은 항목이 여러 개면 번호 카드로, 문장이면 글머리표로 보여 줍니다. */
 function Bullets({ items }: { items: string[] }) {
@@ -70,7 +70,7 @@ function Table({ caption, head, rows }: ProductTable) {
 function Images({ images, small }: { images: ProductImage[]; small?: boolean }) {
   // 같은 줄의 카드끼리 이미지 칸과 설명 칸의 높이를 맞춥니다.
   const captioned = images.some((image) => image.caption);
-  const layout = small ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' : images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : images.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
+  const layout = small ? `grid-cols-2 md:grid-cols-3 ${images.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'}` : images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : images.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
   return (
     <div className={`grid gap-3 md:gap-5 ${small ? '' : 'grid-cols-1'} ${layout}`}>
       {images.map((image) => (
@@ -113,10 +113,19 @@ function Gallery({ images, small }: { images: ProductImage[]; small?: boolean })
   );
 }
 
-export default function ProductSections({ intro, sections }: { intro?: ProductIntroContent; sections: ProductSection[] }) {
+export default function ProductSections({ badge, intro, sections }: { badge?: ProductContent['badge']; intro?: ProductIntroContent; sections: ProductSection[] }) {
   return (
     <div className="bg-background-50 py-14 md:py-20">
       <div className="max-w-7xl mx-auto px-4 md:px-6 space-y-14 md:space-y-20">
+        {badge && (
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7 rounded-lg border border-background-200 bg-white px-5 py-5 md:px-8 md:py-6">
+            <img src={badge.image.src} alt={badge.image.alt} title={badge.image.alt} className="h-14 md:h-[68px] w-auto self-start sm:self-auto object-contain" />
+            <div className="sm:border-l sm:border-background-300 sm:pl-7">
+              <p className="font-heading text-base md:text-lg font-bold text-foreground-950 break-keep">{badge.title}</p>
+              <p className="mt-1 text-[13px] md:text-sm text-foreground-700 break-keep">{badge.desc}</p>
+            </div>
+          </div>
+        )}
         {intro && <ProductIntro {...intro} />}
         {sections.map((section) => (
           <section key={section.title} className="space-y-6">
