@@ -58,7 +58,7 @@ export default function BusinessDetail() {
                   <h3 className="font-heading text-[15px] font-bold text-foreground-950">적용 분야</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {category.applications.map((a) => (
-                      <span key={a} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary-100 text-secondary-900 text-[12px] whitespace-nowrap">
+                      <span key={a} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-secondary-100 text-secondary-900 text-[14px] whitespace-nowrap">
                         <span className="w-3.5 h-3.5 flex items-center justify-center text-accent-700"><i className="ri-check-line" /></span>
                         {a}
                       </span>
@@ -96,13 +96,13 @@ export default function BusinessDetail() {
                   <h3 className="font-heading text-[15px] font-bold text-foreground-950 mb-3">관련 인증 · 자격</h3>
                   <ul className="space-y-2">
                     {category.certifications.map((cert) => (
-                      <li key={cert} className="flex items-start gap-2 text-[12px] text-foreground-700">
+                      <li key={cert} className="flex items-start gap-2 text-[14px] text-foreground-700">
                         <span className="w-4 h-4 shrink-0 flex items-center justify-center text-accent-600"><i className="ri-award-line" /></span>
                         <span className="break-keep">{cert}</span>
                       </li>
                     ))}
                   </ul>
-                  <Link to="/about/certifications" className="mt-3.5 inline-flex items-center gap-1 text-[12px] font-medium text-accent-700 hover:text-accent-600 whitespace-nowrap cursor-pointer">
+                  <Link to="/about/certifications" className="mt-3.5 inline-flex items-center gap-1 text-[14px] font-medium text-accent-700 hover:text-accent-600 whitespace-nowrap cursor-pointer">
                     인증서 원본 보기
                     <span className="w-3.5 h-3.5 flex items-center justify-center"><i className="ri-arrow-right-s-line" /></span>
                   </Link>
@@ -119,7 +119,7 @@ export default function BusinessDetail() {
                       <i className={p.icon} />
                     </span>
                     <h4 className="mt-4 font-heading text-[15px] font-bold text-foreground-950">{p.title}</h4>
-                    <p className="mt-2 text-[13px] leading-relaxed text-foreground-600 break-keep">{p.desc}</p>
+                    <p className="mt-2 text-[14px] md:text-[15px] leading-relaxed text-foreground-600 break-keep">{p.desc}</p>
                   </article>
                 ))}
               </div>
@@ -134,31 +134,31 @@ export default function BusinessDetail() {
                       key={s.label}
                       className={`grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-1 sm:gap-4 px-5 py-3.5 ${i > 0 ? 'border-t border-background-200' : ''}`}
                     >
-                      <dt className="text-[12px] md:text-[13px] font-medium text-foreground-600">{s.label}</dt>
-                      <dd className="text-[13px] md:text-sm text-foreground-900 break-keep">{s.value}</dd>
+                      <dt className="text-[14px] md:text-[15px] font-medium text-foreground-600">{s.label}</dt>
+                      <dd className="text-[14px] md:text-[15px] text-foreground-900 break-keep">{s.value}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
-              <p className="mt-3 text-[11px] text-foreground-500 leading-relaxed break-keep">
+              <p className="mt-3 text-[13px] text-foreground-600 leading-relaxed break-keep">
                 표기된 사양은 대표 기준이며, 현장 조건과 계통 검토 결과에 따라 반 구성과 사양이 달라질 수 있습니다.
               </p>
             </div>
 
             <div className="reveal mt-12 md:mt-16 border-t border-background-200 pt-8">
-              <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">다른 사업분야</h3>
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <h3 className="font-heading text-lg md:text-[22px] font-bold text-foreground-950">다른 사업분야</h3>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                 {others.map((o) => (
                   <Link
                     key={o.slug}
                     to={`/business/${o.slug}`}
-                    className="group flex items-center justify-between gap-2 bg-background-100 border border-background-200 rounded-lg px-4 py-3.5 hover:border-accent-300 cursor-pointer transition-colors"
+                    className="group flex items-center justify-between gap-2 bg-background-100 border border-background-200 rounded-lg px-4 py-4 md:px-5 md:py-5 hover:border-brand cursor-pointer transition-colors"
                   >
                     <span className="min-w-0">
-                      <span className="block text-[13px] font-medium text-foreground-950 truncate">{o.name}</span>
-                      <span className="mt-0.5 block text-[10px] text-foreground-500">{o.tag}</span>
+                      <span className="block text-[16px] md:text-[17px] font-semibold leading-snug tracking-[-0.02em] text-foreground-950 break-keep group-hover:text-brand transition-colors">{o.name}</span>
+                      <span className="mt-1 block text-[14px] md:text-[15px] text-foreground-600 group-hover:text-brand transition-colors">{o.tag}</span>
                     </span>
-                    <span className="shrink-0 w-6 h-6 flex items-center justify-center text-accent-700 group-hover:translate-x-0.5 transition-transform">
+                    <span className="shrink-0 w-6 h-6 flex items-center justify-center text-[20px] text-accent-700 group-hover:text-brand group-hover:translate-x-1 transition-all">
                       <i className="ri-arrow-right-s-line" />
                     </span>
                   </Link>
