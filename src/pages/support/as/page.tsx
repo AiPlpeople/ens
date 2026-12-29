@@ -32,7 +32,7 @@ export default function SupportAs() {
                 <span className="w-10 h-10 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
                   <i className={s.icon} />
                 </span>
-                <h3 className="mt-4 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
+                <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950">{s.title}</h3>
                 <p className="mt-1.5 text-[13px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </article>
             ))}
@@ -58,7 +58,7 @@ export default function SupportAs() {
             {asSteps.map((s) => (
               <div key={s.no} className="reveal bg-background-50 border border-background-200 rounded-lg px-5 py-5">
                 <p className="font-heading text-[13px] font-bold text-accent-600">{s.no}</p>
-                <h3 className="mt-2 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
+                <h3 className="mt-2 font-heading text-base md:text-lg font-bold text-foreground-950">{s.title}</h3>
                 <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </div>
             ))}
