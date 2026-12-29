@@ -16,6 +16,8 @@ export type ProductSection = {
   /** 직접 그린 구성도 */
   diagrams?: DiagramName[];
   images?: ProductImage[];
+  /** 인증서처럼 원본이 작은 이미지는 개수와 상관없이 4칸 크기로 작게 보여 줍니다. */
+  smallImages?: boolean;
   /** 같은 크기로 잘라 보여 주는 현장 사진 */
   gallery?: ProductImage[];
   /** 사양표 치수로 그리는 외형도 */
@@ -83,6 +85,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증 및 구축',
+        smallImages: true,
         images: [
           img('smart-safety-8', 'Smart Safety DCMS 소프트웨어품질인증서', '소프트웨어 품질인증 1등급'),
           img('smart-safety-9', 'DCMS 현장 구축 화면', '구축 화면'),
@@ -136,6 +139,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
+        smallImages: true,
         bullets: [
           '국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료',
           '국제표준 IEC 62271-200 Internal arc test 기준 내아크 시험 완료',
@@ -203,6 +207,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
+        smallImages: true,
         bullets: [
           '국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료',
           '국제표준 IEC 62271-200 Internal arc test 기준 내아크 시험 완료',
@@ -267,6 +272,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
+        smallImages: true,
         bullets: [
           '국제표준 IEC 61439-2 : 2020 기준 적용 설계 및 형식시험 완료',
           '국립전파연구원 2022-7호에 준하는 내진시험 완료',
@@ -528,6 +534,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
+        smallImages: true,
         images: [
           img('25-8kv-ec-gis-report-1', '25.8kV EC-GIS 753V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
           img('25-8kv-ec-gis-report-2', '25.8kV EC-GIS 753L 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753L', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
@@ -585,6 +592,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
+        smallImages: true,
         images: [
           img('29kv-egis-report-1', '29kV EGIS 형식시험 성적서 1', '형식시험 성적서', ['한국전기연구원(KERI)']),
           img('29kv-egis-report-2', '29kV EGIS 형식시험 성적서 2', '형식시험 성적서', ['한국전기연구원(KERI)']),

@@ -67,12 +67,12 @@ function Table({ caption, head, rows }: ProductTable) {
   );
 }
 
-function Images({ images }: { images: ProductImage[] }) {
+function Images({ images, small }: { images: ProductImage[]; small?: boolean }) {
   // 같은 줄의 카드끼리 이미지 칸과 설명 칸의 높이를 맞춥니다.
   const captioned = images.some((image) => image.caption);
-  const layout = images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : images.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
+  const layout = small ? 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4' : images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : images.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
   return (
-    <div className={`grid grid-cols-1 gap-4 md:gap-5 ${layout}`}>
+    <div className={`grid gap-3 md:gap-5 ${small ? '' : 'grid-cols-1'} ${layout}`}>
       {images.map((image) => (
         <figure key={image.src} className={`rounded-lg border border-background-200 bg-white overflow-hidden ${captioned ? 'grid row-span-2 grid-rows-subgrid gap-y-0' : 'flex flex-col'}`}>
           <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="flex-1 flex items-center justify-center p-3 md:p-5 cursor-pointer">
@@ -99,10 +99,10 @@ function Images({ images }: { images: ProductImage[] }) {
   );
 }
 
-function Gallery({ images }: { images: ProductImage[] }) {
-  const layout = images.length === 5 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-3';
+function Gallery({ images, small }: { images: ProductImage[]; small?: boolean }) {
+  const layout = images.length === 5 ? 'sm:grid-cols-3 lg:grid-cols-5' : small ? 'sm:grid-cols-3 lg:grid-cols-4' : 'sm:grid-cols-3';
   return (
-    <div className={`grid grid-cols-2 gap-3 md:gap-4 ${layout}`}>
+    <div className={`grid grid-cols-2 gap-3 md:gap-5 ${layout}`}>
       {images.map((image) => (
         <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-foreground-950 cursor-pointer">
           <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -145,8 +145,8 @@ export default function ProductSections({ intro, sections }: { intro?: ProductIn
               </div>
             )}
             {section.diagrams?.map((name) => <ProductDiagram key={name} name={name} />)}
-            {section.images && <Images images={section.images} />}
-            {section.gallery && <Gallery images={section.gallery} />}
+            {section.images && <Images images={section.images} small={section.smallImages} />}
+            {section.gallery && <Gallery images={section.gallery} small={section.smallImages} />}
             {section.sizes && (
               <div className={`grid grid-cols-1 gap-4 md:gap-5 ${section.sizes.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
                 {section.sizes.map((size) => <SizeDiagram key={size.label} size={size} />)}
