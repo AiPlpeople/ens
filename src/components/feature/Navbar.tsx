@@ -49,8 +49,8 @@ export default function Navbar() {
       }`}
       onMouseLeave={() => setActive(null)}
     >
-      <nav className="relative flex items-center justify-between h-16 md:h-20 px-4 md:px-6 lg:pr-[max(4.75rem,calc((100%-77rem)/2))]">
-        <Link to="/" className="flex items-center gap-2 cursor-pointer shrink-0" aria-label="ENS Electric 홈">
+      <nav className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-16 md:h-20 px-4 md:px-6">
+        <Link to="/" className="flex items-center gap-2 cursor-pointer shrink-0 lg:justify-self-start" aria-label="ENS Electric 홈">
           <img
             src={`${import.meta.env.BASE_URL}images/ens-star.png`}
             alt="ENS Electric 로고"
@@ -63,7 +63,6 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-2 md:gap-4 shrink-0">
         <ul className="hidden lg:flex items-center h-20">
           {navGroups.map((g) => {
             const isCurrent = g.href === currentHref;
@@ -119,16 +118,14 @@ export default function Navbar() {
             </li>
             );
           })}
-          <li className="h-full flex items-center pl-3">
-            <LangToggle />
-          </li>
         </ul>
 
-          <LangToggle className="lg:hidden" />
+        <div className="flex items-center gap-2 shrink-0 lg:justify-self-end">
+          <LangToggle />
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className={`w-11 h-11 flex items-center justify-center text-2xl cursor-pointer transition-colors hover:text-primary-700 lg:absolute lg:right-6 lg:top-1/2 lg:-translate-y-1/2 ${textColor}`}
+            className={`w-11 h-11 flex items-center justify-center text-2xl cursor-pointer transition-colors hover:text-primary-700 ${textColor}`}
             onMouseEnter={() => setActive(null)}
             aria-label={open ? '메뉴 닫기' : '메뉴 열기'}
             aria-expanded={open}
