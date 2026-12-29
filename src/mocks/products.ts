@@ -82,12 +82,12 @@ export const productContents: Record<string, ProductContent> = {
       {
         title: 'DCMS 기능',
         images: [
-          img('smart-safety-2', 'DCMS 종합 관제 화면', '종합 관제'),
-          img('smart-safety-3', 'DCMS 도어락 제어 화면', '도어락 제어'),
-          img('smart-safety-4', 'DCMS 그룹 관리 화면', '그룹 관리'),
-          img('smart-safety-5', 'DCMS 이력 관리 화면', '이력 관리'),
-          img('smart-safety-6', 'DCMS 설비 관리 화면', '설비 관리'),
-          img('smart-safety-7', 'DCMS 현장 작업 관리 화면', '현장 작업 관리'),
+          img('dcms-screen-control', 'DCMS 종합 관제 화면', '종합 관제'),
+          img('dcms-screen-doorlock', 'DCMS 도어락 제어 화면', '도어락 제어'),
+          img('dcms-screen-group', 'DCMS 그룹 관리 화면', '그룹 관리'),
+          img('dcms-screen-history', 'DCMS 이력 관리 화면', '이력 관리'),
+          img('dcms-screen-equipment', 'DCMS 설비 관리 화면', '설비 관리'),
+          img('dcms-screen-work', 'DCMS 현장 작업 관리 화면', '현장 작업 관리'),
         ],
       },
       {
