@@ -18,8 +18,10 @@ export type ProductSection = {
   /** 직접 그린 구성도 */
   diagrams?: DiagramName[];
   tests?: ProductTest[];
-  /** 현장 사진 없이 성적서만 있을 때 */
+  /** 잘리지 않게 전체를 보여 주는 작은 카드 (성적서, 세로로 긴 사진) */
   reports?: ProductImage[];
+  /** 칸을 꽉 채워 보여 주는 작은 사진 카드 */
+  photos?: ProductImage[];
   images?: ProductImage[];
   /** 인증서처럼 원본이 작은 이미지는 개수와 상관없이 4칸 크기로 작게 보여 줍니다. */
   smallImages?: boolean;
@@ -1284,7 +1286,8 @@ export const productContents: Record<string, ProductContent> = {
         title: 'Network · 관제 시스템 구성도',
         bullets: ['데스크탑, 태블릿, 스마트폰 원격 관제기능', '온·습도, 진동에 의한 이벤트 발생 시 SNS 통보', '온·습도, 진동 패턴 분석 기능', '설비 이력·유지·보수 관리'],
         diagrams: ['wireless-network', 'wireless-panels'],
-        images: [img('wireless-panel-inside', '센서를 설치한 배전반 내부', '배전반 내부'), img('wireless-sensor-mounted', '설비에 부착한 무선 센서', '센서 부착 모습')],
+        reports: [img('wireless-cabinet-inside', '센서를 설치한 배전반 내부', '배전반 내부')],
+        photos: [img('wireless-sensor-closeup', '설비에 부착한 무선 센서', '센서 부착 모습')],
       },
       {
         title: '터치패널 · PC 모니터링',
