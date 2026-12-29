@@ -18,6 +18,8 @@ export type ProductSection = {
   /** 직접 그린 구성도 */
   diagrams?: DiagramName[];
   tests?: ProductTest[];
+  /** 현장 사진 없이 성적서만 있을 때 */
+  reports?: ProductImage[];
   images?: ProductImage[];
   /** 인증서처럼 원본이 작은 이미지는 개수와 상관없이 4칸 크기로 작게 보여 줍니다. */
   smallImages?: boolean;
@@ -563,12 +565,11 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
-        smallImages: true,
-        images: [
-          img('25-8kv-ec-gis-report-1', '25.8kV EC-GIS 753V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
-          img('25-8kv-ec-gis-report-2', '25.8kV EC-GIS 753L 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753L', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
-          img('25-8kv-ec-gis-report-3', '25.8kV EC-GIS 753A 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753A', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
-          img('25-8kv-ec-gis-report-4', '25.8kV EC-GIS 751V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-751V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+        reports: [
+          img('25-8kv-ec-gis-report-hd-1', '25.8kV EC-GIS 753V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+          img('25-8kv-ec-gis-report-hd-2', '25.8kV EC-GIS 753L 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753L', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+          img('25-8kv-ec-gis-report-hd-3', '25.8kV EC-GIS 753A 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753A', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+          img('25-8kv-ec-gis-report-hd-4', '25.8kV EC-GIS 751V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-751V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
         ],
       },
     ],
@@ -621,12 +622,11 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '인증',
-        smallImages: true,
-        images: [
-          img('29kv-egis-report-1', '29kV EGIS 형식시험 성적서 1', '형식시험 성적서', ['한국전기연구원(KERI)']),
-          img('29kv-egis-report-2', '29kV EGIS 형식시험 성적서 2', '형식시험 성적서', ['한국전기연구원(KERI)']),
-          img('29kv-egis-report-3', '29kV EGIS 형식시험 성적서 3', '형식시험 성적서', ['한국전기연구원(KERI)']),
-          img('29kv-egis-report-4', '29kV EGIS 형식시험 성적서 4', '형식시험 성적서', ['한국전기연구원(KERI)']),
+        reports: [
+          img('29kv-egis-report-hd-1', '29kV EGIS 형식시험 성적서 1', '형식시험 성적서', ['한국전기연구원(KERI)']),
+          img('29kv-egis-report-hd-2', '29kV EGIS 형식시험 성적서 2', '형식시험 성적서', ['한국전기연구원(KERI)']),
+          img('29kv-egis-report-hd-3', '29kV EGIS 형식시험 성적서 3', '형식시험 성적서', ['한국전기연구원(KERI)']),
+          img('29kv-egis-report-hd-4', '29kV EGIS 형식시험 성적서 4', '형식시험 성적서', ['한국전기연구원(KERI)']),
         ],
       },
     ],
