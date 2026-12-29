@@ -27,26 +27,21 @@ export default function ClientLogoWall({
       className={`scroll-mt-32 py-14 md:py-20 ${tone === 'muted' ? 'bg-background-100' : 'bg-background-50'}`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-10">
-          <div>
-            <p className="font-label text-accent-600 text-sm mb-3">{eyebrow}</p>
-            <div className="flex items-end gap-2.5 flex-wrap">
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
-                {title}
-              </h2>
-              {clients.length > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-secondary-100 text-secondary-900 text-[11px] whitespace-nowrap mb-1">
-                  {clients.length}개사
-                </span>
-              )}
-            </div>
-            <p className="mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep max-w-2xl">
-              {desc}
-            </p>
+        <div className="reveal mb-8 md:mb-10">
+          <p className="font-label text-accent-600 text-sm mb-3">{eyebrow}</p>
+          <div className="flex items-end gap-2.5 flex-wrap">
+            <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
+              {title}
+            </h2>
+            {clients.length > 0 && (
+              <span className="px-2.5 py-1 rounded-full bg-secondary-100 text-secondary-900 text-[11px] whitespace-nowrap mb-1">
+                {clients.length}개사
+              </span>
+            )}
           </div>
-          {note && (
-            <p className="text-[11px] md:text-xs text-foreground-500 whitespace-nowrap">{note}</p>
-          )}
+          <p className="mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep max-w-2xl">
+            {desc}
+          </p>
         </div>
 
         {clients.length > 0 ? (
@@ -80,6 +75,9 @@ export default function ClientLogoWall({
             <p className="mt-4 font-heading text-base font-bold text-foreground-950">{title} 로고 준비 중</p>
             <p className="mt-2 text-[13px] text-foreground-600 leading-relaxed break-keep">{emptyText}</p>
           </div>
+        )}
+        {note && clients.length > 0 && (
+          <p className="mt-5 md:mt-6 text-[12px] md:text-[13px] text-foreground-600 leading-relaxed break-keep">{note}</p>
         )}
       </div>
     </section>
