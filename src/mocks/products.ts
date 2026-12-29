@@ -1075,7 +1075,7 @@ export const productContents: Record<string, ProductContent> = {
     lead: '여러 태양광 발전소를 한곳에서 모니터링하고 관리하는 통합 솔루션입니다.',
     intro: {
       paragraph: 'PV 통합발전소 솔루션은 태양광 발전 시스템을 종합적으로 모니터링하고 효율적으로 관리하기 위한 솔루션입니다. ‘종합 센터관리’, ‘발전소 그룹관리’, ‘개인발전소관리’를 스마트하게 관리·운영할 수 있도록 구현했습니다.',
-      images: [img('emeg-1', 'EMEG 통합 모니터링 시스템 종합현황 화면')],
+      images: [img('emeg-screen-overview', 'EMEG 통합 모니터링 시스템 종합현황 화면')],
       photo: true,
       features: [
         { icon: 'ri-database-2-line', text: '분산된 발전 Data의 통합 관리와 효율적인 운영기능' },
@@ -1088,10 +1088,10 @@ export const productContents: Record<string, ProductContent> = {
       {
         title: '솔루션',
         images: [
-          img('emeg-2', 'EMEG 전국 발전소 지도 화면', '전국 발전 현황'),
-          img('emeg-data-1', 'EMEG 운영 데이터 화면', '운영 데이터'),
-          img('emeg-data-2', 'EMEG 일 발전량 분석 화면', '일 발전량 분석'),
-          img('emeg-mobile', 'EMEG 모바일 앱', '모바일 앱'),
+          img('emeg-screen-map', 'EMEG 전국 발전소 지도 화면', '전국 발전 현황'),
+          img('emeg-screen-operation', 'EMEG 운영 데이터 화면', '운영 데이터'),
+          img('emeg-screen-daily', 'EMEG 일 발전량 분석 화면', '일 발전량 분석'),
+          img('emeg-screen-mobile', 'EMEG 모바일 앱', '모바일 앱'),
         ],
         link: { label: 'EMEG (PV 통합발전 솔루션) 바로가기', href: 'http://ens-datacenter.kr/' },
       },
