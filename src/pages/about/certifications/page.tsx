@@ -6,6 +6,7 @@ export default function AboutCertifications() {
     <SubPageLayout
       groupLabel="회사소개"
       pageLabel="인증현황"
+      ownNavOnly
       eyebrow="Certification"
       title="인증서로 증명하는 기술력"
       desc="ISO 경영시스템, 소프트웨어 품질인증 1등급, KC 인증, 시공업 등록, 정부 지정까지 보유한 인증서를 한눈에 확인하세요."

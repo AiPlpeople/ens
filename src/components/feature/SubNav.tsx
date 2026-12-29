@@ -34,7 +34,7 @@ export default function SubNav({ items }: SubNavProps) {
             const base = it.href.split('#')[0];
             const isActive = !it.href.includes('#') && isWithin(base);
             return (
-              <li key={`${it.label}-${it.href}`} className="shrink-0 md:flex-1 border-r border-background-200 last:border-r-0">
+              <li key={`${it.label}-${it.href}`} className={`shrink-0 border-background-200 ${items.length === 1 ? 'min-w-[120px] md:w-44' : 'md:flex-1 border-r last:border-r-0'}`}>
                 <SmartLink
                   to={it.href}
                   data-active={isActive}

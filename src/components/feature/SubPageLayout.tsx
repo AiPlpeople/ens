@@ -20,6 +20,8 @@ type SubPageLayoutProps = {
   image: string;
   documentTitle: string;
   cta: { title: string; desc: string; phone?: string };
+  /** 상단 메뉴에 따로 있는 페이지는 하위 메뉴 줄에 자기 항목만 보여 줍니다. */
+  ownNavOnly?: boolean;
   children: ReactNode;
 };
 
@@ -32,6 +34,7 @@ export default function SubPageLayout({
   image,
   documentTitle,
   cta,
+  ownNavOnly,
   children,
 }: SubPageLayoutProps) {
   useReveal();
@@ -39,7 +42,7 @@ export default function SubPageLayout({
   usePageTitle(documentTitle);
 
   const group = navGroups.find((g) => g.label === groupLabel);
-  const items = group?.items ?? [];
+  const items = (group?.items ?? []).filter((item) => !ownNavOnly || item.label === pageLabel);
 
   return (
     <div className="min-h-screen bg-background-50">
