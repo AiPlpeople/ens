@@ -1122,9 +1122,9 @@ export const productContents: Record<string, ProductContent> = {
       {
         title: '운영시스템',
         images: [
-          img('ess-monitoring-2', '태양광 발전 연동 ESS 화면', '태양광 발전 연동 ESS'),
-          img('ess-monitoring-3', 'ESS 주요데이터 통합 관제 화면', 'ESS 주요데이터 통합 관제'),
-          img('ess-monitoring-4', 'PV연계형 ESS 통계 및 이력보기 화면', 'PV연계형 ESS 통계 및 이력보기'),
+          img('ess-screen-link', '태양광 발전 연동 ESS 화면', '태양광 발전 연동 ESS'),
+          img('ess-screen-overview', 'ESS 주요데이터 통합 관제 화면', 'ESS 주요데이터 통합 관제'),
+          img('ess-screen-stats', 'PV연계형 ESS 통계 및 이력보기 화면', 'PV연계형 ESS 통계 및 이력보기'),
         ],
       },
       {
