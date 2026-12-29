@@ -240,7 +240,7 @@ export default function ProductDiagram({ name }: { name: DiagramName }) {
   return (
     <figure className="rounded-lg border border-background-200 bg-white overflow-hidden">
       <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="구성도">
-        <div className="min-w-[820px] p-4 md:p-7"><Diagram /></div>
+        <div className={`p-4 md:p-7 ${name === 'ess-layout' ? 'min-w-[700px] max-w-[880px] mx-auto' : 'min-w-[820px]'}`}><Diagram /></div>
       </div>
       <p className="lg:hidden border-t border-background-200 bg-background-100 px-4 py-2 text-center text-[12px] text-foreground-600">옆으로 밀면 전체 구성도를 볼 수 있습니다</p>
     </figure>

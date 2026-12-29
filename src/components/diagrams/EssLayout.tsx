@@ -19,7 +19,7 @@ function Dim({ from, to, at, vertical, text, shift = 0 }: { from: number; to: nu
     <g>
       <path d={vertical ? `M${at} ${a}V${b}` : `M${a} ${at}H${b}`} {...thin} />
       <path d={tick(a) + tick(b)} stroke={C.dark} strokeWidth={1.8} />
-      <T x={vertical ? at + shift : mid + shift} y={vertical ? mid + 6 : at - 8} size={16} fill={C.sub}>{text}</T>
+      <T x={vertical ? at + shift : mid + shift} y={vertical ? mid + 7 : at - 8} size={19} fill={C.sub}>{text}</T>
     </g>
   );
 }
@@ -34,7 +34,7 @@ function Unit({ x, y, w, h, stroke = C.dark, fill = '#fff', dash, children }: { 
 }
 
 const Upright = ({ x, y, children }: { x: number; y: number; children: string }) => (
-  <g transform={`rotate(-90 ${X(x)} ${Y(y)})`}><T x={X(x)} y={Y(y) + 5} size={15}>{children}</T></g>
+  <g transform={`rotate(-90 ${X(x)} ${Y(y)})`}><T x={X(x)} y={Y(y) + 5} size={18}>{children}</T></g>
 );
 
 const wall = { fill: '#C9D6E2', stroke: C.dark, strokeWidth: 1.6 };
@@ -44,15 +44,15 @@ const door = { fill: 'none', stroke: C.brand };
 export default function EssLayout() {
   return (
     <Canvas w={1300} h={985} label="All in one ESS 내부 배치도. 가로 3,690, 세로 2,700 mm 컨테이너 안에 배터리실과 PCS실이 나뉘어 있습니다.">
-      <T x={24} y={38} size={22} weight={700} anchor="start" fill={C.brand}>내부 배치도</T>
-      <T x={146} y={38} size={16} weight={500} anchor="start" fill={C.sub}>단위: mm</T>
+      <T x={24} y={38} size={26} weight={700} anchor="start" fill={C.brand}>내부 배치도</T>
+      <T x={168} y={38} size={19} weight={500} anchor="start" fill={C.sub}>단위: mm</T>
 
       {/* 치수 보조선 */}
       <g stroke={C.edge} strokeWidth={1}>
         {[[0, 45], [145, 82], [1545, 118], [1645, 118], [3545, 82], [3690, 45]].map(([x, y]) => <path key={x} d={`M${X(x)} ${Y(0) - 6}V${y}`} />)}
         {[0, 145, 1815, 2975, 3545, 3690].map((x) => <path key={x} d={`M${X(x)} ${Y(2700) + 6}V${Y(2700) + 92}`} />)}
         {[0, 145, 1095, 2255, 2555, 2700].map((y) => <path key={y} d={`M${X(0) - 6} ${Y(y)}H62`} />)}
-        {[0, 145, 2555, 2700].map((y) => <path key={y} d={`M${X(3690) + 6} ${Y(y)}H${y === 145 || y === 2555 ? 1186 : 1246}`} />)}
+        {[0, 145, 2555, 2700].map((y) => <path key={y} d={`M${X(3690) + 6} ${Y(y)}H${y === 145 || y === 2555 ? 1186 : 1258}`} />)}
       </g>
 
       {/* 방 바닥과 벽 */}
@@ -76,13 +76,13 @@ export default function EssLayout() {
       <path d={`M${X(2975)} ${Y(3860)}A${1160 * K} ${1160 * K} 0 0 1 ${X(1815)} ${Y(2700)}`} {...door} strokeWidth={1.8} strokeDasharray="8 6" />
 
       {/* 배터리실 */}
-      <Unit x={445} y={445} w={592} h={973} stroke={C.alert} fill="#FDE9E4"><T x={X(741)} y={Y(900)} size={18} weight={700} fill={C.alert}>BATTERY</T></Unit>
-      <Unit x={690} y={165} w={800} h={190} dash><T x={X(1090)} y={Y(287)} size={15}>에어컨(A/C)</T></Unit>
+      <Unit x={445} y={445} w={592} h={973} stroke={C.alert} fill="#FDE9E4"><T x={X(741)} y={Y(900)} size={21} weight={700} fill={C.alert}>BATTERY</T></Unit>
+      <Unit x={690} y={165} w={800} h={190} dash><T x={X(1090)} y={Y(287)} size={18}>에어컨(A/C)</T></Unit>
       <Unit x={1366} y={1851} w={179} h={504}><Upright x={1455} y={2103}>DCP</Upright></Unit>
       <path d={`M${X(1366)} ${Y(2355)}h${-504 * K}A${504 * K} ${504 * K} 0 0 1 ${X(1366)} ${Y(1851)}`} {...door} strokeWidth={1.6} strokeDasharray="6 5" />
 
       {/* PCS실 */}
-      <Unit x={2045} y={645} w={900} h={850} stroke={C.brand} fill={C.soft}><T x={X(2495)} y={Y(1105)} size={20} weight={700} fill={C.navy}>PCS</T></Unit>
+      <Unit x={2045} y={645} w={900} h={850} stroke={C.brand} fill={C.soft}><T x={X(2495)} y={Y(1105)} size={24} weight={700} fill={C.navy}>PCS</T></Unit>
       <path d={`M${X(2045)} ${Y(1495)}v${900 * K}A${900 * K} ${900 * K} 0 0 0 ${X(2945)} ${Y(1495)}`} {...door} strokeWidth={1.6} strokeDasharray="6 5" />
       <Unit x={3325} y={190} w={200} h={800} dash><Upright x={3425} y={590}>에어컨(A/C)</Upright></Unit>
       <Unit x={3245} y={1692} w={300} h={798}><Upright x={3395} y={2091}>AC 패널</Upright></Unit>
@@ -93,24 +93,24 @@ export default function EssLayout() {
       <Unit x={3690} y={332} w={290} h={600} fill={C.body}><Upright x={3835} y={632}>실외기</Upright></Unit>
       <rect x={X(3277)} y={Y(2555)} width={117 * K} height={145 * K} fill={C.dark} />
       <path d={`M${X(3335)} ${Y(2700)}V${Y(3230)}H${X(3480)}`} stroke={C.dark} strokeWidth={1.6} fill="none" />
-      <T x={X(3510)} y={Y(3230) + 6} size={16} anchor="start">전력인입구</T>
+      <T x={X(3510)} y={Y(3230) + 6} size={19} anchor="start">전력인입구</T>
 
       {/* 바깥 치수 */}
       <Dim from={0} to={3690} at={50} text="3,690" />
-      <Dim from={0} to={145} at={88} text="145" shift={-24} /><Dim from={145} to={3545} at={88} text="3,400" /><Dim from={3545} to={3690} at={88} text="145" shift={24} />
+      <Dim from={0} to={145} at={88} text="145" shift={-27} /><Dim from={145} to={3545} at={88} text="3,400" /><Dim from={3545} to={3690} at={88} text="145" shift={27} />
       <Dim from={145} to={1545} at={125} text="1,400" /><Dim from={1545} to={1645} at={125} text="100" /><Dim from={1645} to={3545} at={125} text="1,900" />
-      <Dim from={0} to={145} at={Y(2700) + 86} text="145" shift={-24} /><Dim from={145} to={1815} at={Y(2700) + 86} text="1,670" />
-      <Dim from={1815} to={2975} at={Y(2700) + 86} text="1,160" /><Dim from={2975} to={3545} at={Y(2700) + 86} text="570" shift={-14} /><Dim from={3545} to={3690} at={Y(2700) + 86} text="145" shift={24} />
-      <Dim vertical from={0} to={145} at={68} text="145" shift={-28} /><Dim vertical from={145} to={1095} at={68} text="950" /><Dim vertical from={1095} to={2255} at={68} text="1,160" />
-      <Dim vertical from={2255} to={2555} at={68} text="300" /><Dim vertical from={2555} to={2700} at={68} text="145" shift={-28} />
-      <Dim vertical from={0} to={145} at={1180} text="145" shift={28} /><Dim vertical from={145} to={2555} at={1180} text="2,410" /><Dim vertical from={2555} to={2700} at={1180} text="145" shift={28} />
-      <Dim vertical from={0} to={2700} at={1240} text="2,700" />
+      <Dim from={0} to={145} at={Y(2700) + 86} text="145" shift={-27} /><Dim from={145} to={1815} at={Y(2700) + 86} text="1,670" />
+      <Dim from={1815} to={2975} at={Y(2700) + 86} text="1,160" /><Dim from={2975} to={3545} at={Y(2700) + 86} text="570" shift={-14} /><Dim from={3545} to={3690} at={Y(2700) + 86} text="145" shift={27} />
+      <Dim vertical from={0} to={145} at={68} text="145" shift={-32} /><Dim vertical from={145} to={1095} at={68} text="950" /><Dim vertical from={1095} to={2255} at={68} text="1,160" />
+      <Dim vertical from={2255} to={2555} at={68} text="300" /><Dim vertical from={2555} to={2700} at={68} text="145" shift={-32} />
+      <Dim vertical from={0} to={145} at={1180} text="145" shift={32} /><Dim vertical from={145} to={2555} at={1180} text="2,410" /><Dim vertical from={2555} to={2700} at={1180} text="145" shift={32} />
+      <Dim vertical from={0} to={2700} at={1252} text="2,700" />
 
       {/* 안쪽 치수 */}
       <Dim vertical from={145} to={445} at={X(560)} text="300" />
       <Dim from={145} to={445} at={Y(1180)} text="300" /><Dim from={1037} to={1545} at={Y(1180)} text="508" />
       <Dim vertical from={1418} to={2555} at={X(620)} text="1,137" />
-      <Dim vertical from={2355} to={2555} at={X(1455)} text="200" shift={-24} />
+      <Dim vertical from={2355} to={2555} at={X(1455)} text="200" shift={-27} />
       <Dim vertical from={145} to={645} at={X(2210)} text="500" />
       <Dim from={1645} to={2045} at={Y(1300)} text="400" /><Dim from={2945} to={3545} at={Y(1300)} text="600" />
       <path d={`M${X(2945)} ${Y(1495)}V${Y(2110)}`} {...thin} strokeWidth={1} /><Dim from={2945} to={3245} at={Y(2091)} text="300" />
