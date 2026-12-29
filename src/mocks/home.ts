@@ -704,7 +704,7 @@ export const history: HistoryGroup[] = [
     year: '2023',
     items: [
       { month: '10월', text: '가스절연개폐장치 직접생산확인 취득' },
-      { month: '03월', text: '최대주주 변경 및 광명전기 계열 분리' },
+      { month: '03월', text: '최대주주 변경' },
     ],
   },
   {
@@ -732,11 +732,7 @@ export const history: HistoryGroup[] = [
   },
   {
     year: '2005',
-    items: [{ month: '06월', text: '(주)광명에스지 상호 변경 및 경기 안산 본점 이전' }],
-  },
-  {
-    year: '2003',
-    items: [{ month: '09월', text: '(주)광명에이씨에스 상호 변경 · 광명전기 계열 편입' }],
+    items: [{ month: '06월', text: '경기 안산 본점 이전' }],
   },
   {
     year: '1998',

@@ -2,7 +2,6 @@ import SubPageLayout from '@/components/feature/SubPageLayout';
 
 const videos = [
   { id: 'ZIvyobbg9gI', title: '(주)이엔에스일렉트릭 홍보영상 (2015~2024)' },
-  { id: '6SSfts2w-2E', title: '광명그룹 홍보영상' },
 ];
 
 export default function PrVideo() {
@@ -21,7 +20,7 @@ export default function PrVideo() {
       }}
     >
       <section className="bg-background-50 py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="mx-auto px-4 md:px-6 grid grid-cols-1 gap-6 md:gap-8 max-w-4xl">
           {videos.map((v) => (
             <figure key={v.id} className="reveal bg-background-100 border border-background-200 rounded-lg overflow-hidden">
               <iframe

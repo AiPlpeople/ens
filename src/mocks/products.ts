@@ -1141,7 +1141,6 @@ export const productContents: Record<string, ProductContent> = {
               ['양산자원', '2,500 kW', '1,644 kWh', '2018. 09', '운영'],
               ['아진피앤피', '2,000 kW', '8,401 kWh', '2018. 11', '운영'],
               ['피엔씨테크', '100 kW', '296 kWh', '2021. 02', '운영'],
-              ['광명전기', '100 kW', '296 kWh', '2021. 02', '운영'],
               ['피에스 솔라1호', '1,000 kW', '1,739 kWh', '2022. 10', '운영'],
             ],
           },
@@ -1280,13 +1279,7 @@ export const productContents: Record<string, ProductContent> = {
             ],
           },
         ],
-        smallImages: true,
-        images: [
-          img('wireless-temp-sensor', '무선 온도 센서 외형과 치수', '온도 센서'),
-          img('wireless-humidity-sensor', '무선 습도 센서 외형과 치수', '습도 센서'),
-          img('wireless-receiver', '무선수신기 외형과 치수', '무선수신기'),
-          img('wireless-temperature-1', '터치패널 외형과 치수', '터치패널'),
-        ],
+        images: [img('wireless-temperature-1', '터치패널 외형과 치수', '터치패널 외형')],
       },
       {
         title: 'Network · 관제 시스템 구성도',
