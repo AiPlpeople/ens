@@ -1,12 +1,16 @@
 /** 사업분야 세부 제품 내용 — 기존 홈페이지(ens-km.co.kr)의 제품 페이지에서 옮겼습니다. */
+import type { DiagramName } from '@/components/diagrams/names';
+
 export type ProductTable = { caption?: string; head?: string[]; rows: string[][] };
-export type ProductImage = { src: string; alt: string; caption?: string };
+export type ProductImage = { src: string; alt: string; caption?: string; points?: string[] };
 export type ProductSection = {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
   groups?: { title: string; items: string[] }[];
   tables?: ProductTable[];
+  /** 직접 그린 구성도 */
+  diagrams?: DiagramName[];
   images?: ProductImage[];
   note?: string;
   link?: { label: string; href: string };
@@ -17,10 +21,11 @@ export type ProductContent = {
   sections: ProductSection[];
 };
 
-const img = (name: string, alt: string, caption?: string): ProductImage => ({
+const img = (name: string, alt: string, caption?: string, points?: string[]): ProductImage => ({
   src: `${import.meta.env.BASE_URL}images/products/${name}.webp`,
   alt,
   caption,
+  points,
 });
 
 const same = (label: string, value: string, count: number) => [label, ...Array<string>(count).fill(value)];
@@ -44,7 +49,7 @@ export const productContents: Record<string, ProductContent> = {
         title: '주요 기능',
         bullets: ['종합현황', '운영 등록 관리', '제어 출력', '(이벤트/제어/운영) 이력', '설비 고장 이력', '설비 등록 관리', '그룹 관리', '알림톡 전송'],
       },
-      { title: '구성도', images: [img('smart-safety-1', 'DCMS 통합 시스템과 배전반 도어락 구성도')] },
+      { title: '구성도', diagrams: ['dcms'] },
       {
         title: 'DCMS 기능',
         images: [
@@ -408,7 +413,8 @@ export const productContents: Record<string, ProductContent> = {
           '각 기기는 상시 부하전류와 이상 발생 시 고장전류 차단에도 탁월한 성능과 내구성 보유',
           '3상 일괄형 GIS와 비교하여 사고의 파급이 적으며, 사고 후 복구(수리, 교체)에 걸리는 시간도 짧음',
         ],
-        images: [img('29kv-egis-1', '29kV EGIS (철도용) 구성과 외관')],
+        diagrams: ['rail-egis'],
+        images: [img('29kv-egis-front', '29kV EGIS (철도용) 정면', '정면'), img('29kv-egis-side', '29kV EGIS (철도용) 측면', '측면')],
       },
       {
         title: '사양',
@@ -570,7 +576,11 @@ export const productContents: Record<string, ProductContent> = {
           '전력 품질데이터',
         ],
       },
-      { title: '시스템 구성', images: [img('smart-power-supply-1', '스마트급전 시스템 구성도')] },
+      {
+        title: '시스템 구성',
+        bullets: ['FEP 구동', '구동 프로그램 관리', '서버 통신', '메모리 동기화', '전체 Client 프로그램 관리', 'SDP와의 통신', '프로세스 종료', 'FEP Standby 실행'],
+        diagrams: ['smart-power-supply'],
+      },
       {
         title: '장치별 구성',
         tables: [
@@ -622,7 +632,7 @@ export const productContents: Record<string, ProductContent> = {
           '전력회로보호감시장치',
         ],
       },
-      { title: '시스템 구성', images: [img('railway-control-panel-1', '전철제어반 시스템 구성도')] },
+      { title: '시스템 구성', diagrams: ['railway-control-panel'] },
     ],
   },
   'rail/cu': {
@@ -643,7 +653,7 @@ export const productContents: Record<string, ProductContent> = {
           'SCADA 및 소규모장치와 데이터를 전송하기 위한 변복조부 등으로 구성된 각 장치를 함체에 실장',
           '필요 시 기능 Module(DI/O, AI)을 조합하여 RTU로도 사용 가능',
         ],
-        images: [img('cu-1', '통신제어장치(CU) 구성도')],
+        diagrams: ['cu'],
       },
       {
         title: '구성목록',
@@ -786,7 +796,8 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '구성',
-        images: [img('all-in-one-ess-1', 'All in one ESS 시스템 구성도', '시스템 구성'), img('all-in-one-ess-2', 'All in one ESS 외형과 배치도', '외형 · 배치')],
+        diagrams: ['all-in-one-ess'],
+        images: [img('all-in-one-ess-2', 'All in one ESS 외형과 배치도', '외형 · 배치')],
       },
       {
         title: '구축현황',
@@ -838,7 +849,7 @@ export const productContents: Record<string, ProductContent> = {
           '이엔에스일렉트릭은 배전반, DR, 에너지 관제 솔루션을 개발하고 PV & ESS EPC 및 운영을 수행하는 신재생에너지 전문기업',
           '2020년 기준 ESS 28개 사업장 102MWh EPC 및 다양한 사업장 모니터링 서비스 제공',
         ],
-        images: [img('ess-monitoring-1', 'ESS 모니터링 서비스 구성도')],
+        diagrams: ['ess-monitoring'],
       },
       {
         title: '주요 서비스 내용',
@@ -917,8 +928,22 @@ export const productContents: Record<string, ProductContent> = {
         ],
         note: '상기 사양은 시스템의 성능 향상을 위해 변경될 수 있습니다.',
       },
-      { title: '시스템 구성', images: [img('epms-2', 'ePMS 시스템 구성도')] },
-      { title: '기능', images: [img('epms-3', 'ePMS 충방전 감시, 출력제어, 원격제어, 데이터 조회, 스케줄 운전 화면')] },
+      {
+        title: '시스템 구성',
+        bullets: ['별도의 시스템 구축 없이 2개의 장비 기능을 일체화', 'PCS에 장착한 ePMS로 유지관리에 탁월한 시스템'],
+        diagrams: ['epms'],
+      },
+      {
+        title: '기능',
+        images: [
+          img('epms-screen-1', 'ePMS 충·방전 운전 현황 감시 기능 화면', '충·방전 운전 현황 감시 기능'),
+          img('epms-screen-2', 'ePMS 현장에서의 충·방전 출력제어 기능 화면', '현장에서의 충·방전 출력제어 기능'),
+          img('epms-screen-3', 'ePMS 원격운전 중인 제어현황 모니터링 기능 화면', '원격운전 중인 제어현황 모니터링 기능'),
+          img('epms-screen-4', 'ePMS 원격관제를 위한 modbus sunspec 지원 기능 화면', '원격관제를 위한 modbus sunspec 지원 기능'),
+          img('epms-screen-5', 'ePMS ESS 연계 장비들의 계측데이터 조회 화면', 'ESS 연계 장비들의 계측데이터 조회'),
+          img('epms-screen-6', 'ePMS 스케줄에 의한 자동 운전제어 기능 화면', '스케줄에 의한 자동 운전제어 기능'),
+        ],
+      },
       { title: '일체형 구축현장', images: [img('epms-4', 'ePMS 일체형 ESS 구축현장')] },
     ],
   },
@@ -1003,7 +1028,8 @@ export const productContents: Record<string, ProductContent> = {
       {
         title: 'Network · 관제 시스템 구성도',
         bullets: ['데스크탑, 태블릿, 스마트폰 원격 관제기능', '온·습도, 진동에 의한 이벤트 발생 시 SNS 통보', '온·습도, 진동 패턴 분석 기능', '설비 이력·유지·보수 관리'],
-        images: [img('wireless-temperature-2', '무선 온도감시 네트워크 및 관제 시스템 구성도')],
+        diagrams: ['wireless-network', 'wireless-panels'],
+        images: [img('wireless-panel-inside', '센서를 설치한 배전반 내부', '배전반 내부'), img('wireless-sensor-mounted', '설비에 부착한 무선 센서', '센서 부착 모습')],
       },
       {
         title: '터치패널 · PC 모니터링',
@@ -1032,12 +1058,12 @@ export const productContents: Record<string, ProductContent> = {
           { title: '단로기 감시', items: ['열화상 및 실화상 관제·모니터링', '단로기 동작 실시간 인식 및 알람', '열화상 측정 구역 감시 및 알람'] },
           { title: '부분방전 감시', items: ['부분방전 발생 모니터링, Log Data 저장', '부분방전 알람기능'] },
         ],
-        images: [img('remote-monitoring-1', 'GIS 동작감시 및 열화감지 구성도')],
+        diagrams: ['gis-detection'],
       },
       {
         title: 'Remote Device',
         groups: [{ title: '동시 관제 및 알람, 이벤트 관리', items: ['다수의 GIS 원격관제', '알람 이벤트 기록 저장, 실시간 경보 알림'] }],
-        images: [img('remote-monitoring-2', '다수의 GIS 상태감시 시스템 통합관제 구성도')],
+        diagrams: ['gis-integrated'],
       },
     ],
   },
@@ -1056,9 +1082,21 @@ export const productContents: Record<string, ProductContent> = {
             items: ['등록된 함체 각각의 계측, 상태, 출력 Data를 한눈에 모니터링', '실시간 이벤트 현황과 제어(조작) 출력 상태를 확인할 수 있는 인터페이스', '연계된 통신상태를 실시간으로 감시'],
           },
         ],
-        images: [img('enclosure-1', '함체관리 시스템 원격 통합 관제 화면')],
+        images: [
+          img('enclosure-main', '함체관리 시스템 원격 통합 관제 화면', '원격 통합 관제', ['등록 함체 실시간 계측·상태 현황', '금일 실시간 이벤트 현황', '금일 실시간 제어 출력 현황', '등록 함체의 실시간 통신 상태 현황']),
+        ],
       },
-      { title: '주요 관리 기능', images: [img('enclosure-2', '함체관리 시스템 운영 및 이력 관리 화면', '운영 · 이력 관리')] },
+      {
+        title: '주요 관리 기능',
+        images: [
+          img('enclosure-manage-1', '함체관리 시스템 Login 화면', 'Login', ['접속은 Admin만 가능', '로그인 후 기능에 따라 아이디와 암호로 관제 기능을 수행']),
+          img('enclosure-manage-2', '함체관리 시스템 ID 관리 화면', 'ID 관리', ['Admin 계정으로 아이디를 관리', '3단계 ID 레벨로 모니터링, 제어 설정, 제어 출력 등이 가능']),
+          img('enclosure-manage-3', '함체관리 시스템 함체 등록 관리 화면', '함체 등록 관리', ['장치 번호를 기준으로 IP주소, PORT, 함체 명칭, 설치위치, 통신사용여부, 재접속 사용여부 등 기본 정보 관리']),
+          img('enclosure-manage-4', '함체관리 시스템 함체 통신 IP와 광 허브 IP 설정 화면', '함체 통신 IP와 광 허브 IP 설정', ['함체에 연결된 장치의 통신망과 관제 프로그램의 네트워크 망 상태 확인을 위한 IP 설정']),
+          img('enclosure-manage-5', '함체관리 시스템 함체 제어 이력 화면', '함체 제어 이력', ['함체의 원격 제어(조작) 로그 확인', '제어 출력을 지시한 ID까지 확인 가능']),
+          img('enclosure-manage-6', '함체관리 시스템 함체 데이터 이력 · Excel 보고서 화면', '함체 데이터 이력 · Excel 보고서', ['함체의 온·습도, 전압, 전류, 상태 등 계측 데이터 이력 조회, 출력']),
+        ],
+      },
       {
         title: '주요 감시 기능',
         bullets: [
@@ -1067,7 +1105,11 @@ export const productContents: Record<string, ProductContent> = {
           '각 함체와 관리 S/W의 통신 끊김 시에 자동 재접속 기능',
           '각 함체 제어출력 운전자의 해당 ID 이력관리',
         ],
-        images: [img('enclosure-3', '함체관리 시스템 제어·출력 관리 및 통신현황 감시 화면', '제어 · 출력 관리 및 통신현황 감시')],
+        images: [
+          img('enclosure-watch-1', '함체관리 시스템 등록 함체 통신 현황 화면', '등록 함체 통신 현황', ['설치·운영 중인 함체의 네트워크 망 상태 감시', '각 함체별 통신상태 모니터링']),
+          img('enclosure-watch-2', '함체관리 시스템 각 함체별 설정 값 관리 화면', '각 함체별 설정 값 관리', ['등록된 함체의 제어 설정 값 비교', '원하는 함체의 제어 설정 변경']),
+          img('enclosure-watch-3', '함체관리 시스템 각 함체별 제어 출력 화면', '각 함체별 제어 출력', ['등록된 함체의 장치 출력 현황 비교', '원하는 함체의 제어 출력']),
+        ],
         tables: [
           {
             caption: '운영을 위한 최소 PC 사양',
@@ -1080,7 +1122,15 @@ export const productContents: Record<string, ProductContent> = {
           },
         ],
       },
-      { title: '모바일 앱', images: [img('enclosure-4', '함체관리 모바일 제어 앱 화면', '모바일 제어 앱')] },
+      {
+        title: '모바일 앱',
+        images: [
+          img('enclosure-app-1', '함체관리 모바일 앱 함체 현황 화면', '함체 현황', ['선택한 함체의 센서, 계측 및 상태 현황', '센서별 실시간 계측 및 상태 변화']),
+          img('enclosure-app-2', '함체관리 모바일 앱 알람 현황 화면', '알람 현황', ['선택한 함체의 알람 현황', '항목별 설정치, 계측치에 따른 정상, 오류 상태 감시']),
+          img('enclosure-app-3', '함체관리 모바일 앱 함체 제어 화면', '함체 제어', ['선택한 함체의 제어 변경', '장치별 실시간 상태 감시 및 제어 기능', '알람 리셋 기능']),
+          img('enclosure-app-4', '함체관리 모바일 앱 함체 제어 다이얼로그 화면', '함체 제어 다이얼로그', ['선택한 함체의 장치 상태 제어 다이얼로그', '버튼 선택에 따른 제어 변경 기능']),
+        ],
+      },
     ],
   },
 };

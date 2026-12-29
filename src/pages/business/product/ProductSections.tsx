@@ -1,3 +1,4 @@
+import ProductDiagram from '@/components/diagrams/ProductDiagram';
 import type { ProductImage, ProductSection, ProductTable } from '@/mocks/products';
 
 function Table({ caption, head, rows }: ProductTable) {
@@ -38,7 +39,7 @@ function Table({ caption, head, rows }: ProductTable) {
 }
 
 function Images({ images }: { images: ProductImage[] }) {
-  const layout = images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+  const layout = images.length === 1 ? '' : images.length === 2 ? 'md:grid-cols-2' : images.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3';
   return (
     <div className={`grid grid-cols-1 gap-4 md:gap-5 ${layout}`}>
       {images.map((image) => (
@@ -47,7 +48,19 @@ function Images({ images }: { images: ProductImage[] }) {
             <img src={image.src} alt={image.alt} loading="lazy" className="max-w-full max-h-[520px] w-auto h-auto object-contain" />
           </a>
           {image.caption && (
-            <figcaption className="border-t border-background-200 bg-background-100 px-4 py-2.5 text-center text-[13px] text-foreground-700 break-keep">{image.caption}</figcaption>
+            <figcaption className={`border-t border-background-200 bg-background-100 px-4 py-2.5 ${image.points ? 'md:min-h-[116px]' : 'text-center'}`}>
+              <span className={image.points ? 'block pt-1 text-[15px] font-semibold text-foreground-950 break-keep' : 'text-[13px] text-foreground-700 break-keep'}>{image.caption}</span>
+              {image.points && (
+                <ul className="mt-2 pb-1.5 space-y-1">
+                  {image.points.map((text) => (
+                    <li key={text} className="flex items-start gap-2 text-[13px] text-foreground-700 leading-relaxed break-keep">
+                      <span className="mt-[0.6em] w-1 h-1 shrink-0 rounded-full bg-accent-500" />
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </figcaption>
           )}
         </figure>
       ))}
@@ -89,6 +102,7 @@ export default function ProductSections({ sections }: { sections: ProductSection
                 ))}
               </div>
             )}
+            {section.diagrams?.map((name) => <ProductDiagram key={name} name={name} />)}
             {section.images && <Images images={section.images} />}
             {section.tables && (
               <div className={section.tables.length > 1 ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : ''}>
