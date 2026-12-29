@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import { benefits } from '@/mocks/pages';
 import TitleRow from '@/components/feature/TitleRow';
+import Lines from '@/components/feature/Lines';
 
 const hiringSteps = [
   { no: '01', title: '서류 접수', desc: '직무 기술서 중심으로 경력과 수행 프로젝트를 확인합니다.' },
@@ -32,7 +33,7 @@ export default function AboutBenefits() {
             <TitleRow
               title="제도와 환경"
               titleClass="text-2xl md:text-[34px] leading-snug text-brand"
-              desc={['제조 현장과 사무직의 근무 형태가 다르기 때문에,', '제도는 직군별로 적용 기준을 나눠 운영합니다.']}
+              desc="제조 현장과 사무직의 근무 형태가 다르기 때문에, 제도는 직군별로 적용 기준을 나눠 운영합니다."
             />
           </div>
 
@@ -64,10 +65,7 @@ export default function AboutBenefits() {
               <h3 className="font-heading text-lg md:text-xl font-bold text-foreground-950 leading-snug break-keep">
                 가족친화기업 인증 (2026 ~ 2029)
               </h3>
-              <p className="mt-3 text-[13px] text-foreground-700 leading-relaxed break-keep">
-                출산·육아 휴가, 자녀 돌봄 지원, 유연 근무 운영 실적을 인정받아 가족친화기업 인증을 받았습니다.
-                인증 기간 동안 제도를 유지하고 매년 운영 실적을 점검합니다.
-              </p>
+              <p className="mt-3 text-[13px] text-foreground-700 leading-relaxed break-keep"><Lines text="출산·육아 휴가, 자녀 돌봄 지원, 유연 근무 운영 실적을 인정받아 가족친화기업 인증을 받았습니다. 인증 기간 동안 제도를 유지하고 매년 운영 실적을 점검합니다." /></p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {['출산 · 육아 휴가', '자녀 돌봄 지원', '유연 근무', '가족 초청 행사'].map((t) => (
                   <span

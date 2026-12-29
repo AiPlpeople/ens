@@ -26,7 +26,7 @@ export default function AboutLocation() {
             <TitleRow
               title="영업은 과천, 생산과 연구는 안산"
               titleClass="text-2xl md:text-[34px] leading-snug text-brand"
-              desc={['과천사무소가 영업·견적을 맡고, 안산 본사·공장과 연구소가 가까이 있어', '설계 변경과 품질 확인이 빠르게 이루어집니다.']}
+              desc="과천사무소가 영업·견적을 맡고, 안산 본사·공장과 연구소가 가까이 있어 설계 변경과 품질 확인이 빠르게 이루어집니다."
             />
           </div>
 

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { contactInfo } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 type PageCtaProps = {
   title: string;
@@ -17,7 +18,7 @@ export default function PageCta({ title, desc, phone }: PageCtaProps) {
           <div className="max-w-2xl">
             <p className="font-label text-accent-700 text-xs md:text-sm tracking-[0.16em] mb-3">CONTACT</p>
             <h2 className="font-heading text-xl md:text-[30px] font-bold leading-snug text-brand break-keep">{title}</h2>
-            <p className="mt-3 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">{desc}</p>
+            <p className="mt-3 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep"><Lines text={desc} /></p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link

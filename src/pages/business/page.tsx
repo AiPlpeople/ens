@@ -9,6 +9,7 @@ import usePageTitle from '@/hooks/usePageTitle';
 import Applications from '@/pages/home/components/Applications';
 import BusinessCards from './components/BusinessCards';
 import { businessCategories, navGroups } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 const businessNavItems = navGroups.find((g) => g.href === '/business')?.items ?? [];
 
@@ -38,9 +39,7 @@ export default function Business() {
                 <h2 className="font-heading text-[26px] leading-[1.34] md:text-[38px] font-bold text-brand break-keep">
                   제품 카테고리
                 </h2>
-                <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed max-w-xl break-keep">
-                  총 {businessCategories.length}개 분야의 설비를 자체 설계·제조합니다. 각 카테고리에서 기본 사양과 보유 인증을 확인하세요.
-                </p>
+                <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep"><Lines text={`총 ${businessCategories.length}개 분야의 설비를 자체 설계·제조합니다. 각 카테고리에서 기본 사양과 보유 인증을 확인하세요.`} /></p>
               </div>
               <div className="self-start md:self-auto flex flex-wrap gap-1.5">
                 {businessCategories.map((c) => (

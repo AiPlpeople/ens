@@ -10,7 +10,7 @@ export default function Applications() {
           <TitleRow
             title="적용 분야"
             titleClass="text-2xl md:text-4xl leading-snug text-brand"
-            desc={['같은 제품도 설치 환경에 따라 구성이 달라집니다.', '현장 조건에 맞춰 설계합니다.']}
+            desc="같은 제품도 설치 환경에 따라 구성이 달라집니다. 현장 조건에 맞춰 설계합니다."
           />
         </div>
 

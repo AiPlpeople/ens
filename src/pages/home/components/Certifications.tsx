@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import CertificatePreview, { type CertificatePreviewItem } from '@/components/feature/CertificatePreview';
 import { certifications, certificateImages, certificateCategories } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 /** 띄어쓰기와 대소문자, 가운뎃점 차이는 무시하고 비교합니다. */
 const normalize = (text: string) => text.toLowerCase().replace(/[\s·]/g, '');
@@ -28,13 +29,9 @@ export default function Certifications() {
             <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
               인증서로 자격을 증명합니다
             </h2>
-            <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed max-w-xl break-keep">
-              ISO 경영시스템 인증 3건, 소프트웨어 품질인증 1등급 2건, KC 인증 13건, 시공업 등록 2건,
-              조달청 혁신제품·가족친화기업 지정까지 인증서 {certificateImages.length}종을 보유하고 있습니다.
-              인증서를 눌러 원본을 크게 확인하실 수 있습니다.
-            </p>
+            <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep"><Lines text={`ISO 경영시스템 인증 3건, 소프트웨어 품질인증 1등급 2건, KC 인증 13건, 시공업 등록 2건, 조달청 혁신제품·가족친화기업 지정까지 인증서 ${certificateImages.length}종을 보유하고 있습니다. 인증서를 눌러 원본을 크게 확인하실 수 있습니다.`} /></p>
           </div>
-          <div className="self-start md:self-auto flex flex-wrap gap-2">
+          <div className="self-start md:self-auto flex flex-wrap lg:flex-nowrap lg:shrink-0 gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-accent-100 text-accent-800 text-[11px] font-medium whitespace-nowrap">
               <span className="w-3.5 h-3.5 flex items-center justify-center"><i className="ri-award-line" /></span>
               조달청 혁신제품 지정

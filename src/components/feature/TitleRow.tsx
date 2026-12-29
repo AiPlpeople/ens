@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import Lines from '@/components/feature/Lines';
 
 type TitleRowProps = {
   title: ReactNode;
-  /** 제목 바로 옆에 붙는 설명. PC에서는 배열 한 칸이 한 줄이 됩니다. */
-  desc?: string[];
+  /** 제목 바로 옆에 붙는 설명 */
+  desc?: string;
   titleClass: string;
   as?: 'h2' | 'h3';
 };
@@ -15,12 +16,7 @@ export default function TitleRow({ title, desc, titleClass, as: Tag = 'h2' }: Ti
       <Tag className={`lg:shrink-0 font-heading font-bold break-keep ${titleClass}`}>{title}</Tag>
       {desc && (
         <p className="lg:relative lg:top-[3px] text-sm text-foreground-700 leading-[21px] break-keep">
-          {desc.map((line, i) => (
-            <span key={line} className="lg:block">
-              {i > 0 && ' '}
-              {line}
-            </span>
-          ))}
+          <Lines text={desc} />
         </p>
       )}
     </div>

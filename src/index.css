@@ -264,3 +264,8 @@ section[id], div[id] { scroll-margin-top: 80px; }
   height: 1px;
   overflow: hidden;
 }
+
+/* 마지막 줄에 한 단어만 남지 않게 줄을 나눕니다. */
+main p {
+  text-wrap: pretty;
+}

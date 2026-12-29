@@ -9,6 +9,7 @@ import useReveal from '@/hooks/useReveal';
 import useScrollToSection from '@/hooks/useScrollToSection';
 import usePageTitle from '@/hooks/usePageTitle';
 import { businessCategories, navGroups } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 const businessNavItems = navGroups.find((g) => g.href === '/business')?.items ?? [];
 
@@ -52,7 +53,7 @@ export default function BusinessDetail() {
                 <h2 className="font-heading text-2xl md:text-[32px] font-bold leading-snug text-brand break-keep">
                   {category.name}
                 </h2>
-                <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep">{category.summary}</p>
+                <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep"><Lines text={category.summary} /></p>
 
                 <div className="mt-7">
                   <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">적용 분야</h3>

@@ -1,6 +1,7 @@
 import SubPageLayout from '@/components/feature/SubPageLayout';
 import Esg from '@/pages/home/components/Esg';
 import { esgGoals } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 const principles = [
   '환경 영향이 큰 자재와 공정을 먼저 바꿉니다.',
@@ -56,9 +57,7 @@ export default function EsgPolicy() {
               <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 지키기로 한 네 가지
               </h2>
-              <p className="mt-4 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep">
-                ESG를 보고서로만 남기지 않기 위해, 제품 개발과 생산, 협력사 관리 단계에서 확인할 수 있는 항목으로 정리했습니다.
-              </p>
+              <p className="mt-4 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep"><Lines text="ESG를 보고서로만 남기지 않기 위해, 제품 개발과 생산, 협력사 관리 단계에서 확인할 수 있는 항목으로 정리했습니다." /></p>
             </div>
             <div className="reveal lg:col-span-7 bg-background-50 border border-background-200 rounded-lg p-6 md:p-7">
               <ul className="space-y-4">

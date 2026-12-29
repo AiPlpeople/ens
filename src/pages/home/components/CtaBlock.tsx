@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { sites, departments } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 export default function CtaBlock() {
   return (
@@ -25,9 +26,7 @@ export default function CtaBlock() {
               <br />
               설계 단계부터 함께 검토합니다.
             </h2>
-            <p className="mt-4 max-w-lg text-[14.5px] md:text-[15px] leading-[1.95] text-foreground-600 break-keep">
-              제품 선정부터 설계, 제작, 설치까지 고객의 요구사항과 현장 환경에 맞는 전력설비를 제안합니다. 제품 및 기술에 관한 궁금한 사항을 문의해 주세요.
-            </p>
+            <p className="mt-4 text-[14.5px] md:text-[15px] leading-[1.95] text-foreground-600 break-keep"><Lines text="제품 선정부터 설계, 제작, 설치까지 고객의 요구사항과 현장 환경에 맞는 전력설비를 제안합니다. 제품 및 기술에 관한 궁금한 사항을 문의해 주세요." /></p>
 
             <div className="mt-7 md:mt-9 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
               <Link

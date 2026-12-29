@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { publicPoints, news } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 export default function PublicBid() {
   return (
@@ -11,10 +12,7 @@ export default function PublicBid() {
             <h2 className="font-heading text-xl md:text-3xl font-bold leading-snug text-brand">
               공공기관 구매 안내
             </h2>
-            <p className="mt-4 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">
-              조달청 혁신제품으로 지정된 스마트 안전 배전반은 수의계약으로 구매할 수 있습니다.
-              직접생산확인 품목도 함께 안내드립니다.
-            </p>
+            <p className="mt-4 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep"><Lines text="조달청 혁신제품으로 지정된 스마트 안전 배전반은 수의계약으로 구매할 수 있습니다. 직접생산확인 품목도 함께 안내드립니다." /></p>
             <ul className="mt-7 space-y-4">
               {publicPoints.map((p) => (
                 <li key={p.title} className="flex items-start gap-3.5">

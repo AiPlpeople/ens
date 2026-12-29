@@ -3,6 +3,7 @@ import SubPageLayout from '@/components/feature/SubPageLayout';
 import { asSteps } from '@/mocks/pages';
 import { supportItems } from '@/mocks/home';
 import TitleRow from '@/components/feature/TitleRow';
+import Lines from '@/components/feature/Lines';
 
 export default function SupportAs() {
   return (
@@ -48,7 +49,7 @@ export default function SupportAs() {
             <TitleRow
               title="대응 절차"
               titleClass="text-2xl md:text-[30px] leading-snug text-brand"
-              desc={['모니터링 연계 설비는 원격 확인을 먼저 진행해', '방문 없이 해결되는 경우도 있습니다.']}
+              desc="모니터링 연계 설비는 원격 확인을 먼저 진행해 방문 없이 해결되는 경우도 있습니다."
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -64,10 +65,7 @@ export default function SupportAs() {
           <div className="reveal mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-span-7 bg-accent-50 border border-accent-100 rounded-lg p-6 md:p-8">
               <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">예방점검 계약 안내</h3>
-              <p className="mt-2.5 text-[12px] md:text-[13px] text-foreground-700 leading-relaxed break-keep">
-                연 2~4회 정기 점검과 부품 수명 관리, 원격 모니터링을 묶은 계약입니다. 점검 결과는 문서로 정리해
-                전달하고, 이상 징후는 발생 전에 안내드립니다.
-              </p>
+              <p className="mt-2.5 text-[12px] md:text-[13px] text-foreground-700 leading-relaxed break-keep"><Lines text="연 2~4회 정기 점검과 부품 수명 관리, 원격 모니터링을 묶은 계약입니다. 점검 결과는 문서로 정리해 전달하고, 이상 징후는 발생 전에 안내드립니다." /></p>
               <div className="mt-5 flex flex-col sm:flex-row gap-3">
                 <Link
                   to="/support/contact"

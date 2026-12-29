@@ -80,7 +80,7 @@ export default function RndLab() {
             <TitleRow
               title="연구 · 시험 설비"
               titleClass="text-2xl md:text-[30px] leading-snug text-brand"
-              desc={['사내 시험 설비로 절연·내전압·온도상승 시험을 상시 수행합니다.', '외부 공인 시험은 KERI 등 기관과 함께 진행합니다.']}
+              desc="사내 시험 설비로 절연·내전압·온도상승 시험을 상시 수행합니다. 외부 공인 시험은 KERI 등 기관과 함께 진행합니다."
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

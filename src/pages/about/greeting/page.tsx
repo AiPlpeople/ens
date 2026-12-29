@@ -97,7 +97,7 @@ export default function AboutGreeting() {
                 as="h3"
                 title="숫자로 보는 이엔에스"
                 titleClass="text-xl md:text-2xl text-foreground-950"
-                desc={['현장에서 쌓인 결과만 정리했습니다.']}
+                desc="현장에서 쌓인 결과만 정리했습니다."
               />
             </div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">

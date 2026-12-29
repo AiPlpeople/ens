@@ -6,7 +6,7 @@ type SectionHeadProps = {
   index: string;
   eyebrow: string;
   title: ReactNode;
-  desc?: string[];
+  desc?: string;
   link?: { label: string; to: string };
 };
 

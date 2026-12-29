@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { downloads, downloadCategories, downloadPrinciples } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 export default function Downloads() {
   const [active, setActive] = useState('전체');
@@ -15,10 +16,7 @@ export default function Downloads() {
             <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
               자료실 · 다운로드 센터
             </h2>
-            <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed max-w-xl break-keep">
-              회사소개서, 제품 카탈로그, 기본 사양, 인증·시험성적서, CAD 도면까지 한곳에 모았습니다.
-              자료마다 공개 범위를 미리 표시해 두었습니다.
-            </p>
+            <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep"><Lines text="회사소개서, 제품 카탈로그, 기본 사양, 인증·시험성적서, CAD 도면까지 한곳에 모았습니다. 자료마다 공개 범위를 미리 표시해 두었습니다." /></p>
           </div>
           <Link to="/support/contact" className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-accent-500 hover:bg-accent-600 text-background-50 text-sm font-medium whitespace-nowrap cursor-pointer transition-colors">
             <span className="w-4 h-4 flex items-center justify-center"><i className="ri-mail-send-line" /></span>

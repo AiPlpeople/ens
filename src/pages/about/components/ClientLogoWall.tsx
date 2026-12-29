@@ -1,4 +1,5 @@
 import type { ClientLogo } from '@/mocks/pages';
+import Lines from '@/components/feature/Lines';
 
 type ClientLogoWallProps = {
   id: string;
@@ -39,9 +40,7 @@ export default function ClientLogoWall({
               </span>
             )}
           </div>
-          <p className="mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep max-w-2xl">
-            {desc}
-          </p>
+          <p className="mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep"><Lines text={desc} /></p>
         </div>
 
         {clients.length > 0 ? (

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { products, contactDepts, salesContact, techContact } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 const SUBMIT_URL = 'https://readdy.ai/api/form/dcgv36a9rgnnt8ifm77g';
 
@@ -86,9 +87,7 @@ export default function Contact({ variant = 'sales' }: ContactProps) {
           <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
             {copy.title}
           </h2>
-          <p className="mt-4 text-sm text-foreground-600 leading-relaxed max-w-xl break-keep">
-            {copy.desc}
-          </p>
+          <p className="mt-4 text-sm text-foreground-600 leading-relaxed break-keep"><Lines text={copy.desc} /></p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">

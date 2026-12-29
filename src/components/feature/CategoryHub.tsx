@@ -11,6 +11,7 @@ import useScrollToSection from '@/hooks/useScrollToSection';
 import usePageTitle from '@/hooks/usePageTitle';
 import { navGroups } from '@/mocks/home';
 import type { HubContent } from '@/mocks/pages';
+import Lines from '@/components/feature/Lines';
 
 export default function CategoryHub({
   groupLabel,
@@ -81,8 +82,8 @@ export default function CategoryHub({
                 </h2>
                 <div className="mt-3 text-[13px] md:text-sm text-foreground-600 leading-relaxed break-keep space-y-3">
                   {introParagraphs
-                    ? introParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-                    : introDesc && <p>{introDesc}</p>}
+                    ? introParagraphs.map((paragraph) => <p key={paragraph}><Lines text={paragraph} /></p>)
+                    : introDesc && <p><Lines text={introDesc} /></p>}
                 </div>
               </div>
             )}

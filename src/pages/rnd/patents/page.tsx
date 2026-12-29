@@ -3,6 +3,7 @@ import SubPageLayout from '@/components/feature/SubPageLayout';
 import { rndPatents, rndStats } from '@/mocks/home';
 import { patentCerts, trademarkCerts } from '@/mocks/pages';
 import PropertyCertGallery from '@/pages/rnd/components/PropertyCertGallery';
+import Lines from '@/components/feature/Lines';
 
 export default function RndPatents() {
   return (
@@ -89,9 +90,7 @@ export default function RndPatents() {
               <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 산업재산권
               </h2>
-              <p className="mt-3 text-[13px] text-foreground-700 leading-relaxed break-keep max-w-2xl">
-                특허청에 등록된 상표권과 특허 등록증을 확인하실 수 있습니다. 등록증 이미지를 누르면 원본을 크게 볼 수 있습니다.
-              </p>
+              <p className="mt-3 text-[13px] text-foreground-700 leading-relaxed break-keep"><Lines text="특허청에 등록된 상표권과 특허 등록증을 확인하실 수 있습니다. 등록증 이미지를 누르면 원본을 크게 볼 수 있습니다." /></p>
             </div>
             <div className="flex items-center gap-2 self-start md:self-auto">
               <span className="text-[12px] px-2.5 py-1 rounded-full bg-secondary-100 text-secondary-900 font-medium">

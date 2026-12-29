@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { departments } from '@/mocks/home';
+import Lines from '@/components/feature/Lines';
 
 export default function Departments() {
   return (
@@ -11,9 +12,7 @@ export default function Departments() {
             <h2 className="font-heading text-2xl md:text-4xl font-bold leading-snug text-brand">
               부서별 담당 안내
             </h2>
-            <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed max-w-xl break-keep">
-              문의 내용에 따라 담당 부서가 다릅니다. 자료 요청도 아래 담당 부서에서 처리하니, 맞는 부서를 먼저 확인하시면 더 빠르게 답변드립니다.
-            </p>
+            <p className="mt-4 text-sm md:text-[15px] text-foreground-700 leading-relaxed break-keep"><Lines text="문의 내용에 따라 담당 부서가 다릅니다. 자료 요청도 아래 담당 부서에서 처리하니, 맞는 부서를 먼저 확인하시면 더 빠르게 답변드립니다." /></p>
           </div>
           <Link to="/support/contact" className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-foreground-300 text-sm text-foreground-800 hover:border-accent-500 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors">
             통합 문의 폼으로 접수

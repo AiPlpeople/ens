@@ -10,7 +10,7 @@ export default function Esg() {
           <TitleRow
             title="SF6를 빼는 것부터 시작했습니다"
             titleClass="text-2xl md:text-3xl leading-snug text-brand"
-            desc={['온실가스 배출이 큰 SF6 가스를 Dry Air로 대체한', '친환경 GIS를 2019년부터 공급하고 있습니다.']}
+            desc="온실가스 배출이 큰 SF6 가스를 Dry Air로 대체한 친환경 GIS를 2019년부터 공급하고 있습니다."
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
