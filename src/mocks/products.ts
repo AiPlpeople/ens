@@ -1347,9 +1347,7 @@ export const productContents: Record<string, ProductContent> = {
             items: ['등록된 함체 각각의 계측, 상태, 출력 Data를 한눈에 모니터링', '실시간 이벤트 현황과 제어(조작) 출력 상태를 확인할 수 있는 인터페이스', '연계된 통신상태를 실시간으로 감시'],
           },
         ],
-        images: [
-          img('enclosure-main', '함체관리 시스템 원격 통합 관제 화면', '원격 통합 관제', ['등록 함체 실시간 계측·상태 현황', '금일 실시간 이벤트 현황', '금일 실시간 제어 출력 현황', '등록 함체의 실시간 통신 상태 현황']),
-        ],
+        diagrams: ['enclosure-screen'],
       },
       {
         title: '주요 관리 기능',

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { C } from './colors';
+import EnclosureScreen from './EnclosureScreen';
 import EssLayout from './EssLayout';
 import TouchPanelSize from './TouchPanelSize';
 import type { DiagramName } from './names';
@@ -225,6 +226,7 @@ const diagrams: Record<DiagramName, () => ReactNode> = {
   'all-in-one-ess': AllInOneEss,
   'ess-layout': EssLayout,
   'touch-panel-size': TouchPanelSize,
+  'enclosure-screen': EnclosureScreen,
   cu: Cu,
   'railway-control-panel': RailwayControlPanel,
   'smart-power-supply': SmartPowerSupply,
@@ -240,14 +242,36 @@ const diagrams: Record<DiagramName, () => ReactNode> = {
 /** 구성도보다 작게 보여 주는 치수 도면 */
 const sizeDrawings: DiagramName[] = ['ess-layout', 'touch-panel-size'];
 
+/** 그림 아래에 붙는 이름과 설명 */
+const captions: Partial<Record<DiagramName, { title: string; points: string[] }>> = {
+  'enclosure-screen': {
+    title: '원격 통합 관제',
+    points: ['등록 함체 실시간 계측·상태 현황', '금일 실시간 이벤트 현황', '금일 실시간 제어 출력 현황', '등록 함체의 실시간 통신 상태 현황'],
+  },
+};
+
 export default function ProductDiagram({ name }: { name: DiagramName }) {
   const Diagram = diagrams[name];
+  const caption = captions[name];
   return (
     <figure className="rounded-lg border border-background-200 bg-white overflow-hidden">
       <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="구성도">
-        <div className={`p-4 md:p-7 ${sizeDrawings.includes(name) ? 'min-w-[700px] max-w-[880px] mx-auto' : 'min-w-[820px]'}`}><Diagram /></div>
+        <div className={`p-4 md:p-7 ${sizeDrawings.includes(name) ? 'min-w-[700px] max-w-[880px] mx-auto' : caption ? 'min-w-[820px] max-w-[1060px] mx-auto' : 'min-w-[820px]'}`}><Diagram /></div>
       </div>
-      <p className="lg:hidden border-t border-background-200 bg-background-100 px-4 py-2 text-center text-[12px] text-foreground-600">옆으로 밀면 전체 구성도를 볼 수 있습니다</p>
+      <p className="lg:hidden border-t border-background-200 bg-background-100 px-4 py-2 text-center text-[12px] text-foreground-600">옆으로 밀면 전체 {caption ? '화면을' : '구성도를'} 볼 수 있습니다</p>
+      {caption && (
+        <figcaption className="border-t border-background-200 bg-background-100 px-5 py-4">
+          <span className="block text-[15px] font-semibold text-foreground-950">{caption.title}</span>
+          <ul className="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-1">
+            {caption.points.map((text) => (
+              <li key={text} className="flex items-start gap-2 text-[13px] md:text-sm text-foreground-700 leading-relaxed break-keep">
+                <span className="mt-[0.65em] w-1 h-1 shrink-0 rounded-full bg-accent-500" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        </figcaption>
+      )}
     </figure>
   );
 }

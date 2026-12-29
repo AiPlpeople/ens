@@ -3,6 +3,7 @@ export type DiagramName =
   | 'all-in-one-ess'
   | 'ess-layout'
   | 'touch-panel-size'
+  | 'enclosure-screen'
   | 'cu'
   | 'railway-control-panel'
   | 'smart-power-supply'
