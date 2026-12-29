@@ -9,7 +9,7 @@ const normalize = (text: string) => text.toLowerCase().replace(/[\s·]/g, '');
 const rowGrid = 'md:grid md:grid-cols-[56px_minmax(0,1fr)_110px_100px_24px] md:items-center md:gap-4';
 
 export default function PrNotice() {
-  const [openNo, setOpenNo] = useState<number | null>(noticeList[0]?.no ?? null);
+  const [openNo, setOpenNo] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const keyword = normalize(query);
   const list = noticeList.filter((p) => normalize(`${p.title} ${p.paragraphs.join(' ')} ${p.closing.join(' ')}`).includes(keyword));
