@@ -29,7 +29,7 @@ export default function SubNav({ items }: SubNavProps) {
   return (
     <div className="w-full bg-background-50 border-b border-background-200 sticky top-16 md:top-20 z-40">
       <nav aria-label="하위 메뉴" className="max-w-7xl mx-auto px-2 md:px-6 py-2">
-        <ul ref={listRef} className={`no-scrollbar flex items-stretch overflow-x-auto border border-background-200 rounded-md bg-background-100 ${items.length === 1 ? 'justify-center' : ''}`}>
+        <ul ref={listRef} className="no-scrollbar flex items-stretch overflow-x-auto border border-background-200 rounded-md bg-background-100">
           {items.map((it) => {
             const base = it.href.split('#')[0];
             const isActive = !it.href.includes('#') && isWithin(base);
