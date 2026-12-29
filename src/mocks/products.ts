@@ -1,5 +1,6 @@
 /** 사업분야 세부 제품 내용 — 기존 홈페이지(ens-km.co.kr)의 제품 페이지에서 옮겼습니다. */
 import type { DiagramName } from '@/components/diagrams/names';
+import type { SizeSpec } from '@/components/diagrams/SizeDiagram';
 
 export type ProductTable = { caption?: string; head?: string[]; rows: string[][] };
 export type ProductImage = { src: string; alt: string; caption?: string; points?: string[] };
@@ -12,12 +13,23 @@ export type ProductSection = {
   /** 직접 그린 구성도 */
   diagrams?: DiagramName[];
   images?: ProductImage[];
+  /** 같은 크기로 잘라 보여 주는 현장 사진 */
+  gallery?: ProductImage[];
+  /** 사양표 치수로 그리는 외형도 */
+  sizes?: SizeSpec[];
   note?: string;
   link?: { label: string; href: string };
+};
+export type ProductIntroContent = {
+  image: ProductImage;
+  features: { icon: string; text: string }[];
+  specs: { label: string; value: string; unit?: string }[];
 };
 export type ProductContent = {
   /** 첫 화면 소개 문구 */
   lead: string;
+  /** 있으면 '개요'를 사진과 핵심 사양이 있는 화면으로 보여 줍니다. */
+  intro?: ProductIntroContent;
   sections: ProductSection[];
 };
 
@@ -72,16 +84,21 @@ export const productContents: Record<string, ProductContent> = {
   },
   'switchgear/25-8kv-mcsg': {
     lead: '전력을 안정적으로 수전받아 안전하게 사용할 수 있도록 내진·내아크 구조로 설계한 배전반입니다.',
+    intro: {
+      image: img('25-8kv-mcsg-1', '25.8kV 폐쇄배전반'),
+      features: [
+        { icon: 'ri-shield-check-line', text: 'IEC 62271-200에 준하는 내진/내아크 구조로 설계' },
+        { icon: 'ri-layout-grid-line', text: '격실 구조로 분리되어 있어 사고 확대를 방지' },
+        { icon: 'ri-flashlight-line', text: 'Utility 전력을 안정적으로 수전받아, 고객이 신뢰성 있고 안전하게 전력을 사용할 수 있도록 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '25.8', unit: 'kV' },
+        { label: '정격전류', value: '630 / 1250', unit: 'A' },
+        { label: '단시간 전류', value: '25 / 3', unit: 'kA/sec' },
+        { label: '적용규격', value: 'IEC 62271-200' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          'IEC 62271-200에 준하는 내진/내아크 구조로 설계',
-          '격실 구조로 분리되어 있어 사고 확대를 방지',
-          'Utility 전력을 안정적으로 수전받아, 고객이 신뢰성 있고 안전하게 전력을 사용할 수 있도록 제작',
-        ],
-        images: [img('25-8kv-mcsg-1', '25.8kV 폐쇄배전반')],
-      },
       {
         title: '사양',
         tables: [
@@ -103,6 +120,13 @@ export const productContents: Record<string, ProductContent> = {
         ],
       },
       {
+        title: '외형 치수',
+        sizes: [
+          { label: 'Main · Feeder', w: '800', d: '2000', h: '2350', tiers: 3 },
+        ],
+        note: '단위: mm. 이해를 돕기 위한 그림으로, 실제 문 구성은 제작 사양에 따라 달라질 수 있습니다.',
+      },
+      {
         title: '인증',
         bullets: [
           '국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료',
@@ -110,24 +134,37 @@ export const productContents: Record<string, ProductContent> = {
           '국립전파연구원 2022-7호에 준하는 내진시험 완료',
         ],
         images: [
-          img('25-8kv-mcsg-2', '25.8kV 폐쇄배전반 형식시험 및 내아크 시험 성적서', '형식시험 · 내아크 시험'),
-          img('25-8kv-mcsg-3', '25.8kV 폐쇄배전반 내진시험 성적서', '내진시험'),
+          img('25-8kv-report-type', '25.8kV 폐쇄배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2011', '발행 2021-12-17']),
+          img('25-8kv-report-arc', '25.8kV 폐쇄배전반 내아크 시험 성적서', '내아크 시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2011 Internal arc test', '발행 2021-12-22']),
+          img('25-8kv-report-seismic', '25.8kV 폐쇄배전반 내진시험 성적서', '내진시험 성적서', ['한국산업기술시험원(KTL)']),
+        ],
+        gallery: [
+          img('25-8kv-arc-test-1', '25.8kV 폐쇄배전반 내아크 시험 현장', '내아크 시험'),
+          img('25-8kv-arc-test-2', '25.8kV 폐쇄배전반 내아크 시험 준비', '내아크 시험'),
+          img('25-8kv-seismic-1', '25.8kV 폐쇄배전반 내진시험 현장', '내진시험'),
+          img('25-8kv-seismic-2', '25.8kV 폐쇄배전반 내진시험 진동대', '내진시험 진동대'),
+          img('25-8kv-seismic-3', '25.8kV 폐쇄배전반 내진시험 진동대 측면', '내진시험 진동대'),
         ],
       },
     ],
   },
   'switchgear/7-2kv-mcsg': {
     lead: '전력을 안정적으로 수전받아 안전하게 사용할 수 있도록 내진·내아크 구조로 설계한 배전반입니다.',
+    intro: {
+      image: img('7-2kv-mcsg-1', '7.2kV 폐쇄배전반'),
+      features: [
+        { icon: 'ri-shield-check-line', text: 'IEC 62271-200에 준하는 내진/내아크 구조로 설계' },
+        { icon: 'ri-layout-grid-line', text: '격실 구조로 분리되어 있어 사고 확대를 방지' },
+        { icon: 'ri-flashlight-line', text: 'Utility 전력을 안정적으로 수전받아, 고객이 신뢰성 있고 안전하게 전력을 사용할 수 있도록 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '7.2', unit: 'kV' },
+        { label: '정격전류', value: '1250 / 3150', unit: 'A' },
+        { label: '단시간 전류', value: '40 / 3', unit: 'kA/sec' },
+        { label: '적용규격', value: 'IEC 62271-200' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          'IEC 62271-200에 준하는 내진/내아크 구조로 설계',
-          '격실 구조로 분리되어 있어 사고 확대를 방지',
-          'Utility 전력을 안정적으로 수전받아, 고객이 신뢰성 있고 안전하게 전력을 사용할 수 있도록 제작',
-        ],
-        images: [img('7-2kv-mcsg-1', '7.2kV 폐쇄배전반')],
-      },
       {
         title: '사양',
         tables: [
@@ -149,6 +186,14 @@ export const productContents: Record<string, ProductContent> = {
         ],
       },
       {
+        title: '외형 치수',
+        sizes: [
+          { label: 'Main', w: '1200', d: '2500', h: '2350', tiers: 2 },
+          { label: 'Feeder', w: '900', d: '2500', h: '2350', tiers: 2 },
+        ],
+        note: '단위: mm. 이해를 돕기 위한 그림으로, 실제 문 구성은 제작 사양에 따라 달라질 수 있습니다.',
+      },
+      {
         title: '인증',
         bullets: [
           '국제표준 IEC 62271-200 기준 적용 설계 및 형식시험 완료',
@@ -156,24 +201,35 @@ export const productContents: Record<string, ProductContent> = {
           '국립전파연구원 2022-7호에 준하는 내진시험 완료',
         ],
         images: [
-          img('7-2kv-mcsg-2', '7.2kV 폐쇄배전반 형식시험 및 내아크 시험 성적서', '형식시험 · 내아크 시험'),
-          img('7-2kv-mcsg-3', '7.2kV 폐쇄배전반 내진시험 성적서', '내진시험'),
+          img('7-2kv-report-type', '7.2kV 폐쇄배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2021', '발행 2022-11-11']),
+          img('7-2kv-report-arc', '7.2kV 폐쇄배전반 내아크 시험 성적서', '내아크 시험 성적서', ['한국전기연구원(KERI)', 'IEC 62271-200:2021 Internal arc test', '발행 2022-07-19']),
+          img('7-2kv-report-seismic', '7.2kV 폐쇄배전반 내진시험 성적서', '내진시험 성적서', ['한국에스지에스(주) 동탄시험소', '발행 2022-11-11']),
+        ],
+        gallery: [
+          img('7-2kv-arc-test-1', '7.2kV 폐쇄배전반 내아크 시험 현장', '내아크 시험'),
+          img('7-2kv-arc-test-2', '7.2kV 폐쇄배전반 내아크 시험 설비', '내아크 시험'),
+          img('7-2kv-seismic-1', '7.2kV 폐쇄배전반 내진시험 현장', '내진시험'),
         ],
       },
     ],
   },
   'switchgear/480v-lv': {
     lead: 'IEC 61439-2 기준에 적합하도록 설계한 저압배전반입니다.',
+    intro: {
+      image: img('480v-lv-1', '480V 저압배전반'),
+      features: [
+        { icon: 'ri-shield-check-line', text: 'IEC 61439-2 기준에 적합하도록 설계' },
+        { icon: 'ri-layout-grid-line', text: '격실 구조로 분리되어 있어 사고 확대를 방지' },
+        { icon: 'ri-flashlight-line', text: 'Utility 전력을 안정적으로 수전받아, 고객이 신뢰성 있고 안전하게 전력을 사용할 수 있도록 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '277 / 480', unit: 'V' },
+        { label: '정격전류', value: '630 / 4000', unit: 'A' },
+        { label: '단시간 전류', value: '65 / 1', unit: 'kA/sec' },
+        { label: '적용규격', value: 'IEC 61439-2' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          'IEC 61439-2 기준에 적합하도록 설계',
-          '격실 구조로 분리되어 있어 사고 확대를 방지',
-          'Utility 전력을 안정적으로 수전받아, 고객이 신뢰성 있고 안전하게 전력을 사용할 수 있도록 제작',
-        ],
-        images: [img('480v-lv-1', '480V 저압배전반')],
-      },
       {
         title: '사양',
         tables: [
@@ -194,29 +250,47 @@ export const productContents: Record<string, ProductContent> = {
         ],
       },
       {
+        title: '외형 치수',
+        sizes: [
+          { label: 'Main', w: '1000', d: '1500', h: '2350', tiers: 4 },
+          { label: 'Feeder', w: '800', d: '1500', h: '2350', tiers: 4 },
+        ],
+        note: '단위: mm. 이해를 돕기 위한 그림으로, 실제 문 구성은 제작 사양에 따라 달라질 수 있습니다.',
+      },
+      {
         title: '인증',
         bullets: [
           '국제표준 IEC 61439-2 : 2020 기준 적용 설계 및 형식시험 완료',
           '국립전파연구원 2022-7호에 준하는 내진시험 완료',
         ],
         images: [
-          img('480v-lv-2', '480V 저압배전반 형식시험 성적서', '형식시험'),
-          img('480v-lv-3', '480V 저압배전반 내진시험 성적서', '내진시험'),
+          img('480v-report-type', '480V 저압배전반 형식시험 성적서', '형식시험 성적서', ['한국전기연구원(KERI)', 'IEC 61439-2:2020', '발행 2023-03-08']),
+          img('480v-report-seismic', '480V 저압배전반 내진시험 성적서', '내진시험 성적서', ['한국에스지에스(주) 동탄시험소', '발행 2023-02-21']),
+        ],
+        gallery: [
+          img('480v-type-test-1', '480V 저압배전반 형식시험 현장', '형식시험'),
+          img('480v-type-test-2', '480V 저압배전반 내부 차단기', '형식시험 (내부)'),
+          img('480v-seismic-1', '480V 저압배전반 내진시험 현장', '내진시험'),
         ],
       },
     ],
   },
   'switchgear/mcc': {
     lead: '빌딩과 플랜트의 공정에 맞춰 설계하는 전동기제어반입니다.',
+    intro: {
+      image: img('mcc-1', '전동기제어반 (일반 MCC)'),
+      features: [
+        { icon: 'ri-building-2-line', text: '빌딩, 플랜트의 공정에 맞도록 맞춤형으로 설계 가능' },
+        { icon: 'ri-shield-check-line', text: '고객의 산업 현장에 맞는 안전하고 신뢰성 있는 운전이 가능하도록 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '480', unit: 'V' },
+        { label: '정격전류', value: '630 ~ 3150', unit: 'A' },
+        { label: '단시간 전류', value: '50 / 1', unit: 'kA/sec' },
+        { label: '보호등급', value: 'IP 3X' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '빌딩, 플랜트의 공정에 맞도록 맞춤형으로 설계 가능',
-          '고객의 산업 현장에 맞는 안전하고 신뢰성 있는 운전이 가능하도록 제작',
-        ],
-        images: [img('mcc-1', '전동기제어반 (일반 MCC)')],
-      },
       {
         title: '사양',
         tables: [
@@ -237,19 +311,32 @@ export const productContents: Record<string, ProductContent> = {
           },
         ],
       },
+      {
+        title: '외형 치수',
+        sizes: [
+          { label: 'S type', w: '600', d: '600', h: '2350', tiers: 6 },
+          { label: 'K type', w: '800', d: '800', h: '2350', tiers: 6 },
+        ],
+        note: '단위: mm. 이해를 돕기 위한 그림으로, 실제 문 구성은 제작 사양에 따라 달라질 수 있습니다.',
+      },
     ],
   },
   'switchgear/intelligent-mcc': {
     lead: '모터의 보호, 계측, 통신, 감시, 제어를 함께 제공하는 지능형 전동기제어반입니다.',
+    intro: {
+      image: img('intelligent-mcc-1', '전동기제어반 (Intelligent MCC)'),
+      features: [
+        { icon: 'ri-cpu-line', text: '모터 관리를 위한 보호, 계측, 통신, 감시 및 모니터링, 제어 솔루션 제공' },
+        { icon: 'ri-shield-check-line', text: '산업현장에서 안전하고 신뢰성 있는 운전이 가능하도록 IEC 60439-1 표준규격에 맞게 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '480', unit: 'V' },
+        { label: '정격전류', value: '800 ~ 5000', unit: 'A' },
+        { label: '단시간 전류', value: '65 / 1', unit: 'kA/sec' },
+        { label: '보호등급', value: 'IP 4X' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '모터 관리를 위한 보호, 계측, 통신, 감시 및 모니터링, 제어 솔루션 제공',
-          '산업현장에서 안전하고 신뢰성 있는 운전이 가능하도록 IEC 60439-1 표준규격에 맞게 제작',
-        ],
-        images: [img('intelligent-mcc-1', '전동기제어반 (Intelligent MCC)')],
-      },
       {
         title: '사양',
         tables: [
@@ -270,20 +357,33 @@ export const productContents: Record<string, ProductContent> = {
           },
         ],
       },
+      {
+        title: '외형 치수',
+        sizes: [
+          { label: '800 ~ 1250A', w: '900 ~ 1000', d: '600 ~ 800', h: '2350', tiers: 6 },
+          { label: '2000 ~ 5000A', w: '900 ~ 1200', d: '600 ~ 1200', h: '2350', tiers: 6 },
+        ],
+        note: '단위: mm. 이해를 돕기 위한 그림으로, 실제 문 구성은 제작 사양에 따라 달라질 수 있습니다.',
+      },
     ],
   },
   'switchgear/panelboard': {
     lead: '전면 밀폐 보호 구조로 안전하고 유지보수가 쉬운 분전반입니다.',
+    intro: {
+      image: img('panelboard-1', '분전반'),
+      features: [
+        { icon: 'ri-shield-check-line', text: 'IEC 61439-2 기준에 의거해 제작' },
+        { icon: 'ri-lock-line', text: '전면 밀폐 보호 구조 및 Bolt-on Type MCCB 설치방식 적용' },
+        { icon: 'ri-tools-line', text: '안전하고 경제적이며 유지보수가 용이' },
+      ],
+      specs: [
+        { label: '프레임', value: '100 ~ 400', unit: 'AF' },
+        { label: '정격전류', value: '30 ~ 400', unit: 'A' },
+        { label: '분기 회로', value: '4 ~ 42', unit: 'Pole' },
+        { label: '제작 기준', value: 'IEC 61439-2' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          'IEC 61439-2 기준에 의거해 제작',
-          '전면 밀폐 보호 구조 및 Bolt-on Type MCCB 설치방식 적용',
-          '안전하고 경제적이며 유지보수가 용이',
-        ],
-        images: [img('panelboard-1', '분전반')],
-      },
       {
         title: '사양',
         tables: [

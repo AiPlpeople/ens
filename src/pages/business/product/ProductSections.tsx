@@ -1,5 +1,7 @@
 import ProductDiagram from '@/components/diagrams/ProductDiagram';
-import type { ProductImage, ProductSection, ProductTable } from '@/mocks/products';
+import SizeDiagram from '@/components/diagrams/SizeDiagram';
+import ProductIntro from './ProductIntro';
+import type { ProductImage, ProductIntroContent, ProductSection, ProductTable } from '@/mocks/products';
 
 function Table({ caption, head, rows }: ProductTable) {
   const columns = rows[0].length;
@@ -68,10 +70,25 @@ function Images({ images }: { images: ProductImage[] }) {
   );
 }
 
-export default function ProductSections({ sections }: { sections: ProductSection[] }) {
+function Gallery({ images }: { images: ProductImage[] }) {
+  const layout = images.length === 5 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-3';
+  return (
+    <div className={`grid grid-cols-2 gap-3 md:gap-4 ${layout}`}>
+      {images.map((image) => (
+        <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="group relative block aspect-[4/3] overflow-hidden rounded-lg bg-foreground-950 cursor-pointer">
+          <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3.5 pt-8 pb-2.5 text-[13px] font-medium text-white break-keep">{image.caption}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export default function ProductSections({ intro, sections }: { intro?: ProductIntroContent; sections: ProductSection[] }) {
   return (
     <div className="bg-background-50 py-14 md:py-20">
       <div className="max-w-7xl mx-auto px-4 md:px-6 space-y-14 md:space-y-20">
+        {intro && <ProductIntro {...intro} />}
         {sections.map((section) => (
           <section key={section.title} className="space-y-6">
             <h2 className="font-heading text-xl md:text-[28px] font-bold leading-snug text-brand break-keep">{section.title}</h2>
@@ -104,6 +121,12 @@ export default function ProductSections({ sections }: { sections: ProductSection
             )}
             {section.diagrams?.map((name) => <ProductDiagram key={name} name={name} />)}
             {section.images && <Images images={section.images} />}
+            {section.gallery && <Gallery images={section.gallery} />}
+            {section.sizes && (
+              <div className={`grid grid-cols-1 gap-4 md:gap-5 ${section.sizes.length > 1 ? 'md:grid-cols-2' : 'max-w-2xl'}`}>
+                {section.sizes.map((size) => <SizeDiagram key={size.label} size={size} />)}
+              </div>
+            )}
             {section.tables && (
               <div className={section.tables.length > 1 ? 'grid grid-cols-1 lg:grid-cols-2 gap-8' : ''}>
                 {section.tables.map((table) => (
