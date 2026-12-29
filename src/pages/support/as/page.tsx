@@ -32,7 +32,7 @@ export default function SupportAs() {
                 <span className="w-10 h-10 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
                   <i className={s.icon} />
                 </span>
-                <h3 className="mt-4 font-heading text-[15px] font-bold text-foreground-950">{s.title}</h3>
+                <h3 className="mt-4 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
                 <p className="mt-1.5 text-[13px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </article>
             ))}
@@ -42,22 +42,23 @@ export default function SupportAs() {
 
       <section className="bg-background-100 py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
-          <div className="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
-            <div>
-              <p className="font-label text-accent-600 text-sm mb-3">Process</p>
-              <h2 className="font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
+          <div className="reveal mb-7">
+            <p className="font-label text-accent-600 text-sm mb-3">Process</p>
+            <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-[21px]">
+              <h2 className="shrink-0 font-heading text-2xl md:text-[30px] font-bold leading-snug text-brand">
                 대응 절차
               </h2>
+              <p className="md:relative md:top-[3px] text-sm text-foreground-700 leading-[21px] break-keep">
+                모니터링 연계 설비는 원격 확인을 먼저 진행해
+                <br className="hidden md:block" /> 방문 없이 해결되는 경우도 있습니다.
+              </p>
             </div>
-            <p className="text-[13px] text-foreground-600 max-w-md leading-relaxed break-keep">
-              모니터링 연계 설비는 원격 확인을 먼저 진행해 방문 없이 해결되는 경우도 있습니다.
-            </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {asSteps.map((s) => (
               <div key={s.no} className="reveal bg-background-50 border border-background-200 rounded-lg px-5 py-5">
                 <p className="font-heading text-[13px] font-bold text-accent-600">{s.no}</p>
-                <p className="mt-2 text-[14px] font-medium text-foreground-900">{s.title}</p>
+                <h3 className="mt-2 font-heading text-[17px] md:text-[19px] font-bold text-foreground-950">{s.title}</h3>
                 <p className="mt-1.5 text-[12px] text-foreground-600 leading-relaxed break-keep">{s.desc}</p>
               </div>
             ))}
@@ -88,7 +89,7 @@ export default function SupportAs() {
               </div>
             </div>
             <div className="lg:col-span-5 bg-background-50 border border-background-200 rounded-lg p-6">
-              <h3 className="font-heading text-[15px] font-bold text-foreground-950">접수 시 알려주실 내용</h3>
+              <h3 className="font-heading text-base md:text-lg font-bold text-foreground-950">접수 시 알려주실 내용</h3>
               <ul className="mt-3.5 space-y-2.5">
                 {['설치 현장명과 준공 연도', '제품명과 반 번호', '증상과 발생 시점', '현장 담당자 연락처'].map((t) => (
                   <li key={t} className="flex items-start gap-2 text-[12px] text-foreground-700 leading-relaxed">
