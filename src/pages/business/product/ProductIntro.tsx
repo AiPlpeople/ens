@@ -2,7 +2,7 @@ import type { ProductIntroContent } from '@/mocks/products';
 import FeatureCard from './FeatureCard';
 
 /** 제품 사진과 특징, 핵심 사양을 한눈에 보여 주는 첫 구역 */
-export default function ProductIntro({ title = '개요', paragraph, images = [], photo, features, specs }: ProductIntroContent) {
+export default function ProductIntro({ title = '개요', paragraph, images = [], photo, imageWidth, features, specs }: ProductIntroContent) {
   const heading = (
     <>
       <h2 className="font-heading text-xl md:text-[28px] font-bold leading-snug text-brand break-keep">{title}</h2>
@@ -21,6 +21,7 @@ export default function ProductIntro({ title = '개요', paragraph, images = [],
                   src={image.src}
                   alt={image.alt}
                   title={image.alt}
+                  style={imageWidth ? { maxWidth: `min(100%, ${imageWidth}px)` } : undefined}
                   className={`max-w-full w-auto h-auto object-contain ${captioned ? 'max-h-[370px]' : 'max-h-[420px]'} ${photo ? 'rounded-md shadow-md' : 'mix-blend-multiply'}`}
                 />
                 {image.caption && <figcaption className="mt-3 text-[13px] font-medium text-foreground-700">{image.caption}</figcaption>}

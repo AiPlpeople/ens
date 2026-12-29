@@ -151,7 +151,7 @@ export default function ProductSections({ intro, sections }: { intro?: ProductIn
                 {section.tests.map((test) => <TestGroup key={test.title} {...test} />)}
               </div>
             )}
-            {(section.reports || section.photos) && <TestCards reports={section.reports} photos={section.photos} small={section.smallImages} />}
+            {(section.reports || section.photos) && <TestCards reports={section.reports} photos={section.photos} />}
             {section.images && <Images images={section.images} small={section.smallImages} />}
             {section.gallery && <Gallery images={section.gallery} small={section.smallImages} />}
             {section.sizes && (

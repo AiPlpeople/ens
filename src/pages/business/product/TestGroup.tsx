@@ -1,21 +1,21 @@
 import type { ProductImage, ProductTest } from '@/mocks/products';
 
-/** 성적서와 사진을 같은 크기의 작은 카드로 보여 줍니다. 원본이 작아 크게 늘리면 깨집니다. */
-export function TestCards({ reports = [], photos = [], small }: { reports?: ProductImage[]; photos?: ProductImage[]; small?: boolean }) {
+/** 원본이 작은 성적서와 사진을 늘어나 깨지지 않는 작은 카드로 보여 줍니다. PC에서는 높이만 맞추고 폭은 원본 비율을 따릅니다. */
+export function TestCards({ reports = [], photos = [] }: { reports?: ProductImage[]; photos?: ProductImage[] }) {
   const cards = [...reports.map((image) => ({ image, photo: false })), ...photos.map((image) => ({ image, photo: true }))];
   return (
-    <div className={`grid grid-cols-2 gap-3 md:gap-5 ${small ? 'sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5' : 'md:grid-cols-4'}`}>
+    <div className="grid grid-cols-2 gap-3 md:flex md:flex-wrap md:gap-4">
       {cards.map(({ image, photo }) => (
-        <figure key={image.src} className="flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden">
-          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="relative block aspect-square cursor-pointer">
-            <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className={`absolute inset-0 w-full h-full ${photo ? 'object-cover' : 'object-contain p-3'}`} />
+        <figure key={image.src} className={`flex flex-col rounded-lg border border-background-200 bg-white overflow-hidden ${photo ? '' : 'md:w-[180px]'}`}>
+          <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${image.alt} 크게 보기`} className="flex justify-center h-[120px] md:h-[160px] cursor-pointer">
+            <img src={image.src} alt={image.alt} title={image.alt} loading="lazy" className={photo ? 'h-full w-full object-cover md:w-auto md:max-w-none' : 'h-full w-full object-contain p-2'} />
           </a>
-          <figcaption className="flex-1 border-t border-background-200 bg-background-100 px-3.5 py-3">
-            <span className="block text-sm font-semibold text-foreground-950 break-keep">{image.caption}</span>
+          <figcaption className="flex-1 border-t border-background-200 bg-background-100 px-3 py-2.5 md:w-0 md:min-w-full">
+            <span className="block text-[13px] md:text-sm font-semibold text-foreground-950 break-keep">{image.caption}</span>
             {image.points && (
               <ul className="mt-1 space-y-0.5">
                 {image.points.map((text) => (
-                  <li key={text} className="text-[12px] md:text-[13px] text-foreground-700 leading-relaxed break-keep">{text}</li>
+                  <li key={text} className="text-[12px] md:text-[13px] text-foreground-700 leading-snug break-keep">{text}</li>
                 ))}
               </ul>
             )}
@@ -26,7 +26,7 @@ export function TestCards({ reports = [], photos = [], small }: { reports?: Prod
   );
 }
 
-/** 같은 시험의 성적서와 현장 사진을 소제목 아래 같은 크기의 카드로 나란히 보여 줍니다. */
+/** 같은 시험의 성적서와 현장 사진을 소제목 아래 작은 카드로 나란히 보여 줍니다. */
 export default function TestGroup({ title, items, reports, photos }: ProductTest) {
   return (
     <div>
