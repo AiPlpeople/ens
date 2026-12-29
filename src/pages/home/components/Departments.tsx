@@ -23,19 +23,19 @@ export default function Departments() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {departments.map((d) => (
-            <article key={d.name} className="reveal flex flex-col bg-background-50 border border-background-200 rounded-lg p-5 hover:border-accent-300 transition-colors">
-              <span className="w-10 h-10 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-lg">
+            <article key={d.name} className="reveal flex flex-col bg-background-50 border border-background-200 rounded-lg p-5 md:p-6 hover:border-accent-300 transition-colors">
+              <span className="w-11 h-11 flex items-center justify-center rounded-md bg-accent-50 border border-accent-100 text-accent-600 text-xl">
                 <i className={d.icon} />
               </span>
-              <h3 className="mt-4 font-heading text-base font-bold text-foreground-950">{d.name}</h3>
-              <p className="mt-1.5 text-[12px] font-medium text-accent-700 break-keep">{d.duty}</p>
-              <p className="mt-2 text-[12px] leading-relaxed text-foreground-600 break-keep min-h-[3rem]">{d.detail}</p>
+              <h3 className="mt-4 font-heading text-base md:text-lg font-bold text-foreground-950">{d.name}</h3>
+              <p className="mt-1.5 text-[13px] font-medium text-accent-700 break-keep">{d.duty}</p>
+              <p className="mt-2 text-[13px] leading-relaxed text-foreground-600 break-keep min-h-[3rem]">{d.detail}</p>
               <div className="mt-4 pt-4 border-t border-background-200 space-y-1.5">
-                <a href={`tel:${d.contact.replace(/-/g, '')}`} className="flex items-center gap-1.5 text-[12px] text-foreground-800 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors">
+                <a href={`tel:${d.contact.replace(/-/g, '')}`} className="flex items-center gap-1.5 text-[13px] text-foreground-800 hover:text-accent-700 whitespace-nowrap cursor-pointer transition-colors">
                   <span className="w-3.5 h-3.5 flex items-center justify-center text-foreground-400"><i className="ri-phone-line" /></span>
                   {d.contact}
                 </a>
-                <a href={`mailto:${d.email}`} className="flex items-center gap-1.5 text-[12px] text-foreground-600 hover:text-accent-700 cursor-pointer transition-colors min-w-0">
+                <a href={`mailto:${d.email}`} className="flex items-center gap-1.5 text-[13px] text-foreground-600 hover:text-accent-700 cursor-pointer transition-colors min-w-0">
                   <span className="w-3.5 h-3.5 shrink-0 flex items-center justify-center text-foreground-400"><i className="ri-mail-line" /></span>
                   <span className="truncate">{d.email}</span>
                 </a>
