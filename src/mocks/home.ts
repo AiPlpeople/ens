@@ -110,7 +110,7 @@ export const navGroups: NavGroup[] = [
       { label: '산업재산권', href: '/rnd/patents' },
     ],
   },
-  { label: '인증현황', href: '/certifications', items: [] },
+  { label: '인증현황', href: '/about/certifications', items: [] },
   {
     label: '고객지원',
     href: '/support',

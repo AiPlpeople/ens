@@ -57,7 +57,7 @@ const routes: RouteObject[] = [
   },
   {
     path: "/certifications",
-    element: <AboutCertifications standalone />,
+    element: <Navigate to="/about/certifications" replace />,
   },
   {
     path: "/about/clients",
