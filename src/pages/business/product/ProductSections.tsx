@@ -1,7 +1,34 @@
 import ProductDiagram from '@/components/diagrams/ProductDiagram';
 import SizeDiagram from '@/components/diagrams/SizeDiagram';
+import FeatureCard from './FeatureCard';
 import ProductIntro from './ProductIntro';
 import type { ProductImage, ProductIntroContent, ProductSection, ProductTable } from '@/mocks/products';
+
+/** 짧은 항목이 여러 개면 번호 카드로, 문장이면 글머리표로 보여 줍니다. */
+function Bullets({ items }: { items: string[] }) {
+  if (items.length >= 6 && items.every((text) => text.length <= 22)) {
+    return (
+      <ol className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+        {items.map((text, i) => (
+          <li key={text} className="rounded-lg border border-background-200 bg-white px-4 py-4 md:px-5">
+            <span className="font-label text-[13px] font-semibold text-brand">{String(i + 1).padStart(2, '0')}</span>
+            <p className="mt-1 text-sm md:text-[15px] font-medium text-foreground-900 leading-snug break-keep">{text}</p>
+          </li>
+        ))}
+      </ol>
+    );
+  }
+  return (
+    <ul className="max-w-4xl space-y-2.5">
+      {items.map((text) => (
+        <li key={text} className="flex items-start gap-2.5 text-sm md:text-[15px] text-foreground-800 leading-relaxed break-keep">
+          <span className="mt-[0.65em] w-1.5 h-1.5 shrink-0 rounded-full bg-accent-500" />
+          {text}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function Table({ caption, head, rows }: ProductTable) {
   const columns = rows[0].length;
@@ -95,20 +122,16 @@ export default function ProductSections({ intro, sections }: { intro?: ProductIn
             {section.paragraphs?.map((text) => (
               <p key={text} className="max-w-4xl text-sm md:text-[15px] text-foreground-800 leading-relaxed break-keep">{text}</p>
             ))}
-            {section.bullets && (
-              <ul className="max-w-4xl space-y-2.5">
-                {section.bullets.map((text) => (
-                  <li key={text} className="flex items-start gap-2.5 text-sm md:text-[15px] text-foreground-800 leading-relaxed break-keep">
-                    <span className="mt-[0.65em] w-1.5 h-1.5 shrink-0 rounded-full bg-accent-500" />
-                    {text}
-                  </li>
-                ))}
+            {section.bullets && <Bullets items={section.bullets} />}
+            {section.features && (
+              <ul className={`grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 ${section.features.length > 4 ? 'lg:grid-cols-3' : ''}`}>
+                {section.features.map((feature) => <FeatureCard key={feature.text} feature={feature} />)}
               </ul>
             )}
             {section.groups && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+              <div className={`grid grid-cols-1 gap-4 md:gap-5 ${section.groups.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} ${section.title === '키워드' && section.groups.length === 4 ? 'lg:grid-cols-4' : ''}`}>
                 {section.groups.map((group) => (
-                  <div key={group.title} className="rounded-lg border border-background-200 bg-background-100 p-5">
+                  <div key={group.title} className="rounded-lg border border-background-200 border-t-[3px] border-t-brand bg-white p-5">
                     <h3 className="font-heading text-[15px] md:text-base font-bold text-foreground-950 break-keep">{group.title}</h3>
                     <ul className="mt-2 space-y-1.5">
                       {group.items.map((text) => (

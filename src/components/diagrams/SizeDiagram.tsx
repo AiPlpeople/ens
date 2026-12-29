@@ -9,6 +9,8 @@ export type SizeSpec = {
   h: string;
   /** 문을 나누는 단 수 */
   tiers: number;
+  /** 큰 제품이 그림 밖으로 나갈 때만 줄입니다. 함께 놓는 그림끼리는 같은 값을 씁니다. */
+  scale?: number;
 };
 
 /** 범위로 적힌 치수는 큰 값을 기준으로 그립니다. */
@@ -16,7 +18,7 @@ const max = (value: string) => Math.max(...value.split('~').map((v) => Number(v.
 
 /** 사양표의 치수를 비율대로 그린 외형도 */
 export default function SizeDiagram({ size }: { size: SizeSpec }) {
-  const k = 0.115;
+  const k = size.scale ?? 0.115;
   const w = max(size.w) * k;
   const h = max(size.h) * k;
   const dx = max(size.d) * k * 0.62;

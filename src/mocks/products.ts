@@ -4,10 +4,13 @@ import type { SizeSpec } from '@/components/diagrams/SizeDiagram';
 
 export type ProductTable = { caption?: string; head?: string[]; rows: string[][] };
 export type ProductImage = { src: string; alt: string; caption?: string; points?: string[] };
+export type ProductFeature = { icon: string; text: string; wide?: boolean };
 export type ProductSection = {
   title: string;
   paragraphs?: string[];
   bullets?: string[];
+  /** 아이콘 카드로 보여 주는 항목 */
+  features?: ProductFeature[];
   groups?: { title: string; items: string[] }[];
   tables?: ProductTable[];
   /** 직접 그린 구성도 */
@@ -21,9 +24,14 @@ export type ProductSection = {
   link?: { label: string; href: string };
 };
 export type ProductIntroContent = {
-  image: ProductImage;
-  features: { icon: string; text: string }[];
-  specs: { label: string; value: string; unit?: string }[];
+  /** 비우면 '개요' */
+  title?: string;
+  paragraph?: string;
+  images?: ProductImage[];
+  /** 배경이 있는 현장 사진이면 true */
+  photo?: boolean;
+  features: ProductFeature[];
+  specs?: { label: string; value: string; unit?: string }[];
 };
 export type ProductContent = {
   /** 첫 화면 소개 문구 */
@@ -85,7 +93,7 @@ export const productContents: Record<string, ProductContent> = {
   'switchgear/25-8kv-mcsg': {
     lead: '전력을 안정적으로 수전받아 안전하게 사용할 수 있도록 내진·내아크 구조로 설계한 배전반입니다.',
     intro: {
-      image: img('25-8kv-mcsg-1', '25.8kV 폐쇄배전반'),
+      images: [img('25-8kv-mcsg-1', '25.8kV 폐쇄배전반')],
       features: [
         { icon: 'ri-shield-check-line', text: 'IEC 62271-200에 준하는 내진/내아크 구조로 설계' },
         { icon: 'ri-layout-grid-line', text: '격실 구조로 분리되어 있어 사고 확대를 방지' },
@@ -151,7 +159,7 @@ export const productContents: Record<string, ProductContent> = {
   'switchgear/7-2kv-mcsg': {
     lead: '전력을 안정적으로 수전받아 안전하게 사용할 수 있도록 내진·내아크 구조로 설계한 배전반입니다.',
     intro: {
-      image: img('7-2kv-mcsg-1', '7.2kV 폐쇄배전반'),
+      images: [img('7-2kv-mcsg-1', '7.2kV 폐쇄배전반')],
       features: [
         { icon: 'ri-shield-check-line', text: 'IEC 62271-200에 준하는 내진/내아크 구조로 설계' },
         { icon: 'ri-layout-grid-line', text: '격실 구조로 분리되어 있어 사고 확대를 방지' },
@@ -216,7 +224,7 @@ export const productContents: Record<string, ProductContent> = {
   'switchgear/480v-lv': {
     lead: 'IEC 61439-2 기준에 적합하도록 설계한 저압배전반입니다.',
     intro: {
-      image: img('480v-lv-1', '480V 저압배전반'),
+      images: [img('480v-lv-1', '480V 저압배전반')],
       features: [
         { icon: 'ri-shield-check-line', text: 'IEC 61439-2 기준에 적합하도록 설계' },
         { icon: 'ri-layout-grid-line', text: '격실 구조로 분리되어 있어 사고 확대를 방지' },
@@ -278,7 +286,7 @@ export const productContents: Record<string, ProductContent> = {
   'switchgear/mcc': {
     lead: '빌딩과 플랜트의 공정에 맞춰 설계하는 전동기제어반입니다.',
     intro: {
-      image: img('mcc-1', '전동기제어반 (일반 MCC)'),
+      images: [img('mcc-1', '전동기제어반 (일반 MCC)')],
       features: [
         { icon: 'ri-building-2-line', text: '빌딩, 플랜트의 공정에 맞도록 맞춤형으로 설계 가능' },
         { icon: 'ri-shield-check-line', text: '고객의 산업 현장에 맞는 안전하고 신뢰성 있는 운전이 가능하도록 제작' },
@@ -324,7 +332,7 @@ export const productContents: Record<string, ProductContent> = {
   'switchgear/intelligent-mcc': {
     lead: '모터의 보호, 계측, 통신, 감시, 제어를 함께 제공하는 지능형 전동기제어반입니다.',
     intro: {
-      image: img('intelligent-mcc-1', '전동기제어반 (Intelligent MCC)'),
+      images: [img('intelligent-mcc-1', '전동기제어반 (Intelligent MCC)')],
       features: [
         { icon: 'ri-cpu-line', text: '모터 관리를 위한 보호, 계측, 통신, 감시 및 모니터링, 제어 솔루션 제공' },
         { icon: 'ri-shield-check-line', text: '산업현장에서 안전하고 신뢰성 있는 운전이 가능하도록 IEC 60439-1 표준규격에 맞게 제작' },
@@ -370,7 +378,7 @@ export const productContents: Record<string, ProductContent> = {
   'switchgear/panelboard': {
     lead: '전면 밀폐 보호 구조로 안전하고 유지보수가 쉬운 분전반입니다.',
     intro: {
-      image: img('panelboard-1', '분전반'),
+      images: [img('panelboard-1', '분전반')],
       features: [
         { icon: 'ri-shield-check-line', text: 'IEC 61439-2 기준에 의거해 제작' },
         { icon: 'ri-lock-line', text: '전면 밀폐 보호 구조 및 Bolt-on Type MCCB 설치방식 적용' },
@@ -413,16 +421,21 @@ export const productContents: Record<string, ProductContent> = {
   },
   'gis/25-8kv-egis': {
     lead: '친환경 절연매질인 Dry Air를 사용한 한전용 25.8kV 가스절연개폐장치입니다.',
+    intro: {
+      images: [img('25-8kv-egis-1', '25.8kV EGIS (한전용)')],
+      features: [
+        { icon: 'ri-government-line', text: '한전용 25.8kV EGIS' },
+        { icon: 'ri-leaf-line', text: '친환경적인 절연매질인 Dry Air를 독립된 용기에 충전·밀봉' },
+        { icon: 'ri-shield-check-line', text: '각 기기가 외부환경 변화에 영향을 받지 않으며 반영구적으로 사용할 수 있도록 설계 및 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '25.8', unit: 'kV' },
+        { label: '정격전류', value: '630 / 2000', unit: 'A' },
+        { label: '단시간 전류', value: '25 / 1, 40 / 1', unit: 'kA/sec' },
+        { label: '절연매질', value: 'Dry Air' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '한전용 25.8kV EGIS',
-          '친환경적인 절연매질인 Dry Air를 독립된 용기에 충전·밀봉',
-          '각 기기가 외부환경 변화에 영향을 받지 않으며 반영구적으로 사용할 수 있도록 설계 및 제작',
-        ],
-        images: [img('25-8kv-egis-1', '25.8kV EGIS (한전용)')],
-      },
       {
         title: '사양',
         tables: [
@@ -448,6 +461,14 @@ export const productContents: Record<string, ProductContent> = {
         ],
       },
       {
+        title: '외형 치수',
+        sizes: [
+          { label: 'Double Busbar', w: '600', d: '2800', h: '2700', tiers: 3, scale: 0.1 },
+          { label: 'Single Busbar · Single Busbar_2', w: '600', d: '1840', h: '2350', tiers: 3, scale: 0.1 },
+        ],
+        note: '단위: mm. 이해를 돕기 위한 그림으로, 실제 문 구성은 제작 사양에 따라 달라질 수 있습니다.',
+      },
+      {
         title: '키워드',
         groups: [
           { title: 'ECO', items: ['Dry Air 적용'] },
@@ -459,16 +480,21 @@ export const productContents: Record<string, ProductContent> = {
   },
   'gis/25-8kv-ec-gis': {
     lead: '고압 기기를 밀폐된 탱크에 배치해 설치면적을 1/4로 줄인 민/관수용 가스절연개폐장치입니다.',
+    intro: {
+      images: [img('25-8kv-ec-gis-1', '25.8kV EC-GIS (민/관수용)')],
+      features: [
+        { icon: 'ri-building-2-line', text: '민/관수용 25.8kV EC-GIS' },
+        { icon: 'ri-aspect-ratio-line', text: '공기절연 방식(AIS) 폐쇄형 금속 배전반의 고압 전기기기들을 작은 부피의 밀폐된 탱크 내부에 배치하여 설치면적을 1/4로 축소, 운반 및 설치가 용이' },
+        { icon: 'ri-leaf-line', text: '친환경적인 절연매질인 Dry Air를 충전·밀봉하여 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: '25.8', unit: 'kV' },
+        { label: '정격전류', value: '630 / 1250', unit: 'A' },
+        { label: '단시간 전류', value: '25 / 1', unit: 'kA/sec' },
+        { label: '절연매질', value: 'Dry Air' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '민/관수용 25.8kV EC-GIS',
-          '공기절연 방식(AIS) 폐쇄형 금속 배전반의 고압 전기기기들을 작은 부피의 밀폐된 탱크 내부에 배치하여 설치면적을 1/4로 축소, 운반 및 설치가 용이',
-          '친환경적인 절연매질인 Dry Air를 충전·밀봉하여 제작',
-        ],
-        images: [img('25-8kv-ec-gis-1', '25.8kV EC-GIS (민/관수용)')],
-      },
       {
         title: '사양',
         tables: [
@@ -491,31 +517,45 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '기능',
-        bullets: [
-          '접지되어 있는 금속제 내압형 탱크에 기기들을 내장시켜 고압충전 부분과의 인체 접촉을 차단하고, 고압 전원에 의한 전기적인 사고로부터 안전을 확보',
-          '절연매질의 고유성질로 화재의 위험 및 내부기기의 부식이 없어 반영구적으로 설치 사용 가능',
-          '설치면적이 일반 수배전반에 비해 획기적으로 축소되어 경제적',
-          '축소형, 경량설계로 일반 수배전반에 비해 운반 및 설치, 장래 증설이 용이',
-          '진공 및 절연가스 주입 작업을 당사에서 완료하고 품질 시험 후 출하하여, 현장에서 진공 및 가스를 주입하던 종래의 C-GIS보다 우수한 품질 성능을 보증',
-          'Plug-in 열반 방식이므로 공사현장의 오염된 분위기에서도 열반이 손쉬움',
+        features: [
+          { icon: 'ri-shield-check-line', text: '접지되어 있는 금속제 내압형 탱크에 기기들을 내장시켜 고압충전 부분과의 인체 접촉을 차단하고, 고압 전원에 의한 전기적인 사고로부터 안전을 확보' },
+          { icon: 'ri-fire-line', text: '절연매질의 고유성질로 화재의 위험 및 내부기기의 부식이 없어 반영구적으로 설치 사용 가능' },
+          { icon: 'ri-aspect-ratio-line', text: '설치면적이 일반 수배전반에 비해 획기적으로 축소되어 경제적' },
+          { icon: 'ri-truck-line', text: '축소형, 경량설계로 일반 수배전반에 비해 운반 및 설치, 장래 증설이 용이' },
+          { icon: 'ri-medal-line', text: '진공 및 절연가스 주입 작업을 당사에서 완료하고 품질 시험 후 출하하여, 현장에서 진공 및 가스를 주입하던 종래의 C-GIS보다 우수한 품질 성능을 보증' },
+          { icon: 'ri-plug-line', text: 'Plug-in 열반 방식이므로 공사현장의 오염된 분위기에서도 열반이 손쉬움' },
         ],
       },
-      { title: '인증', images: [img('25-8kv-ec-gis-2', '25.8kV EC-GIS 형식시험 성적서', '형식시험 성적서')] },
+      {
+        title: '인증',
+        images: [
+          img('25-8kv-ec-gis-report-1', '25.8kV EC-GIS 753V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+          img('25-8kv-ec-gis-report-2', '25.8kV EC-GIS 753L 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753L', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+          img('25-8kv-ec-gis-report-3', '25.8kV EC-GIS 753A 형식시험 성적서', '형식시험 성적서', ['ENS-EC-753A', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+          img('25-8kv-ec-gis-report-4', '25.8kV EC-GIS 751V 형식시험 성적서', '형식시험 성적서', ['ENS-EC-751V', '한국전기연구원(KERI)', 'IEC 62271-200:2011']),
+        ],
+      },
     ],
   },
   'gis/29kv-egis': {
     lead: '철도변전소에 특화된 친환경 가스절연개폐장치입니다.',
+    intro: {
+      images: [img('29kv-egis-front', '29kV EGIS (철도용) 정면', '정면'), img('29kv-egis-side', '29kV EGIS (철도용) 측면', '측면')],
+      photo: true,
+      features: [
+        { icon: 'ri-train-line', text: '철도변전소 사용에 특화된 GIS로서 차단기(Circuit Breaker), 3단 개폐기(단로기, 접지스위치), 모선 등으로 구분' },
+        { icon: 'ri-flashlight-line', text: '각 기기는 상시 부하전류와 이상 발생 시 고장전류 차단에도 탁월한 성능과 내구성 보유' },
+        { icon: 'ri-tools-line', text: '3상 일괄형 GIS와 비교하여 사고의 파급이 적으며, 사고 후 복구(수리, 교체)에 걸리는 시간도 짧음' },
+      ],
+      specs: [
+        { label: '정격전압', value: '29', unit: 'kV' },
+        { label: '정격전류', value: '600 / 2000', unit: 'A' },
+        { label: '단시간 전류', value: '20 / 1', unit: 'kA/sec' },
+        { label: '절연매질', value: 'Dry Air' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '철도변전소 사용에 특화된 GIS로서 차단기(Circuit Breaker), 3단 개폐기(단로기, 접지스위치), 모선 등으로 구분',
-          '각 기기는 상시 부하전류와 이상 발생 시 고장전류 차단에도 탁월한 성능과 내구성 보유',
-          '3상 일괄형 GIS와 비교하여 사고의 파급이 적으며, 사고 후 복구(수리, 교체)에 걸리는 시간도 짧음',
-        ],
-        diagrams: ['rail-egis'],
-        images: [img('29kv-egis-front', '29kV EGIS (철도용) 정면', '정면'), img('29kv-egis-side', '29kV EGIS (철도용) 측면', '측면')],
-      },
+      { title: '구성', diagrams: ['rail-egis'] },
       {
         title: '사양',
         tables: [
@@ -538,26 +578,47 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '기능',
-        bullets: ['전기철도 운행과 사고 시 전차선 보호와 신속한 대처', '전기기관차에 동력용 전원을 공급하는 전차선에 전기를 원활하게 공급'],
+        features: [
+          { icon: 'ri-shield-check-line', text: '전기철도 운행과 사고 시 전차선 보호와 신속한 대처' },
+          { icon: 'ri-train-line', text: '전기기관차에 동력용 전원을 공급하는 전차선에 전기를 원활하게 공급' },
+        ],
       },
-      { title: '인증', images: [img('29kv-egis-2', '29kV EGIS 형식시험 성적서', '형식시험 성적서')] },
+      {
+        title: '인증',
+        images: [
+          img('29kv-egis-report-1', '29kV EGIS 형식시험 성적서 1', '형식시험 성적서', ['한국전기연구원(KERI)']),
+          img('29kv-egis-report-2', '29kV EGIS 형식시험 성적서 2', '형식시험 성적서', ['한국전기연구원(KERI)']),
+          img('29kv-egis-report-3', '29kV EGIS 형식시험 성적서 3', '형식시험 성적서', ['한국전기연구원(KERI)']),
+          img('29kv-egis-report-4', '29kV EGIS 형식시험 성적서 4', '형식시험 성적서', ['한국전기연구원(KERI)']),
+        ],
+      },
     ],
   },
   'gis/underground-lbs': {
     lead: '지중 배전선로에서 사용하는 에폭시 절연 SLBS 부하개폐기입니다.',
+    intro: {
+      images: [img('underground-lbs-1', '에폭시절연 지중용 부하개폐기')],
+      features: [
+        { icon: 'ri-map-pin-line', text: '한전 22.9kV-Y 지중 배전선로에서 지상에 설치되어 운용' },
+        { icon: 'ri-git-branch-line', text: '부하전류 개폐, 선로분기, 선로 구분용으로 사용하는 에폭시몰드 절연 다회로 방식의 수동형 또는 자동형 부하개폐기' },
+        { icon: 'ri-leaf-line', text: '진공차단소호 방식으로 SF6 가스를 사용하지 않는 친환경적인 제품' },
+      ],
+      specs: [
+        { label: '정격전압', value: '25.8', unit: 'kV' },
+        { label: '정격전류', value: '600', unit: 'A' },
+        { label: '단시간 내전류', value: '12.5 / 1', unit: 'kA/s' },
+        { label: '뇌 임펄스 내전압', value: '125', unit: 'kV' },
+      ],
+    },
     sections: [
       {
-        title: '개요',
+        title: '제품 특징',
         bullets: [
           '25.8kV 에폭시 절연 부하개폐기(지중용) Polymer Insulated Load Break Switches for 25.8kV Underground Line',
-          '한전 22.9kV-Y 지중 배전선로에서 지상에 설치되어 운용',
-          '부하전류 개폐, 선로분기, 선로 구분용으로 사용하는 에폭시몰드 절연 다회로 방식의 수동형 또는 자동형 부하개폐기',
-          '진공차단소호 방식으로 SF6 가스를 사용하지 않는 친환경적인 제품',
           '에폭시 소재의 절연방식으로 본체 차단 주회로부와 접지회로부를 고체 절연 일체화한 몰딩구조의 신개념 제품',
           '기존 SF6 가스개폐기의 폭발 위험성을 완전히 제거하여 가스누설로 인한 상시 가스 감시 및 보충의 유지보수가 필요하지 않음',
           '적용규격: GS-5925-0011, IEC 62271-103 & KEPCO spec',
         ],
-        images: [img('underground-lbs-1', '에폭시절연 지중용 부하개폐기')],
       },
       {
         title: '사양',
@@ -588,19 +649,29 @@ export const productContents: Record<string, ProductContent> = {
   },
   'gis/overhead-lbs': {
     lead: '가공 배전선로에서 사용하는 에폭시 절연 ECO 부하개폐기입니다.',
+    intro: {
+      images: [img('overhead-lbs-1', '에폭시절연 가공용 부하개폐기')],
+      features: [
+        { icon: 'ri-map-pin-line', text: '한전 22.9kV-Y 배전선로에 설치되는 친환경 소재의 에폭시절연 및 진공차단방식' },
+        { icon: 'ri-git-branch-line', text: '부하전류 개폐, 선로분기, 선로 구분용으로 사용하는 수동형 또는 자동형 부하개폐기' },
+        { icon: 'ri-leaf-line', text: '진공차단소호 방식으로 SF6 가스를 사용하지 않는 친환경적인 제품' },
+      ],
+      specs: [
+        { label: '정격전압', value: '25.8', unit: 'kV' },
+        { label: '정격전류', value: '630', unit: 'A' },
+        { label: '단시간 내전류', value: '12.5 / 1', unit: 'kA/s' },
+        { label: '뇌 임펄스 내전압', value: '150', unit: 'kV' },
+      ],
+    },
     sections: [
       {
-        title: '개요',
+        title: '제품 특징',
         bullets: [
           '25.8kV ECO 부하개폐기(가공용) Eco-designed Epoxy Insulated Load Break Switch for 25.8kV Overhead Line',
-          '한전 22.9kV-Y 배전선로에 설치되는 친환경 소재의 에폭시절연 및 진공차단방식',
-          '부하전류 개폐, 선로분기, 선로 구분용으로 사용하는 수동형 또는 자동형 부하개폐기',
-          '진공차단소호 방식으로 SF6 가스를 사용하지 않는 친환경적인 제품',
           '에폭시 소재의 절연방식으로 절연물의 안정성과 유지보수가 필요 없는 경제적인 제품',
           '부하전류 개폐 기능, 수동동작 및 전기적 동작, 한전의 통합단말장치 연계 가능',
           '적용규격: ES-5925-0004, IEC 62271-103',
         ],
-        images: [img('overhead-lbs-1', '에폭시절연 가공용 부하개폐기')],
       },
       {
         title: '사양',
@@ -632,17 +703,22 @@ export const productContents: Record<string, ProductContent> = {
   },
   'gis/recloser': {
     lead: '가공 배전선로의 고장을 신속히 제거하는 배전자동화용 리클로저(Recloser)입니다.',
+    intro: {
+      images: [img('recloser-1', '리클로저 본체', '본체'), img('recloser-2', '리클로저 제어함', '제어함')],
+      features: [
+        { icon: 'ri-cpu-line', text: '한전 22.9kV-Y 가공 배전선로에 사용하는 디지털제어방식의 배전자동화용 폴리머절연 방향성 리클로저' },
+        { icon: 'ri-flashlight-line', text: '변전소의 CB와 계통보호 협조를 통하여 선로의 고장을 신속히 제거' },
+        { icon: 'ri-leaf-line', text: '진공소호방식으로 SF6 가스를 사용하지 않는 친환경적 제품' },
+        { icon: 'ri-shield-check-line', text: '안전성이 높고 유지보수가 용이' },
+      ],
+      specs: [
+        { label: '정격전압', value: '25.8', unit: 'kV' },
+        { label: '정격전류', value: '630', unit: 'A' },
+        { label: '단시간 내전류', value: '12.5 / 1', unit: 'kA/s' },
+        { label: '뇌 임펄스 내전압', value: '150', unit: 'kV' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '한전 22.9kV-Y 가공 배전선로에 사용하는 디지털제어방식의 배전자동화용 폴리머절연 방향성 리클로저',
-          '변전소의 CB와 계통보호 협조를 통하여 선로의 고장을 신속히 제거',
-          '진공소호방식으로 SF6 가스를 사용하지 않는 친환경적 제품',
-          '안전성이 높고 유지보수가 용이',
-        ],
-        images: [img('recloser-1', '리클로저 본체', '본체'), img('recloser-2', '리클로저 제어함', '제어함')],
-      },
       {
         title: '사양',
         tables: [
@@ -664,18 +740,18 @@ export const productContents: Record<string, ProductContent> = {
   },
   'rail/smart-power-supply': {
     lead: '철도 변전설비의 데이터를 모아 원격으로 감시, 제어, 진단하는 시스템(Smart Control and Data Acquisition System)입니다.',
+    intro: {
+      title: '스마트급전 제어시스템',
+      paragraph: '아래 설비의 데이터를 수집하여 원격감시, 제어 및 진단합니다.',
+      features: [
+        { icon: 'ri-train-line', text: '철도변전소(S/S), 급전구분소(SP), 보조급전구분소(SSP), 병렬급전구분소(PP) 등의 변전설비에 대한 전철제어반', wide: true },
+        { icon: 'ri-computer-line', text: 'SCADA' },
+        { icon: 'ri-stethoscope-line', text: '원격진단' },
+        { icon: 'ri-focus-3-line', text: '고장점표정반' },
+        { icon: 'ri-bar-chart-box-line', text: '전력 품질데이터' },
+      ],
+    },
     sections: [
-      {
-        title: '스마트급전 제어시스템',
-        paragraphs: ['아래 설비의 데이터를 수집하여 원격감시, 제어 및 진단합니다.'],
-        bullets: [
-          '철도변전소(S/S), 급전구분소(SP), 보조급전구분소(SSP), 병렬급전구분소(PP) 등의 변전설비에 대한 전철제어반',
-          'SCADA',
-          '원격진단',
-          '고장점표정반',
-          '전력 품질데이터',
-        ],
-      },
       {
         title: '시스템 구성',
         bullets: ['FEP 구동', '구동 프로그램 관리', '서버 통신', '메모리 동기화', '전체 Client 프로그램 관리', 'SDP와의 통신', '프로세스 종료', 'FEP Standby 실행'],
@@ -711,25 +787,27 @@ export const productContents: Record<string, ProductContent> = {
           },
         ],
       },
-      { title: '구축 시스템', images: [img('smart-power-supply-2', '스마트급전 시스템 구축 현장')] },
+      { title: '구축 시스템', images: [img('smart-power-supply-site-1', '스마트급전 시스템 구축 현장'), img('smart-power-supply-site-2', '스마트급전 시스템 구축 현장 내부')] },
     ],
   },
   'rail/railway-control-panel': {
     lead: '전기철도 변전소에서 전철설비를 감시, 제어, 보호하는 제어반(GLDS: GIS LCP Digital System)입니다.',
+    intro: {
+      features: [
+        { icon: 'ri-layout-masonry-line', text: 'GLDS: GIS LCP Digital System' },
+        { icon: 'ri-train-line', text: '전기철도 변전소 등에 전철설비의 감시, 제어, 보호 등을 목적으로 설치하는 전철제어반' },
+      ],
+    },
     sections: [
       {
-        title: '개요',
-        bullets: ['GLDS: GIS LCP Digital System', '전기철도 변전소 등에 전철설비의 감시, 제어, 보호 등을 목적으로 설치하는 전철제어반'],
-      },
-      {
         title: '구성항목',
-        bullets: [
-          '외함 (알루미늄 프레임 구조의 Rack 취부형으로 전후면에 문이 있는 자립형 구조)',
-          '보호계전기',
-          '컨트롤러 (PLC: Programmable Logic Controller)',
-          '통신제어장치',
-          '전력품질감시분석장치',
-          '전력회로보호감시장치',
+        features: [
+          { icon: 'ri-archive-line', text: '외함 (알루미늄 프레임 구조의 Rack 취부형으로 전후면에 문이 있는 자립형 구조)' },
+          { icon: 'ri-shield-flash-line', text: '보호계전기' },
+          { icon: 'ri-cpu-line', text: '컨트롤러 (PLC: Programmable Logic Controller)' },
+          { icon: 'ri-router-line', text: '통신제어장치' },
+          { icon: 'ri-bar-chart-box-line', text: '전력품질감시분석장치' },
+          { icon: 'ri-eye-line', text: '전력회로보호감시장치' },
         ],
       },
       { title: '시스템 구성', diagrams: ['railway-control-panel'] },
@@ -737,21 +815,20 @@ export const productContents: Record<string, ProductContent> = {
   },
   'rail/cu': {
     lead: '철도 관제센터의 명령을 현장 설비에 전달해 원격제어와 감시를 수행하는 통신제어장치(CU)입니다.',
+    intro: {
+      features: [
+        { icon: 'ri-computer-line', text: '철도교통관제센터 SCADA system과 배전소의 소규모 관제설비 시스템으로부터 전송된 메시지에 따라 명령 수행' },
+        { icon: 'ri-send-plane-line', text: '그 내용을 각 역, 각 역구내 수전실 및 전기실 수·배전반의 디지털 전력보호감시제어장치(IED), 터널 조명제어장치 등에 전송하여 필수 설비의 원격제어 및 감시기능 수행' },
+      ],
+    },
     sections: [
       {
-        title: '개요',
-        bullets: [
-          '철도교통관제센터 SCADA system과 배전소의 소규모 관제설비 시스템으로부터 전송된 메시지에 따라 명령 수행',
-          '그 내용을 각 역, 각 역구내 수전실 및 전기실 수·배전반의 디지털 전력보호감시제어장치(IED), 터널 조명제어장치 등에 전송하여 필수 설비의 원격제어 및 감시기능 수행',
-        ],
-      },
-      {
         title: '구성',
-        bullets: [
-          '산업형 VME형으로 프로토콜 변환 및 하위장치를 연동하기 위한 주제어부와 통신제어부',
-          '각 보드에 전원을 공급하는 전원부',
-          'SCADA 및 소규모장치와 데이터를 전송하기 위한 변복조부 등으로 구성된 각 장치를 함체에 실장',
-          '필요 시 기능 Module(DI/O, AI)을 조합하여 RTU로도 사용 가능',
+        features: [
+          { icon: 'ri-cpu-line', text: '산업형 VME형으로 프로토콜 변환 및 하위장치를 연동하기 위한 주제어부와 통신제어부' },
+          { icon: 'ri-flashlight-line', text: '각 보드에 전원을 공급하는 전원부' },
+          { icon: 'ri-exchange-line', text: 'SCADA 및 소규모장치와 데이터를 전송하기 위한 변복조부 등으로 구성된 각 장치를 함체에 실장' },
+          { icon: 'ri-puzzle-line', text: '필요 시 기능 Module(DI/O, AI)을 조합하여 RTU로도 사용 가능' },
         ],
         diagrams: ['cu'],
       },
@@ -772,21 +849,30 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: '통신',
-        bullets: [
-          'SCADA 2회선 및 소규모장치 1회선을 철도 광전송장치와의 인터페이스를 통해 실선 64Kbps 아날로그 4W 전용회선으로 연결',
-          'CU와 IED 간은 RS-485/422 Port를 통하여 현장설비의 상태/고장/사고내용 등 모든 정보데이터를 전송',
+        features: [
+          { icon: 'ri-wifi-line', text: 'SCADA 2회선 및 소규모장치 1회선을 철도 광전송장치와의 인터페이스를 통해 실선 64Kbps 아날로그 4W 전용회선으로 연결' },
+          { icon: 'ri-links-line', text: 'CU와 IED 간은 RS-485/422 Port를 통하여 현장설비의 상태/고장/사고내용 등 모든 정보데이터를 전송' },
         ],
       },
     ],
   },
   'busduct/high-voltage': {
     lead: '한정된 공간에서 고압의 대규모 배선을 효율적으로 구성하는 고압 부스덕트(NSPB)입니다.',
+    intro: {
+      images: [img('high-voltage-1', '고압 부스덕트 설치 현장')],
+      photo: true,
+      features: [
+        { icon: 'ri-aspect-ratio-line', text: '고압의 전압이 필요한 대규모 배선의 경우에도 한정된 공간만을 차지하여 공간효율 상승' },
+        { icon: 'ri-tools-line', text: '설치 및 수리가 간편한 구조' },
+      ],
+      specs: [
+        { label: '정격전압', value: 'AC 3.3 ~ 24', unit: 'kV' },
+        { label: '정격전류', value: '600 ~ 5000', unit: 'A' },
+        { label: '단시간 전류', value: '8 ~ 50', unit: 'kA' },
+        { label: '배선 시스템', value: '3P 3W, 3P 4W' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: ['고압의 전압이 필요한 대규모 배선의 경우에도 한정된 공간만을 차지하여 공간효율 상승', '설치 및 수리가 간편한 구조'],
-        images: [img('high-voltage-1', '고압 부스덕트 설치 현장')],
-      },
       {
         title: '사양',
         tables: [
@@ -809,12 +895,20 @@ export const productContents: Record<string, ProductContent> = {
   },
   'busduct/low-voltage': {
     lead: '설치와 이동배치가 쉬운 분산 급전 방식의 저압 부스덕트입니다.',
+    intro: {
+      images: [img('low-voltage-1', '저압 부스덕트')],
+      features: [
+        { icon: 'ri-git-branch-line', text: '전원공급에 있어 부하 계통별 분산 급전시스템 개념을 도입하여 설치나 이동배치가 용이' },
+        { icon: 'ri-drag-move-line', text: 'Busway Section이 설치된 어떠한 위치에서도 쉽게 삽입, 설치할 수 있도록 제작' },
+      ],
+      specs: [
+        { label: '정격전압', value: 'AC 600 / 1000', unit: 'V' },
+        { label: '정격전류', value: '630 ~ 6300', unit: 'A' },
+        { label: '단시간 전류', value: '22 / 90', unit: 'kA' },
+        { label: '보호 등급', value: 'IP 54' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: ['전원공급에 있어 부하 계통별 분산 급전시스템 개념을 도입하여 설치나 이동배치가 용이', 'Busway Section이 설치된 어떠한 위치에서도 쉽게 삽입, 설치할 수 있도록 제작'],
-        images: [img('low-voltage-1', '저압 부스덕트')],
-      },
       {
         title: '사양',
         tables: [
@@ -837,12 +931,21 @@ export const productContents: Record<string, ProductContent> = {
   },
   'busduct/dc': {
     lead: '온도감시시스템과 함께 구성하는 직류용 부스덕트입니다.',
+    intro: {
+      images: [img('dc-1', 'DC 부스덕트 설치 현장')],
+      photo: true,
+      features: [
+        { icon: 'ri-temp-hot-line', text: '패키지: DC 부스덕트 + 온도감시시스템' },
+        { icon: 'ri-tools-line', text: '유지보수 우수, 점유면적 최소, 미관 우수' },
+      ],
+      specs: [
+        { label: '정격전압', value: 'DC 1500', unit: 'V' },
+        { label: '정격전류', value: 'DC 4000', unit: 'A' },
+        { label: '단시간 전류', value: '62 / 1', unit: 'kA' },
+        { label: '온도 상승 한계', value: '55', unit: 'K' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: ['패키지: DC 부스덕트 + 온도감시시스템', '유지보수 우수, 점유면적 최소, 미관 우수'],
-        images: [img('dc-1', 'DC 부스덕트 설치 현장')],
-      },
       {
         title: '사양',
         tables: [
@@ -864,11 +967,22 @@ export const productContents: Record<string, ProductContent> = {
   },
   'ess/all-in-one-ess': {
     lead: '배터리, 전력변환장치, 운영 시스템을 하나로 구성한 에너지저장장치입니다.',
+    intro: {
+      images: [img('all-in-one-ess-render', 'All in one ESS 외형')],
+      features: [
+        { icon: 'ri-calendar-check-line', text: 'EMS를 통한 최적 운전 스케줄링 수행' },
+        { icon: 'ri-line-chart-line', text: '실시간 모니터링을 통한 시스템 분석 수행' },
+        { icon: 'ri-shield-check-line', text: 'PCS의 TR 내부 장착으로 시스템 안정성 증가' },
+        { icon: 'ri-battery-2-charge-line', text: '다양한 배터리 Type 사용 이력' },
+      ],
+      specs: [
+        { label: '정격 출력 용량', value: '101', unit: 'kW' },
+        { label: '정격전압', value: '700', unit: 'Vdc' },
+        { label: '효율', value: '95% 이상' },
+        { label: '보호구조', value: 'IP 54' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: ['EMS를 통한 최적 운전 스케줄링 수행', '실시간 모니터링을 통한 시스템 분석 수행', 'PCS의 TR 내부 장착으로 시스템 안정성 증가', '다양한 배터리 Type 사용 이력'],
-      },
       {
         title: '사양',
         tables: [
@@ -897,11 +1011,11 @@ export const productContents: Record<string, ProductContent> = {
       {
         title: '구성',
         diagrams: ['all-in-one-ess'],
-        images: [img('all-in-one-ess-2', 'All in one ESS 외형과 배치도', '외형 · 배치')],
+        images: [img('all-in-one-ess-layout', 'All in one ESS 내부 배치도', '내부 배치도')],
       },
       {
         title: '구축현황',
-        images: [
+        gallery: [
           img('all-in-one-ess-3', '경주시 서면 심곡 태양광 발전소 ESS', '경주시 서면 심곡 태양광 발전소'),
           img('all-in-one-ess-4', '경주시 서면 심곡 태양광 발전소 ESS', '경주시 서면 심곡 태양광 발전소'),
           img('all-in-one-ess-5', 'ENS 안산공장 태양광 발전소 ESS', 'ENS 안산공장 태양광 발전소'),
@@ -921,20 +1035,25 @@ export const productContents: Record<string, ProductContent> = {
   },
   'ess/emeg': {
     lead: '여러 태양광 발전소를 한곳에서 모니터링하고 관리하는 통합 솔루션입니다.',
+    intro: {
+      paragraph: 'PV 통합발전소 솔루션은 태양광 발전 시스템을 종합적으로 모니터링하고 효율적으로 관리하기 위한 솔루션입니다. ‘종합 센터관리’, ‘발전소 그룹관리’, ‘개인발전소관리’를 스마트하게 관리·운영할 수 있도록 구현했습니다.',
+      images: [img('emeg-1', 'EMEG 통합 모니터링 시스템 종합현황 화면')],
+      photo: true,
+      features: [
+        { icon: 'ri-database-2-line', text: '분산된 발전 Data의 통합 관리와 효율적인 운영기능' },
+        { icon: 'ri-add-circle-line', text: '신규발전소의 스마트한 추가·관리' },
+        { icon: 'ri-folder-line', text: '등록된 발전소의 그룹화 관리' },
+        { icon: 'ri-notification-3-line', text: '실시간 Event SNS 통보' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        paragraphs: [
-          'PV 통합발전소 솔루션은 태양광 발전 시스템을 종합적으로 모니터링하고 효율적으로 관리하기 위한 솔루션입니다. ‘종합 센터관리’, ‘발전소 그룹관리’, ‘개인발전소관리’를 스마트하게 관리·운영할 수 있도록 구현했습니다.',
-        ],
-      },
-      { title: '주요기능', bullets: ['분산된 발전 Data의 통합 관리와 효율적인 운영기능', '신규발전소의 스마트한 추가·관리', '등록된 발전소의 그룹화 관리', '실시간 Event SNS 통보'] },
       {
         title: '솔루션',
         images: [
-          img('emeg-1', 'EMEG 통합 모니터링 시스템 종합현황 화면', '종합현황'),
           img('emeg-2', 'EMEG 전국 발전소 지도 화면', '전국 발전 현황'),
-          img('emeg-3', 'EMEG 발전 데이터 분석 화면과 모바일 앱', '발전 데이터 분석 · 모바일'),
+          img('emeg-data-1', 'EMEG 운영 데이터 화면', '운영 데이터'),
+          img('emeg-data-2', 'EMEG 일 발전량 분석 화면', '일 발전량 분석'),
+          img('emeg-mobile', 'EMEG 모바일 앱', '모바일 앱'),
         ],
         link: { label: 'EMEG (PV 통합발전 솔루션) 바로가기', href: 'http://ens-datacenter.kr/' },
       },
@@ -942,24 +1061,23 @@ export const productContents: Record<string, ProductContent> = {
   },
   'ess/ess-monitoring': {
     lead: 'ESS 설비를 관제센터에서 원격으로 감시하고 장애에 대응하는 서비스입니다.',
+    intro: {
+      features: [
+        { icon: 'ri-building-2-line', text: '이엔에스일렉트릭은 배전반, DR, 에너지 관제 솔루션을 개발하고 PV & ESS EPC 및 운영을 수행하는 신재생에너지 전문기업' },
+        { icon: 'ri-bar-chart-box-line', text: '2020년 기준 ESS 28개 사업장 102MWh EPC 및 다양한 사업장 모니터링 서비스 제공' },
+      ],
+    },
     sections: [
-      {
-        title: '개요',
-        bullets: [
-          '이엔에스일렉트릭은 배전반, DR, 에너지 관제 솔루션을 개발하고 PV & ESS EPC 및 운영을 수행하는 신재생에너지 전문기업',
-          '2020년 기준 ESS 28개 사업장 102MWh EPC 및 다양한 사업장 모니터링 서비스 제공',
-        ],
-        diagrams: ['ess-monitoring'],
-      },
+      { title: '서비스 구성', diagrams: ['ess-monitoring'] },
       {
         title: '주요 서비스 내용',
-        bullets: [
-          'ICT 기술이 융합된 지능형 운영솔루션 (PV연계형 ESS 역전력방지 기능)',
-          '최적 운전 스케줄링 (수익최대화 자동모드/계절별 운전모드(피크저감형)/1일 예약운전모드/수동모드)',
-          '실시간 모니터링 (ESS 실시간 현황/전력 및 부하현황/통계/수익/이력관리 등)',
-          '이벤트 알림 서비스 기능 (장애 발생 시 즉각적 인지 가능, 장애진단 복구가이드 제시, 수익률 향상 기여)',
-          '통합관리센터 연계운영 (원격 운전 가이드 및 장애 현황 실시간 확인, 스마트폰·패드 지원)',
-          '안전정보시스템 연계서비스 지원 (KESCO 통합운영시스템 무료연계 서비스 지원)',
+        features: [
+          { icon: 'ri-cpu-line', text: 'ICT 기술이 융합된 지능형 운영솔루션 (PV연계형 ESS 역전력방지 기능)' },
+          { icon: 'ri-calendar-check-line', text: '최적 운전 스케줄링 (수익최대화 자동모드/계절별 운전모드(피크저감형)/1일 예약운전모드/수동모드)' },
+          { icon: 'ri-line-chart-line', text: '실시간 모니터링 (ESS 실시간 현황/전력 및 부하현황/통계/수익/이력관리 등)' },
+          { icon: 'ri-notification-3-line', text: '이벤트 알림 서비스 기능 (장애 발생 시 즉각적 인지 가능, 장애진단 복구가이드 제시, 수익률 향상 기여)' },
+          { icon: 'ri-computer-line', text: '통합관리센터 연계운영 (원격 운전 가이드 및 장애 현황 실시간 확인, 스마트폰·패드 지원)' },
+          { icon: 'ri-shield-check-line', text: '안전정보시스템 연계서비스 지원 (KESCO 통합운영시스템 무료연계 서비스 지원)' },
         ],
         note: '서비스 비용은 배터리 용량과 계약기간에 따라 협의합니다. 시스템 구축비는 별도입니다.',
       },
@@ -1008,7 +1126,7 @@ export const productContents: Record<string, ProductContent> = {
       },
       {
         title: 'H/W 사양',
-        images: [img('epms-1', 'ePMS 하드웨어 외관과 치수')],
+        images: [img('epms-hw-front', 'ePMS 하드웨어 전면', '전면'), img('epms-hw-angle', 'ePMS 하드웨어 하부 단자', '하부 단자'), img('epms-hw-back', 'ePMS 하드웨어 후면', '후면')],
         tables: [
           {
             head: ['항목', '내용'],
@@ -1028,6 +1146,7 @@ export const productContents: Record<string, ProductContent> = {
         ],
         note: '상기 사양은 시스템의 성능 향상을 위해 변경될 수 있습니다.',
       },
+      { title: '외형 치수', images: [img('epms-hw-size', 'ePMS 외형 치수와 타공 치수 도면')], note: '단위: mm' },
       {
         title: '시스템 구성',
         bullets: ['별도의 시스템 구축 없이 2개의 장비 기능을 일체화', 'PCS에 장착한 ePMS로 유지관리에 탁월한 시스템'],
@@ -1044,26 +1163,26 @@ export const productContents: Record<string, ProductContent> = {
           img('epms-screen-6', 'ePMS 스케줄에 의한 자동 운전제어 기능 화면', '스케줄에 의한 자동 운전제어 기능'),
         ],
       },
-      { title: '일체형 구축현장', images: [img('epms-4', 'ePMS 일체형 ESS 구축현장')] },
+      { title: '일체형 구축현장', images: [img('epms-site-1', 'ePMS 일체형 ESS 구축현장'), img('epms-site-2', 'ePMS 일체형 ESS 구축현장 외함')] },
     ],
   },
   'solution/wireless-temperature': {
     lead: '배전반의 온·습도를 무선 센서로 원격 진단하는 솔루션(Smart Switchgear Remote Monitoring Solutions)입니다.',
+    intro: {
+      title: '배전반 솔루션 특·장점',
+      features: [
+        { icon: 'ri-wifi-line', text: '무선식 센서로 배선 작업량 최소화, 설치 및 유지보수 비용 감소' },
+        { icon: 'ri-temp-hot-line', text: '도체 표면의 반사율에 영향을 받지 않아 신뢰성이 높음' },
+        { icon: 'ri-signal-tower-line', text: '송신거리가 SAW(초음파 표면 탄성파) 방식에 비해 길고 신뢰성이 높음' },
+        { icon: 'ri-flashlight-line', text: '“자기 에너지 하베스팅 모듈” 특허 제10-2263569호 적용' },
+        { icon: 'ri-broadcast-line', text: '수신기와 송신기는 2.4GHz GFSK(가우시안 주파수 편이 변조) 방식 무선통신규격을 지원' },
+        { icon: 'ri-links-line', text: '수신기와 관제소 또는 HMI는 유선통신을 지원 (RS-485)' },
+        { icon: 'ri-cpu-line', text: '수신기는 온도센서 6개(최대 24개), 습도센서 2개(최대 2개), 진동센서 내장' },
+        { icon: 'ri-hashtag', text: '수신기의 ID 최대 4개까지 지원' },
+        { icon: 'ri-stack-line', text: '무선 수신기 1대로 폐쇄배전반 3면(온도센서 24개)까지 감지 가능' },
+      ],
+    },
     sections: [
-      {
-        title: '배전반 솔루션 특·장점',
-        bullets: [
-          '무선식 센서로 배선 작업량 최소화, 설치 및 유지보수 비용 감소',
-          '도체 표면의 반사율에 영향을 받지 않아 신뢰성이 높음',
-          '송신거리가 SAW(초음파 표면 탄성파) 방식에 비해 길고 신뢰성이 높음',
-          '“자기 에너지 하베스팅 모듈” 특허 제10-2263569호 적용',
-          '수신기와 송신기는 2.4GHz GFSK(가우시안 주파수 편이 변조) 방식 무선통신규격을 지원',
-          '수신기와 관제소 또는 HMI는 유선통신을 지원 (RS-485)',
-          '수신기는 온도센서 6개(최대 24개), 습도센서 2개(최대 2개), 진동센서 내장',
-          '수신기의 ID 최대 4개까지 지원',
-          '무선 수신기 1대로 폐쇄배전반 3면(온도센서 24개)까지 감지 가능',
-        ],
-      },
       {
         title: '센서 장비 세부 사양',
         tables: [
